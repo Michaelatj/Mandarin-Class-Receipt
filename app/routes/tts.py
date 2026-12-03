@@ -10,8 +10,7 @@ import logging
 import os
 import tempfile
 
-from flask import Blueprint, abort, request, send_file
-from flask_login import current_user
+from flask import Blueprint, abort, request, send_file, session
 
 logger = logging.getLogger(__name__)
 tts_bp = Blueprint("tts", __name__)
@@ -33,7 +32,7 @@ async def _synth(text):
 
 @tts_bp.route("/tts")
 def tts():
-    if not current_user.is_authenticated:
+    if not session.get("user_id"):
         abort(401)
     text = (request.args.get("q") or "").strip()
     if not text or len(text) > MAX_CHARS:
