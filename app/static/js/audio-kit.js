@@ -79,6 +79,11 @@
   // short pieces: Android Chrome cuts off a long utterance after about 15 seconds
   const pieces = (t) => (String(t).match(/[^，,。！？!?；;\n]+[，,。！？!?；;]?/g) || [String(t)]).map((s) => s.trim()).filter(Boolean);
 
+  /* Phones fail in three quiet ways, so speak() tries more than once before it gives up:
+     1. A named voice (u.voice) can be a network or not-yet-downloaded voice: no error, no sound. Next try: language only.
+     2. Android Chrome stalls when several utterances are queued at once. We play the pieces one after another.
+     3. ss.speaking can stay false even while Android is talking, so success is judged by the start/boundary events. */
+  let runId = 0;
   function speak(text, fail) {
     const bad = (m) => { if (typeof fail === 'function') fail(m); else if (typeof showToast === 'function') showToast(m, 'err'); };
     if (off) { bad('Sound is off. Turn it on with the 🔇 button in the menu.'); return; }
@@ -86,27 +91,47 @@
     unlock();
     loadVoices();
     const voice = pickVoice();
-    let started = false, failed = false;
-    const list = pieces(text).map((p) => {
-      const u = new SpeechSynthesisUtterance(p);
-      u.lang = voice ? voice.lang : 'zh-CN'; u.rate = 0.85; u.volume = 1;
-      if (voice) u.voice = voice;
-      u.onstart = () => { started = true; };
-      u.onerror = (e) => {
-        if (failed || (e && (e.error === 'canceled' || e.error === 'interrupted'))) return;
-        failed = true;
-        bad(e && /language|voice|unavailable/i.test(e.error || '')
-          ? 'No Chinese voice on this device. Install one: Settings > Text-to-speech (Android) or Spoken Content (iPhone).'
-          : 'Could not play the sound. Check the volume, and that the phone is not on silent.');
+    const parts = pieces(text);
+    const me = ++runId;
+    // attempt 1: the picked Chinese voice. attempt 2: just the language, let the phone choose its own voice.
+    const attempts = voice ? [true, false] : [false];
+
+    function attempt(n) {
+      if (me !== runId) return;
+      const useVoice = attempts[n];
+      let started = false, finished = false, timer = null;
+      const next = (msg) => {
+        if (finished || me !== runId) return;
+        finished = true; clearTimeout(timer);
+        try { ss.cancel(); } catch (e) { /* optional */ }
+        if (n + 1 < attempts.length) setTimeout(() => attempt(n + 1), 200);
+        else bad(msg);
       };
-      return u;
-    });
-    const run = () => {
-      try { if (ss.paused) ss.resume(); list.forEach((u) => ss.speak(u)); } catch (e) { bad('Could not play the sound.'); return; }
-      setTimeout(() => { if (!started && !failed && !ss.speaking) bad('No sound started. Turn the volume up and switch silent mode off.'); }, 3000);
-    };
+      const playPiece = (i) => {
+        if (finished || me !== runId || i >= parts.length) { if (i >= parts.length) finished = true; return; }
+        const u = new SpeechSynthesisUtterance(parts[i]);
+        u.lang = (useVoice && voice) ? voice.lang : 'zh-CN';
+        u.rate = 0.85; u.volume = 1;
+        if (useVoice && voice) u.voice = voice;
+        const go = () => { if (me === runId && !finished) { started = true; clearTimeout(timer); } };
+        u.onstart = go; u.onboundary = go;
+        u.onend = () => { go(); playPiece(i + 1); };
+        u.onerror = (e) => {
+          if (me !== runId || finished || (e && (e.error === 'canceled' || e.error === 'interrupted'))) return;
+          next(e && /language|voice|unavailable/i.test(e.error || '')
+            ? 'No Chinese voice on this device. Install one: Settings > Text-to-speech (Android) or Spoken Content (iPhone).'
+            : 'Could not play the sound. Check the volume, and that the phone is not on silent.');
+        };
+        try { if (ss.paused) ss.resume(); ss.speak(u); } catch (e) { next('Could not play the sound.'); }
+      };
+      timer = setTimeout(() => {
+        if (!started) next('No sound started. Check the volume and silent mode. On Android, also open Settings > Text-to-speech and make sure a Chinese voice is installed.');
+      }, 2000);
+      playPiece(0);
+    }
+
     // speak straight away inside the tap; only wait when something is playing (Android drops a speak() sent right after cancel())
-    if (ss.speaking || ss.pending) { try { ss.cancel(); } catch (e) { /* optional */ } setTimeout(run, 150); } else run();
+    if (ss.speaking || ss.pending) { try { ss.cancel(); } catch (e) { /* optional */ } setTimeout(() => attempt(0), 150); } else attempt(0);
   }
 
   window.AudioKit = { ctx, speak, unlock, muted, setMuted };
