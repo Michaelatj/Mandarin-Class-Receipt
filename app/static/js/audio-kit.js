@@ -115,6 +115,7 @@
       if (me !== runId || i >= parts.length) return;
       fb.onended = () => { i++; play(); };
       fb.onerror = fail;
+      fb.onplaying = () => { if (src === 0) { try { localStorage.setItem('ttsServer', '1'); } catch (e) { /* optional */ } } };
       fb.src = urlFor(parts[i].slice(0, 180), src);
       fb.volume = 1;
       const p = fb.play();
@@ -133,6 +134,15 @@
     const voice = pickVoice();
     const parts = pieces(text);
     const me = ++runId;
+    // this phone already failed once: skip the slow tries and go straight to the server voice, in one piece
+    let serverFirst = false;
+    try { serverFirst = localStorage.getItem('ttsServer') === '1'; } catch (e) { /* optional */ }
+    if (serverFirst && fb) {
+      try { ss.cancel(); } catch (e) { /* optional */ }
+      const whole = String(text).trim();
+      playFallback(whole.length <= 180 ? [whole] : parts, me, () => bad('Could not play the sound. Check your internet connection and the volume.'));
+      return;
+    }
     // attempt 1: the picked Chinese voice. attempt 2: just the language, let the phone choose its own voice.
     const attempts = voice ? [true, false] : [false];
 
