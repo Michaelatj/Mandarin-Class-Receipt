@@ -1,7 +1,7 @@
 /* Service worker: lets the site be installed and shows an offline page.
    Only static files are cached. Pages and API responses always come from the network,
    so nobody ever sees another user's data or a stale dashboard. */
-const VERSION = 'v2';
+const VERSION = 'v6';
 const STATIC_CACHE = 'mcr-static-' + VERSION;
 const PRECACHE = [
   '/offline',
