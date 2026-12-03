@@ -18,6 +18,7 @@
     off = !!v;
     try { localStorage.setItem('soundOff', off ? '1' : '0'); } catch (e) { /* optional */ }
     if (off && 'speechSynthesis' in window) { try { speechSynthesis.cancel(); } catch (e) { /* optional */ } }
+    if (off && fb) { try { fb.pause(); } catch (e) { /* optional */ } }
     document.querySelectorAll('[data-sound-toggle]').forEach(paintToggle);
     const box = document.getElementById('gm-sound'); if (box) box.checked = !off;
   }
@@ -84,11 +85,42 @@
      2. Android Chrome stalls when several utterances are queued at once. We play the pieces one after another.
      3. ss.speaking can stay false even while Android is talking, so success is judged by the start/boundary events. */
   let runId = 0;
+
+  /* Last resort: some phones have no Mandarin voice at all, so read-aloud can never work there.
+     Then we play a spoken clip from an online text-to-speech address through a normal audio element.
+     The element is "unlocked" during the tap (a silent clip), because phones refuse to play later otherwise. */
+  let fb = null, fbPrimed = false;
+  const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+  function primeFallback() {
+    if (fbPrimed) return;
+    try {
+      fb = fb || new Audio();
+      fb.src = SILENT;
+      const p = fb.play(); if (p && p.catch) p.catch(() => {});
+      fbPrimed = true;
+    } catch (e) { /* optional */ }
+  }
+  function playFallback(parts, me, giveUp) {
+    if (!fb || me !== runId) { giveUp(); return; }
+    let i = 0;
+    const play = () => {
+      if (me !== runId) return;
+      if (i >= parts.length) return;
+      fb.onended = () => { i++; play(); };
+      fb.onerror = () => { if (me === runId) giveUp(); };
+      fb.src = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=zh-CN&q=' + encodeURIComponent(parts[i].slice(0, 180));
+      fb.volume = 1;
+      const p = fb.play();
+      if (p && p.catch) p.catch(() => { if (me === runId) giveUp(); });
+    };
+    play();
+  }
   function speak(text, fail) {
     const bad = (m) => { if (typeof fail === 'function') fail(m); else if (typeof showToast === 'function') showToast(m, 'err'); };
     if (off) { bad('Sound is off. Turn it on with the 🔇 button in the menu.'); return; }
     if (!ss) { bad('This browser cannot read aloud. Try Chrome or Safari.'); return; }
     unlock();
+    primeFallback();
     loadVoices();
     const voice = pickVoice();
     const parts = pieces(text);
@@ -105,7 +137,7 @@
         finished = true; clearTimeout(timer);
         try { ss.cancel(); } catch (e) { /* optional */ }
         if (n + 1 < attempts.length) setTimeout(() => attempt(n + 1), 200);
-        else bad(msg);
+        else playFallback(parts, me, () => bad(msg));
       };
       const playPiece = (i) => {
         if (finished || me !== runId || i >= parts.length) { if (i >= parts.length) finished = true; return; }
