@@ -102,19 +102,27 @@
   }
   function playFallback(parts, me, giveUp) {
     if (!fb || me !== runId) { giveUp(); return; }
-    let i = 0;
-    const play = () => {
+    let i = 0, src = 0;
+    // 1st choice: our own server (always works if the site works). 2nd: the free Google voice.
+    const urlFor = (t, k) => k === 0
+      ? '/tts?q=' + encodeURIComponent(t)
+      : 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=zh-CN&q=' + encodeURIComponent(t);
+    const fail = () => {
       if (me !== runId) return;
-      if (i >= parts.length) return;
+      if (src < 1) { src++; play(); } else giveUp();
+    };
+    const play = () => {
+      if (me !== runId || i >= parts.length) return;
       fb.onended = () => { i++; play(); };
-      fb.onerror = () => { if (me === runId) giveUp(); };
-      fb.src = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=zh-CN&q=' + encodeURIComponent(parts[i].slice(0, 180));
+      fb.onerror = fail;
+      fb.src = urlFor(parts[i].slice(0, 180), src);
       fb.volume = 1;
       const p = fb.play();
-      if (p && p.catch) p.catch(() => { if (me === runId) giveUp(); });
+      if (p && p.catch) p.catch(fail);
     };
     play();
   }
+
   function speak(text, fail) {
     const bad = (m) => { if (typeof fail === 'function') fail(m); else if (typeof showToast === 'function') showToast(m, 'err'); };
     if (off) { bad('Sound is off. Turn it on with the 🔇 button in the menu.'); return; }
