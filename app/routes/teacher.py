@@ -171,7 +171,7 @@ def bonus_access():
         level = int(data.get("level"))
     except (TypeError, ValueError):
         level = 0
-    if level not in (1, 2, 3):
+    if level not in (1, 2, 3, 4):
         return jsonify(ok=False, msg="Unknown level"), 400
     on = bool(data.get("on"))
     mine = {s.id for s in visible_students(_get_teacher().id).all()}

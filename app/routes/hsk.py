@@ -1,11 +1,11 @@
 """
-routes/hsk.py - HSK study material (HSK 1: 300 words, HSK 2: 200 new words) for enrolled students.
+routes/hsk.py - HSK study material (HSK 1: 300 words, HSK 2: 200, HSK 3: 500, HSK 4: 1000 new words) for enrolled students.
 
 Bonus Courses. Teachers can open every level; a student only the levels the teacher
 unlocked for them (table bonus_access, set from the Students tab). Everything else
 shows a lock page. Nothing here is public.
 
-URLs: /bonus/ (start page) - /hsk1/, /hsk2/, /hsk3/ (theme list) - /hsk<level>/<theme> - /hsk<level>/data.json
+URLs: /bonus/ (start page) - /hsk1/ ... /hsk4/ (theme list) - /hsk<level>/<theme> - /hsk<level>/data.json
 """
 import json
 import logging
@@ -33,6 +33,8 @@ LEVELS = {
         "intro": "200 new words that continue HSK 1, grouped by theme. Example sentences only use HSK 1 and HSK 2 words."},
     3: {"name": "HSK 3", "zh": "汉语水平考试三级",
         "intro": "500 new words that continue HSK 2, grouped by theme. Example sentences only use HSK 1, 2 and 3 words."},
+    4: {"name": "HSK 4", "zh": "汉语水平考试四级",
+        "intro": "1,000 new words that continue HSK 3, grouped by theme. Example sentences only use HSK 1, 2, 3 and 4 words."},
 }
 
 # (id, icon, label) - the order students see them in
@@ -83,11 +85,29 @@ THEMES = {
         ("tubuh",      "🫀", "Body & health"),
         ("makanan",    "🍲", "Food & cooking"),
     ],
+    4: [
+        ("tatabahasa", "🧩", "Grammar words, patterns & measure words"),
+        ("kerja",      "🏃", "Everyday verbs"),
+        ("sifat",      "🌡️", "Adjectives & feelings"),
+        ("tempat",     "📍", "Places & directions"),
+        ("transport",  "🚆", "Travel & transport"),
+        ("sekolah",    "🎓", "School, exams & language"),
+        ("kantor",     "💼", "Work, business & money"),
+        ("benda",      "🏠", "Things, clothes & home"),
+        ("waktu",      "🕒", "Time & frequency"),
+        ("alam",       "🌳", "Nature, weather & environment"),
+        ("orang",      "🧑", "People & relationships"),
+        ("hobi",       "🎨", "Hobbies, sport & arts"),
+        ("tubuh",      "🫀", "Body & health"),
+        ("makanan",    "🍲", "Food & cooking"),
+        ("teknologi",  "📱", "Tech, media & communication"),
+        ("masyarakat", "🏛️", "Society, law & abstract ideas"),
+    ],
 }
 LEVEL_LIST = [(lv, LEVELS[lv]["name"]) for lv in sorted(LEVELS)]
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=8)
 def _riddles(level):
     """Hand-written Indonesian riddles (hanzi -> riddle). Only some levels have them."""
     try:
@@ -97,7 +117,7 @@ def _riddles(level):
         return {}
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=8)
 def _entries(level):
     with open(DATA_DIR / f"hsk{level}.json", encoding="utf-8") as f:
         return json.load(f)

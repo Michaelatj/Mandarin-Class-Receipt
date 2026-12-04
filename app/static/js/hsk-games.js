@@ -470,7 +470,7 @@
   }
 
 
-  /* ---------- story time (HSK 1-3): branching stories, several endings each, one message to take home ----------
+  /* ---------- story time (HSK 1-4): branching stories, several endings each, one message to take home ----------
      The stories live in hsk-stories<level>.js (window.HSK_STORIES[level]). A scene is {narr?, say, opts:[{zh,py,id,to}]};
      an ending is {end:'good'|'ok'|'bad', title, msg}. Paths can merge, so a story can be long without a huge tree. */
   const PTS = { good: 100, ok: 60, bad: 20 };
