@@ -2641,7 +2641,7 @@ body:has(.app-shell) .orn-frame { left: 10px; }
 @media (prefers-reduced-motion: reduce) { .app-sidebar, .nav-scrim, .burger-btn path { transition: none !important; } }
 
 /* ── Teacher: Bonus Courses access matrix ── */
-.bonus-cols { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 104px); align-items: center; gap: 8px; }
+.bonus-cols { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 84px); align-items: center; gap: 8px; }
 .bonus-head { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .bonus-bulk { font-size: .68rem; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--text3); }
 .bonus-all { background: none; border: 0; padding: 0; font: inherit; color: var(--gold); cursor: pointer; font-weight: 600; }
@@ -2654,7 +2654,7 @@ body:has(.app-shell) .orn-frame { left: 10px; }
 .bonus-chk:checked + .bonus-switch::after { transform: translateX(18px); }
 .bonus-chk:focus-visible + .bonus-switch { outline: 3px solid var(--gold); outline-offset: 2px; }
 .bonus-chk:disabled + .bonus-switch { opacity: .5; }
-@media (max-width: 520px) { .bonus-cols { grid-template-columns: minmax(0, 1fr) repeat(3, 62px); gap: 4px; } .bonus-bulk { display: none; } }
+@media (max-width: 520px) { .bonus-cols { grid-template-columns: minmax(0, 1fr) repeat(4, 50px); gap: 4px; } .bonus-bulk { display: none; } }
 
 /* ═══ China skin + the top bar (burger) ═══
    The top bar takes over the red band the sidebar used to give. The frame starts under it and the

@@ -1,4 +1,4 @@
-/* Teacher: unlock / lock Bonus Courses (HSK 1-3) per student. Saves on every change. */
+/* Teacher: unlock / lock Bonus Courses (HSK 1-4) per student. Saves on every change. */
 (function () {
   'use strict';
   const table = document.getElementById('bonusTable');
