@@ -310,6 +310,22 @@ class HskStoryEnding(db.Model):
     __table_args__ = (db.UniqueConstraint("user_id", "level", "story", "ending", name="uq_hsk_story_ending"),)
 
 
+class HskWordStat(db.Model):
+    """How often one word was missed by one account (wrong game answers, "Not yet" on a flashcard).
+    Only counters, one row per account+level+word, so the teacher can see which words are hard.
+    Created automatically on start-up."""
+    __tablename__ = "hsk_word_stat"
+
+    id      = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id", ondelete="CASCADE"), nullable=False, index=True)
+    level   = db.Column(db.Integer, nullable=False)
+    n       = db.Column(db.Integer, nullable=False)
+    misses  = db.Column(db.Integer, default=0)
+    last_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    __table_args__ = (db.UniqueConstraint("user_id", "level", "n", name="uq_hsk_word_stat"),)
+
+
 class QuizStory(db.Model):
     """Optional reading passage for a quiz. When it exists the quiz is shown on ONE page: the story
     on top and every question below it. Separate table so no column migration is needed."""
