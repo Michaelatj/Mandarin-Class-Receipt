@@ -123,7 +123,7 @@
     } catch (e) {}
     if (res && res.msg) lines = lines.concat('<b>⭐ ' + esc(res.msg) + '</b>');   // game sets: points and badge news
     const review = (wrong || []).length
-      ? `<div class="gm-review"><b style="font-size:.8rem;font-family:inherit">Words to review</b>${wrong.map((w) => `<div><b>${esc(w.hanzi)}</b><span class="py">${esc(w.pinyin)} · </span>${esc(w.arti)}</div>`).join('')}</div>` : '';
+      ? `<div class="gm-review"><b style="font-size:1.05rem;font-family:inherit">Words to review</b>${wrong.map((w) => `<div><b>${esc(w.hanzi)}</b><span class="py">${esc(w.pinyin)} · </span>${esc(w.arti)}</div>`).join('')}</div>` : '';
     stage.innerHTML = `<div class="card gm-end">
       <h2>${great ? 'Excellent! 太棒了!' : 'Finished! 加油!'}</h2>
       <div class="gm-big">${score}</div>
@@ -395,7 +395,7 @@
       const [zh, py, id] = w.sentence;
       return { word: w,
         options: choices(w, 'hanzi'),
-        prompt: `<div class="gm-sent" lang="zh">${esc(zh.replace(w.hanzi, '＿＿'))}</div><div class="gm-meaning" style="font-size:1rem">${esc(id || '')}</div>`,
+        prompt: `<div class="gm-sent" lang="zh">${esc(zh.replace(w.hanzi, '＿＿'))}</div><div class="gm-meaning" style="font-size:1.2rem">${esc(id || '')}</div>`,
         reveal: `<b lang="zh">${esc(zh)}</b><br><span class="py">${esc(py || '')}</span>` };
     });
   }
@@ -406,7 +406,7 @@
     if (pool.length < 4) { notice('This selection has fewer than 4 riddles. Try "All words".'); return; }
     quiz10('riddle', pool, (w) => ({ word: w,
       options: choices(w, 'hanzi'),
-      prompt: `<div class="gm-meaning" style="font-size:.9rem">Teka-teki: siapa / apa aku?</div><div class="gm-riddle">${esc(w.riddle)}</div>`,
+      prompt: `<div class="gm-meaning" style="font-size:1.1rem">Teka-teki: siapa / apa aku?</div><div class="gm-riddle">${esc(w.riddle)}</div>`,
       reveal: `<b lang="zh">${esc(w.hanzi)}</b> <span class="py">${esc(w.pinyin)} · </span>${esc(w.arti)}` }));
   }
 

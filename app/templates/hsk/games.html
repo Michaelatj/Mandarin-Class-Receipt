@@ -4,8 +4,8 @@
 {% block qz_attrs %}data-page="hsk-games"{% endblock %}
 {% block head_extra %}
 {{ super() }}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/hsk.css') + '?v=8' }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/hsk-games.css') + '?v=12' }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hsk.css') + '?v=9' }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hsk-games.css') + '?v=13' }}">
 {% endblock %}
 
 {% block qz_body %}
@@ -27,6 +27,86 @@
     <label class="gm-check"><input type="checkbox" id="gm-showpy" checked> Show pinyin</label>
     <label class="gm-check"><input type="checkbox" id="gm-sound" checked> Sound</label>
   </div>
+
+  {% if gs_teacher %}
+  {# ---- teacher: bring your own material, then give it to students ---- #}
+  <div class="card gs-panel" id="gs-panel" data-level="{{ level }}" data-create-url="{{ url_for('gamesets.api_create') }}" data-update-url="{{ url_for('gamesets.api_update', set_id=0) }}" data-delete-url="{{ url_for('gamesets.api_delete', set_id=0) }}">
+    <div class="gs-head">
+      <div><b>🎯 My own material</b><small>Make games from your lesson words, give them to students, and let the points raise their badges.</small></div>
+      <button type="button" class="btn qz-btn-gold bsm" id="gs-add">➕ Add material</button>
+    </div>
+
+    <div id="gs-new" hidden>
+      <div class="gs-step">1. Make the prompt</div>
+      <div class="qz-row">
+        <div class="qz-field"><label for="gs-hsk">HSK level</label>
+          <select id="gs-hsk">{% for n in range(1, 7) %}<option value="{{ n }}" {% if n == level %}selected{% endif %}>HSK {{ n }}</option>{% endfor %}</select></div>
+        <div class="qz-field"><label for="gs-count">Number of words (6 to 40)</label><input type="number" id="gs-count" min="6" max="40" value="15"></div>
+      </div>
+      <label class="qz-student"><input type="checkbox" id="gs-sent" checked><span>Example sentences (for "Fill the blank")</span></label>
+      <label class="qz-student" style="margin-top:6px"><input type="checkbox" id="gs-riddle" checked><span>Riddles (for "Riddles")</span></label>
+      <textarea id="gs-prompt" class="qz-textarea" readonly data-no-i18n aria-label="Prompt" style="margin-top:10px;min-height:160px"></textarea>
+      <div class="qz-actions-row"><button type="button" class="btn bgh bsm" id="gs-copy">Copy prompt</button></div>
+
+      <div class="gs-step">2. Paste the chatbot's reply</div>
+      <p class="qz-hint-text">Paste the prompt into any free AI chatbot, replace the line that says to paste your lesson with your own lesson, then copy its reply here.</p>
+      <textarea id="gs-json" class="qz-textarea" data-no-i18n aria-label="Reply" placeholder="{&quot;title&quot;: &quot;...&quot;, &quot;words&quot;: [...]}" style="min-height:140px"></textarea>
+      <div class="qz-actions-row"><button type="button" class="btn qz-btn-gold bsm" id="gs-create">Create</button><button type="button" class="btn bgh bsm" id="gs-cancel">Cancel</button></div>
+      <div class="qz-errors" id="gs-errors" hidden></div>
+    </div>
+
+    {% for g in gs_sets %}
+    {% set taken = gs_assigned.get(g.id, []) %}
+    <div class="gs-set" data-set="{{ g.id }}">
+      <div class="gs-set-top">
+        <div class="gs-set-main">
+          <div class="gs-set-title" data-no-i18n>{{ g.title }}</div>
+          <div class="gs-set-meta">{{ g.words|length }} words · {% if g.assign_all %}all students{% else %}{{ taken|length }} student{{ '' if taken|length == 1 else 's' }}{% endif %} · {{ g.reward }} pts per game</div>
+        </div>
+        <div class="gs-set-btns">
+          <a class="btn bgh bsm" href="{{ url_for('gamesets.play', set_id=g.id) }}">Try it</a>
+          <button type="button" class="btn qz-btn-gold bsm" data-act="assign">Give to students</button>
+        </div>
+      </div>
+
+      <div class="gs-assign" hidden>
+        <label class="qz-student" style="margin-bottom:8px"><input type="checkbox" class="gs-all" {% if g.assign_all %}checked{% endif %}><span>All students</span></label>
+        <div class="gs-pick" {% if g.assign_all %}hidden{% endif %}>
+          {% if gs_students %}
+          <div class="qz-students">
+            {% for st in gs_students %}<label class="qz-student"><input type="checkbox" class="gs-stu" value="{{ st.id }}" {% if st.id in taken %}checked{% endif %}><span data-no-i18n>{{ st.name() }}</span></label>{% endfor %}
+          </div>
+          {% else %}<p class="qz-hint-text">No students have registered yet.</p>{% endif %}
+        </div>
+        <div class="qz-field" style="max-width:240px;margin-top:10px"><label>Points per game</label><input type="number" class="gs-reward" min="0" max="{{ gs_max_reward }}" value="{{ g.reward }}"></div>
+        <p class="qz-hint-text">A student gets this many points the first time they finish each game, and the same again for a great result. Every {{ gs_per_step }} points count as one class in a row for the badge. Use 0 for practice only.</p>
+        <div class="qz-actions-row"><button type="button" class="btn qz-btn-gold bsm" data-act="save">Save and notify new students</button><button type="button" class="btn bgh bsm" data-act="delete" style="color:var(--red)">Delete set</button></div>
+
+        {% set pl = gs_plays.get(g.id, {}) %}
+        {% set who = [] %}{% for st in gs_students %}{% if g.assign_all or st.id in taken or st.id in pl %}{% set _ = who.append(st) %}{% endif %}{% endfor %}
+        {% if who %}
+        <div class="gs-prog"><b>Progress</b>
+          {% for st in who %}{% set r = pl.get(st.id, (0, 0)) %}<div class="gs-prog-row"><span data-no-i18n>{{ st.name() }}</span><span>{{ r[0] }} game{{ '' if r[0] == 1 else 's' }} · ⭐ {{ r[1] }}</span></div>{% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+    {% if not gs_sets %}<p class="qz-hint-text" style="margin:0">Nothing yet. Add your lesson words and your students can play the games with exactly those words.</p>{% endif %}
+  </div>
+
+  {% elif gs_sets %}
+  {# ---- student: games the teacher made from the lesson ---- #}
+  <div class="card gs-panel">
+    <div class="gs-head"><div><b>🎯 From your teacher</b><small>Finish each game to earn points. You have ⭐ {{ gs_total }} points; {{ gs_to_next }} more and your badge climbs closer to the next level.</small></div></div>
+    {% for g in gs_sets %}
+    <div class="gs-set"><div class="gs-set-top">
+      <div class="gs-set-main"><div class="gs-set-title" data-no-i18n>{{ g.title }}</div><div class="gs-set-meta">{{ g.words|length }} words · ⭐ {{ gs_pts.get(g.id, 0) or 0 }} earned</div></div>
+      <div class="gs-set-btns"><a class="btn qz-btn-gold bsm" href="{{ url_for('gamesets.play', set_id=g.id) }}">Play</a></div>
+    </div></div>
+    {% endfor %}
+  </div>
+  {% endif %}
 
   <h2 class="gm-h2">🎮 Pick your game</h2>
   <div class="gm-menu">
@@ -55,4 +135,4 @@
 </div>
 {% endblock %}
 
-{% block page_scripts %}<script src="{{ url_for('static', filename='js/streak-overlay.js') + '?v=8' }}"></script><script src="{{ url_for('static', filename='js/hsk-stories' ~ level ~ '.js') + '?v=1' }}"></script><script src="{{ url_for('static', filename='js/hsk-games.js') + '?v=13' }}"></script>{% endblock %}
+{% block page_scripts %}<script src="{{ url_for('static', filename='js/streak-overlay.js') + '?v=8' }}"></script><script src="{{ url_for('static', filename='js/hsk-stories' ~ level ~ '.js') + '?v=1' }}"></script><script src="{{ url_for('static', filename='js/hsk-games.js') + '?v=13' }}"></script>{% if gs_teacher %}<script src="{{ url_for('static', filename='js/gamesets-panel.js') + '?v=1' }}"></script>{% endif %}{% endblock %}

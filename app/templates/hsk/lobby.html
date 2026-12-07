@@ -4,7 +4,7 @@
 {% block qz_attrs %}data-page="hsk-lobby"{% endblock %}
 {% block head_extra %}
 {{ super() }}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/hsk.css') + '?v=8' }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hsk.css') + '?v=9' }}">
 {% endblock %}
 
 {% block qz_body %}
@@ -34,12 +34,6 @@
   </div>
   {% endif %}
   {% endfor %}
-  <a class="card hk-course" href="{{ url_for('gamesets.index') }}">
-    <span class="hk-course-badge">🎯 Game sets</span>
-    <span class="hk-course-zh" lang="zh">课堂游戏</span>
-    <span class="hk-course-intro">{% if shell_user and shell_user.role == 'teacher' %}Make games from your own lesson words and give them to your students.{% else %}Games from your teacher's lessons. Finish them to earn points for your badge.{% endif %}</span>
-    <span class="hk-course-foot"><span></span><span class="hk-course-go">Open</span></span>
-  </a>
 </div>
 {% if not any_open %}
 <p class="qz-hint-text hk-foot">Nothing is unlocked for your account yet.</p>

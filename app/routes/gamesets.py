@@ -74,42 +74,38 @@ def _badge_key(user):
 
 
 # ---------------------------------------------------------------- pages
+# The teacher makes and gives out sets inside the Games page of Bonus Courses (see panel_data); a student
+# plays one on its own page, which is also where the notification leads.
 @gamesets_bp.route("/gamesets")
 @guard()
 def index(user):
-    back = url_for("hsk.lobby")
+    return redirect(url_for("hsk.lobby"))
+
+
+def panel_data(user):
+    """What the Games page needs to show the \"own material\" panel (teacher) or \"from your teacher\" (student)."""
     if user.role == "teacher":
         sets = GameSet.query.filter_by(teacher_id=user.id).order_by(GameSet.created_at.desc()).all()
-        given = dict(db.session.query(GameSetAssign.set_id, func.count(GameSetAssign.id)).group_by(GameSetAssign.set_id).all())
-        return render_template("gamesets/index.html", home=back, sets=sets, given=given, teacher=True)
+        ids = [g.id for g in sets]
+        assigned, plays = {}, {}
+        if ids:
+            for sid_set, stu in db.session.query(GameSetAssign.set_id, GameSetAssign.student_id).filter(GameSetAssign.set_id.in_(ids)):
+                assigned.setdefault(sid_set, set()).add(stu)
+            for set_id, stu, games, pts in (db.session.query(GameSetPlay.set_id, GameSetPlay.student_id,
+                                                              func.count(GameSetPlay.id), func.sum(GameSetPlay.points_awarded))
+                                            .filter(GameSetPlay.set_id.in_(ids), GameSetPlay.plays > 0)
+                                            .group_by(GameSetPlay.set_id, GameSetPlay.student_id)):
+                plays.setdefault(set_id, {})[stu] = (games, int(pts or 0))
+        return {"gs_teacher": True, "gs_sets": sets, "gs_students": _students(), "gs_assigned": assigned,
+                "gs_plays": plays, "gs_per_step": POINTS_PER_STEP, "gs_max_reward": MAX_REWARD}
     mine = [a.set_id for a in GameSetAssign.query.filter_by(student_id=user.id).all()]
     sets = (GameSet.query.filter(db.or_(GameSet.assign_all.is_(True), GameSet.id.in_(mine or [-1])))
             .order_by(GameSet.created_at.desc()).all())
     pts = dict(db.session.query(GameSetPlay.set_id, func.sum(GameSetPlay.points_awarded))
                .filter(GameSetPlay.student_id == user.id).group_by(GameSetPlay.set_id).all())
     total = total_points([user.id]).get(user.id, 0)
-    return render_template("gamesets/index.html", home=back, sets=sets, pts=pts, teacher=False,
-                           total=total, per_step=POINTS_PER_STEP, to_next=POINTS_PER_STEP - total % POINTS_PER_STEP)
-
-
-@gamesets_bp.route("/gamesets/new")
-@guard(teacher=True)
-def new(user):
-    return render_template("gamesets/new.html", home=url_for("gamesets.index"))
-
-
-@gamesets_bp.route("/gamesets/<int:set_id>")
-@guard(teacher=True)
-def detail(user, set_id):
-    gs = _get(user, set_id)
-    assigned_ids = {a.student_id for a in GameSetAssign.query.filter_by(set_id=gs.id).all()}
-    students = _students()
-    plays = {}
-    for sid, games, pts in (db.session.query(GameSetPlay.student_id, func.count(GameSetPlay.id), func.sum(GameSetPlay.points_awarded))
-                            .filter(GameSetPlay.set_id == gs.id, GameSetPlay.plays > 0).group_by(GameSetPlay.student_id).all()):
-        plays[sid] = (games, int(pts or 0))
-    return render_template("gamesets/detail.html", home=url_for("gamesets.index"), gs=gs, students=students,
-                           assigned_ids=assigned_ids, plays=plays, per_step=POINTS_PER_STEP, max_reward=MAX_REWARD)
+    return {"gs_teacher": False, "gs_sets": sets, "gs_pts": pts, "gs_total": total, "gs_per_step": POINTS_PER_STEP,
+            "gs_to_next": POINTS_PER_STEP - total % POINTS_PER_STEP}
 
 
 @gamesets_bp.route("/gamesets/<int:set_id>/play")
@@ -119,7 +115,7 @@ def play(user, set_id):
     best = {r.game: {"best": r.best or 0, "plays": r.plays or 0}
             for r in GameSetPlay.query.filter_by(set_id=gs.id, student_id=user.id).all()}
     total = total_points([user.id]).get(user.id, 0) if user.role == "student" else 0
-    resp = render_template("gamesets/play.html", home=url_for("gamesets.index"), gs=gs, best=best,
+    resp = render_template("gamesets/play.html", home=url_for("hsk.lobby"), gs=gs, best=best,
                            badge_key=_badge_key(user), scores=user.role == "student" and gs.reward > 0,
                            preview=user.role == "teacher", total=total, per_step=POINTS_PER_STEP)
     return resp, 200, {"Cache-Control": "no-store"}
@@ -225,7 +221,7 @@ def api_create(user):
     gs = GameSet(teacher_id=user.id, title=clean["title"], description=clean["description"], words=clean["words"])
     db.session.add(gs)
     db.session.commit()
-    return jsonify(ok=True, url=url_for("gamesets.detail", set_id=gs.id)), 201
+    return jsonify(ok=True, id=gs.id), 201
 
 
 @gamesets_bp.route("/gamesets/api/<int:set_id>/update", methods=["POST"])
