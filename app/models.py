@@ -392,3 +392,48 @@ class SlideDeck(db.Model):
     description = db.Column(db.String(500), default="")
     slides      = db.Column(db.JSON, nullable=False, default=list)
     created_at  = db.Column(db.DateTime, default=datetime.utcnow)
+
+
+class GameSet(db.Model):
+    """A word list the teacher made herself (pasted from a chatbot) that the Bonus Courses games can be
+    played with. Words live in one JSON column, in the same shape as the HSK word lists.
+    Created automatically on start-up (db.create_all)."""
+    __tablename__ = "game_set"
+
+    id          = db.Column(db.Integer, primary_key=True)
+    teacher_id  = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False, index=True)
+    title       = db.Column(db.String(200), nullable=False)
+    description = db.Column(db.String(500), default="")
+    words       = db.Column(db.JSON, nullable=False, default=list)
+    reward      = db.Column(db.Integer, default=10)          # points for a first finish of each game; the same again for a great result
+    assign_all  = db.Column(db.Boolean, default=False)
+    created_at  = db.Column(db.DateTime, default=datetime.utcnow)
+
+
+class GameSetAssign(db.Model):
+    """A game set given to one specific student."""
+    __tablename__ = "game_set_assign"
+    __table_args__ = (db.UniqueConstraint("set_id", "student_id", name="uq_game_set_assign"),)
+
+    id          = db.Column(db.Integer, primary_key=True)
+    set_id      = db.Column(db.Integer, db.ForeignKey("game_set.id", ondelete="CASCADE"), nullable=False, index=True)
+    student_id  = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False, index=True)
+    assigned_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+
+class GameSetPlay(db.Model):
+    """One student's results in one game of one set: best score, times played and the badge points earned.
+    The sum of points_awarded over a student's rows is what lifts the badge (see services/gamepoints.py)."""
+    __tablename__ = "game_set_play"
+    __table_args__ = (db.UniqueConstraint("set_id", "student_id", "game", name="uq_game_set_play"),)
+
+    id             = db.Column(db.Integer, primary_key=True)
+    set_id         = db.Column(db.Integer, nullable=False, index=True)   # deliberately NOT a foreign key: deleting a set keeps the points
+    student_id     = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False, index=True)
+    game           = db.Column(db.String(20), nullable=False)
+    best           = db.Column(db.Integer, default=0)
+    plays          = db.Column(db.Integer, default=0)
+    got_play       = db.Column(db.Boolean, default=False)    # the "finished it once" points were paid
+    got_great      = db.Column(db.Boolean, default=False)    # the "great result" points were paid
+    points_awarded = db.Column(db.Integer, default=0)
+    last_at        = db.Column(db.DateTime, default=datetime.utcnow)

@@ -52,7 +52,7 @@
   async function load() {
     const [d, p] = await Promise.all([
       fetch(DATA_URL, { credentials: 'same-origin' }).then((r) => r.json()),
-      fetch('/hsk' + LEVEL + '/progress', { credentials: 'same-origin' }).then((r) => r.json()).catch(() => ({ known: [] })),
+      app.dataset.noProgress ? Promise.resolve({ known: [] }) : fetch('/hsk' + LEVEL + '/progress', { credentials: 'same-origin' }).then((r) => r.json()).catch(() => ({ known: [] })),
     ]);
     words = d; knownSet = new Set((p && p.known) || []);
   }
@@ -117,10 +117,11 @@
     let res = null;
     try {
       const r = await fetch(SCORE_URL, { method: 'POST', credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf }, body: JSON.stringify({ game, score, wrong: (wrong || []).map((w) => Number(w.n)).filter((n) => n > 0).slice(0, 8) }) });
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf }, body: JSON.stringify({ game, score, great: !!great, wrong: (wrong || []).map((w) => Number(w.n)).filter((n) => n > 0).slice(0, 8) }) });
       res = await r.json();
       if (res && res.ok) { best[game] = { best: res.best, plays: res.plays }; paintBest(); }
     } catch (e) {}
+    if (res && res.msg) lines = lines.concat('<b>⭐ ' + esc(res.msg) + '</b>');   // game sets: points and badge news
     const review = (wrong || []).length
       ? `<div class="gm-review"><b style="font-size:.8rem;font-family:inherit">Words to review</b>${wrong.map((w) => `<div><b>${esc(w.hanzi)}</b><span class="py">${esc(w.pinyin)} · </span>${esc(w.arti)}</div>`).join('')}</div>` : '';
     stage.innerHTML = `<div class="card gm-end">
@@ -134,7 +135,7 @@
     $('gm-again').focus({ preventScroll: true });
     $('gm-back').onclick = backToMenu;
     if (window.StreakOverlay && (great || score > 0)) {
-      later(() => window.StreakOverlay.burst(BADGE, great), 250);
+      later(() => window.StreakOverlay.burst(res && res.tier_up ? res.badge_key : BADGE, great || !!(res && res.tier_up)), 250);
     }
   }
   /* ---------- leaderboard (top 10 of one game; one tiny request when the menu opens or the game is changed) ---------- */
