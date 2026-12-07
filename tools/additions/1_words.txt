@@ -1,0 +1,88 @@
+14 | 客气=kèqi=sopan; sungkan ‖ 别客气=bié kèqi=jangan sungkan
+15 | 不要紧=bú yàojǐn=tidak apa-apa; tidak masalah ‖ 不要说话=búyào shuōhuà=jangan bicara
+43 | 读书人=dúshūrén=orang terpelajar ‖ 爱读书=ài dúshū=suka membaca/belajar
+45 | 说对不起=shuō duìbuqǐ=mengucapkan maaf ‖ 对不起你=duìbuqǐ nǐ=berbuat salah kepadamu
+52 | 大房间=dà fángjiān=kamar besar ‖ 小房间=xiǎo fángjiān=kamar kecil
+72 | 很好吃=hěn hǎochī=sangat enak ‖ 不好吃=bù hǎochī=tidak enak
+73 | 很好看=hěn hǎokàn=sangat bagus/cantik ‖ 不好看=bù hǎokàn=tidak bagus
+74 | 很好听=hěn hǎotīng=sangat enak didengar ‖ 好听的歌=hǎotīng de gē=lagu yang enak didengar
+75 | 很好玩儿=hěn hǎowánr=sangat seru ‖ 好玩儿的地方=hǎowánr de dìfang=tempat yang seru
+87 | 我的家人=wǒ de jiārén=keluargaku ‖ 爱家人=ài jiārén=menyayangi keluarga
+90 | 吃饺子=chī jiǎozi=makan pangsit ‖ 包饺子=bāo jiǎozi=membuat pangsit
+96 | 觉得好=juéde hǎo=merasa bagus ‖ 我觉得不错=wǒ juéde búcuò=menurutku lumayan bagus
+98 | 开车去=kāichē qù=pergi dengan mobil ‖ 不开车=bù kāichē=tidak menyetir
+100 | 去看病=qù kànbìng=pergi berobat ‖ 给他看病=gěi tā kànbìng=memeriksa/mengobati dia
+120 | 没关系的=méi guānxi de=tidak masalah kok ‖ 有关系=yǒu guānxi=ada hubungannya
+132 | 哪个人=nǎge rén=orang yang mana ‖ 哪个好=nǎge hǎo=yang mana yang bagus
+133 | 去哪里=qù nǎlǐ=pergi ke mana ‖ 哪里哪里=nǎlǐ nǎlǐ=ah, tidak juga (merendah saat dipuji)
+134 | 去哪儿=qù nǎr=pergi ke mana ‖ 在哪儿=zài nǎr=di mana
+135 | 哪些人=nǎxiē rén=orang-orang yang mana ‖ 哪些书=nǎxiē shū=buku-buku yang mana
+138 | 那个人=nàge rén=orang itu ‖ 那个好=nàge hǎo=yang itu bagus
+139 | 在那里=zài nàlǐ=di sana ‖ 去那里=qù nàlǐ=pergi ke sana
+140 | 在那儿=zài nàr=di sana ‖ 到那儿=dào nàr=sampai di sana
+141 | 那些人=nàxiē rén=orang-orang itu ‖ 那些书=nàxiē shū=buku-buku itu
+143 | 有男朋友=yǒu nánpéngyou=punya pacar laki-laki ‖ 我的男朋友=wǒ de nánpéngyou=pacar priaku
+148 | 你们的=nǐmen de=milik kalian ‖ 你们好=nǐmen hǎo=halo semuanya
+153 | 大女儿=dà nǚ'ér=anak perempuan sulung ‖ 小女儿=xiǎo nǚ'ér=anak perempuan bungsu
+154 | 有女朋友=yǒu nǚpéngyou=punya pacar perempuan ‖ 我的女朋友=wǒ de nǚpéngyou=pacar wanitaku
+155 | 女士们=nǚshìmen=ibu-ibu sekalian ‖ 王女士=Wáng nǚshì=Ibu Wang
+161 | 起床了=qǐchuáng le=sudah bangun ‖ 早起床=zǎo qǐchuáng=bangun pagi
+166 | 请问一下=qǐngwèn yíxià=permisi, boleh tanya sebentar ‖ 请问，几点了=qǐngwèn, jǐ diǎn le=permisi, jam berapa sekarang
+174 | 大商店=dà shāngdiàn=toko besar ‖ 去商店=qù shāngdiàn=pergi ke toko
+181 | 是谁=shì shéi=siapa itu ‖ 谁的=shéi de=punya siapa
+189 | 用手机=yòng shǒujī=memakai ponsel ‖ 新手机=xīn shǒujī=ponsel baru
+191 | 去书店=qù shūdiàn=pergi ke toko buku ‖ 大书店=dà shūdiàn=toko buku besar
+194 | 睡了=shuì le=sudah tidur ‖ 睡不着=shuì bù zháo=tidak bisa tidur
+195 | 去睡觉=qù shuìjiào=pergi tidur ‖ 睡午觉=shuì wǔjiào=tidur siang
+197 | 不说话=bù shuōhuà=tidak bicara; diam ‖ 说话声=shuōhuà shēng=suara orang bicara
+203 | 他们的=tāmen de=milik mereka ‖ 他们俩=tāmen liǎ=mereka berdua
+204 | 它们的=tāmen de=milik mereka (hewan/benda) ‖ 它=tā=dia/itu (untuk hewan atau benda)
+205 | 她们的=tāmen de=milik mereka (perempuan) ‖ 她=tā=dia (perempuan)
+210 | 听不见=tīng bu jiàn=tidak terdengar ‖ 听见了=tīngjiàn le=sudah mendengar
+213 | 在外边=zài wàibian=di luar ‖ 里边=lǐbian=dalam; bagian dalam
+216 | 吃晚饭=chī wǎnfàn=makan malam ‖ 做晚饭=zuò wǎnfàn=memasak makan malam
+217 | 今天晚上=jīntiān wǎnshang=malam ini ‖ 晚上好=wǎnshang hǎo=selamat malam
+218 | 喂喂=wèi wèi=halo? halo? ‖ 喂，你好=wèi, nǐ hǎo=halo (di telepon)
+222 | 我们的=wǒmen de=milik kami/kita ‖ 我们俩=wǒmen liǎ=kami berdua
+224 | 吃午饭=chī wǔfàn=makan siang ‖ 做午饭=zuò wǔfàn=memasak makan siang
+225 | 喜欢吃=xǐhuan chī=suka makan ‖ 不喜欢=bù xǐhuan=tidak suka
+227 | 下大雨=xià dàyǔ=hujan lebat ‖ 下雨了=xià yǔ le=hujan sudah turun
+228 | 下班了=xiàbān le=sudah pulang kerja ‖ 下班后=xiàbān hòu=setelah pulang kerja
+229 | 下课了=xiàkè le=kelas sudah selesai ‖ 下课后=xiàkè hòu=setelah kelas selesai
+230 | 今天下午=jīntiān xiàwǔ=siang/sore ini ‖ 下午好=xiàwǔ hǎo=selamat siang/sore
+231 | 王先生=Wáng xiānsheng=Tuan Wang ‖ 先生们=xiānshengmen=bapak-bapak sekalian
+232 | 现在就=xiànzài jiù=sekarang juga ‖ 从现在起=cóng xiànzài qǐ=mulai sekarang
+235 | 小朋友们=xiǎopéngyoumen=anak-anak ‖ 好朋友=hǎo péngyou=teman baik
+237 | 上小学=shàng xiǎoxué=bersekolah di SD ‖ 小学老师=xiǎoxué lǎoshī=guru SD
+238 | 小学生们=xiǎoxuéshēngmen=para murid SD ‖ 一个小学生=yí ge xiǎoxuéshēng=seorang murid SD
+244 | 这个星期日=zhège xīngqīrì=Minggu ini ‖ 星期日见=xīngqīrì jiàn=sampai jumpa hari Minggu
+245 | 星期天见=xīngqītiān jiàn=sampai jumpa hari Minggu ‖ 下个星期天=xià ge xīngqītiān=Minggu depan
+246 | 休息一下=xiūxi yíxià=istirahat sebentar ‖ 休息日=xiūxirì=hari libur
+249 | 学习汉语=xuéxí Hànyǔ=belajar bahasa Mandarin ‖ 好好学习=hǎohāo xuéxí=belajar dengan giat
+253 | 也是=yě shì=juga adalah ‖ 也不=yě bù=juga tidak
+256 | 看医生=kàn yīshēng=pergi ke dokter ‖ 女医生=nǚ yīshēng=dokter perempuan
+258 | 吃一半=chī yíbàn=makan setengah ‖ 一半儿=yíbànr=setengah (logat Utara)
+260 | 一把椅子=yì bǎ yǐzi=sebuah kursi ‖ 坐椅子=zuò yǐzi=duduk di kursi
+262 | 一些人=yìxiē rén=beberapa orang ‖ 一些东西=yìxiē dōngxi=beberapa barang
+265 | 有点儿累=yǒudiǎnr lèi=agak lelah ‖ 有点儿贵=yǒudiǎnr guì=agak mahal
+266 | 有些人=yǒuxiē rén=sebagian orang ‖ 有些时候=yǒuxiē shíhou=kadang-kadang
+268 | 十元=shí yuán=sepuluh yuan ‖ 一百元=yì bǎi yuán=seratus yuan
+271 | 在家=zài jiā=di rumah ‖ 在学校=zài xuéxiào=di sekolah
+274 | 吃早饭=chī zǎofàn=sarapan ‖ 做早饭=zuò zǎofàn=memasak sarapan
+275 | 早上好=zǎoshang hǎo=selamat pagi ‖ 明天早上=míngtiān zǎoshang=besok pagi
+277 | 最近怎么样=zuìjìn zěnmeyàng=belakangan ini bagaimana ‖ 天气怎么样=tiānqì zěnmeyàng=cuacanya bagaimana
+279 | 这是=zhè shì=ini adalah ‖ 这样=zhèyàng=begini; seperti ini
+280 | 这边请=zhèbiān qǐng=silakan lewat sini ‖ 这边儿=zhèbiānr=sebelah sini (logat Utara)
+281 | 这个人=zhège rén=orang ini ‖ 这个好=zhège hǎo=yang ini bagus
+282 | 在这里=zài zhèlǐ=di sini ‖ 来这里=lái zhèlǐ=datang ke sini
+283 | 在这儿=zài zhèr=di sini ‖ 来这儿=lái zhèr=datang ke sini
+284 | 这些人=zhèxiē rén=orang-orang ini ‖ 这些书=zhèxiē shū=buku-buku ini
+286 | 正在看书=zhèngzài kànshū=sedang membaca ‖ 正在忙=zhèngzài máng=sedang sibuk
+288 | 不知道=bù zhīdào=tidak tahu ‖ 我知道了=wǒ zhīdào le=aku sudah tahu/mengerti
+290 | 中文书=Zhōngwén shū=buku berbahasa Mandarin ‖ 学中文=xué Zhōngwén=belajar bahasa Mandarin
+291 | 中午好=zhōngwǔ hǎo=selamat siang ‖ 明天中午=míngtiān zhōngwǔ=besok siang
+292 | 上中学=shàng zhōngxué=bersekolah di SMP/SMA ‖ 中学老师=zhōngxué lǎoshī=guru SMP/SMA
+293 | 中学生们=zhōngxuéshēngmen=para pelajar SMP/SMA ‖ 一个中学生=yí ge zhōngxuéshēng=seorang pelajar SMP/SMA
+295 | 一张桌子=yì zhāng zhuōzi=sebuah meja ‖ 桌子上=zhuōzi shang=di atas meja
+297 | 昨天晚上=zuótiān wǎnshang=tadi malam ‖ 昨天下午=zuótiān xiàwǔ=kemarin sore
+300 | 做饭了=zuò fàn le=sudah memasak ‖ 会做饭=huì zuò fàn=bisa memasak

@@ -2834,7 +2834,7 @@ body.so-open { overflow: hidden; }
   --green: #3f8f5b; --green-soft: #d8efdf;
   --bg: #eaf1df; --surface: #fbfaf2; --surface2: #f1f4e6;
   --border: #d3deba; --border2: #bccd9d;
-  --text: #28372a; --text2: #435544; --text3: #66786a;
+  --text: #28372a; --text2: #435544; --text3: #5a6c5e;
   --sidebar-bg: #2f4d37; --sidebar-border: rgba(255,255,255,.14);
   --shadow: 0 1px 3px rgba(40,70,40,.1), 0 6px 20px rgba(40,70,40,.08);
   --shadow-md: 0 8px 28px rgba(40,70,40,.16);
@@ -2995,3 +2995,8 @@ body::before {
 .sound-toggle { margin: 0 8px 0 auto; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: .95rem; line-height: 1; cursor: pointer;
   background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.28); color: #fff; flex-shrink: 0; }
 .sound-toggle:hover { background: rgba(255,255,255,.2); }
+
+/* Insights: thin progress meter inside a row (Bonus Courses progress, game popularity) */
+.ins-row-meter .ins-row-main { flex: 1; }
+.ins-meter { height: 6px; border-radius: 100px; background: var(--border); overflow: hidden; margin-top: 6px; }
+.ins-meter i { display: block; height: 100%; border-radius: inherit; background: var(--green); transition: width .6s cubic-bezier(.22,.61,.36,1); }

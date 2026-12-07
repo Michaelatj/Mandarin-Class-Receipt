@@ -77,6 +77,92 @@ def _bars(values, key_list):
     return [round(v / top * 100, 1) for v in values]
 
 
+GAME_LABELS = [("race", "🏎️", "Racing"), ("speed", "⚡", "Speed round"), ("ladder", "🪜", "Level ladder"),
+               ("memory", "🃏", "Memory match"), ("match", "🔗", "Draw the lines"), ("fill", "✏️", "Fill the blank"),
+               ("riddle", "🧩", "Riddles"), ("story", "📖", "Story time")]
+
+
+def _bonus_insights(students, now):
+    """Bonus Courses numbers for the Insights tab. Only a handful of grouped queries (no per-student loops over
+    the database), so the tab stays light on a small serverless database."""
+    from ..models import BonusAccess, HskActivity, HskGame, HskKnown, HskWordStat
+    from ..routes.hsk import LEVELS, _entries
+
+    week_ago = now - timedelta(days=7)
+    sids = [u.id for u in students]
+    out = {"rows": [], "active": 0, "total": len(students), "idle": [], "levels": [], "games": [], "hard": [],
+           "not_started": []}
+    if not sids:
+        return out
+
+    acts, games, known = defaultdict(list), defaultdict(list), defaultdict(int)
+    for a in HskActivity.query.filter(HskActivity.user_id.in_(sids)).all():
+        acts[a.user_id].append(a)
+    for g in HskGame.query.filter(HskGame.user_id.in_(sids)).all():
+        games[g.user_id].append(g)
+    known_by_level = defaultdict(int)
+    for uid, lv, cnt in (db.session.query(HskKnown.user_id, HskKnown.level, func.count(HskKnown.id))
+                         .filter(HskKnown.user_id.in_(sids)).group_by(HskKnown.user_id, HskKnown.level).all()):
+        known[uid] += cnt
+        known_by_level[lv] += cnt
+
+    rows = []
+    for u in students:
+        stamps = [a.last_at for a in acts[u.id] if a.last_at] + [g.last_at for g in games[u.id] if g.last_at]
+        last = max(stamps) if stamps else None
+        rows.append({"name": u.name(), "last": _wib(last) if last else None, "recent": bool(last and last >= week_ago),
+                     "reviews": sum(a.reviews or 0 for a in acts[u.id]), "plays": sum(g.plays or 0 for g in games[u.id]),
+                     "known": known[u.id], "_sort": last or datetime.min})
+    rows.sort(key=lambda r: r["_sort"], reverse=True)
+    out.update(rows=rows[:12], active=sum(1 for r in rows if r["recent"]),
+               idle=[r["name"] for r in rows if not r["recent"]][:8])
+
+    # who has a level unlocked but never opened it
+    access = defaultdict(set)
+    for a in BonusAccess.query.filter(BonusAccess.student_id.in_(sids)).all():
+        access[a.level].add(a.student_id)
+    started = {uid for uid in sids if acts[uid] or games[uid] or known[uid]}
+    unlocked_any = set().union(*access.values()) if access else set()
+    names = {u.id: u.name() for u in students}
+    out["not_started"] = sorted(names[uid] for uid in unlocked_any - started)[:8]
+
+    # per level: how many students can open it, and how much of it they have mastered
+    for lv in sorted(LEVELS):
+        n_words = len(_entries(lv))
+        who = access.get(lv, set())
+        if not who:
+            continue
+        recent = {a.user_id for uid in who for a in acts[uid] if a.level == lv and a.last_at and a.last_at >= week_ago}
+        pct = round(known_by_level.get(lv, 0) / (len(who) * n_words) * 100, 1) if n_words else 0
+        out["levels"].append({"name": LEVELS[lv]["name"], "students": len(who), "active": len(recent),
+                              "mastered": known_by_level.get(lv, 0), "words": n_words, "pct": pct})
+
+    # which games are played (all 8 listed, so a game nobody touches is visible too)
+    played = {g: (plays or 0, players) for g, plays, players in
+              db.session.query(HskGame.game, func.sum(HskGame.plays), func.count(func.distinct(HskGame.user_id)))
+              .filter(HskGame.user_id.in_(sids)).group_by(HskGame.game).all()}
+    top = max([p for p, _ in played.values()] + [1])
+    out["games"] = sorted(({"key": k, "icon": icon, "name": name, "plays": int(played.get(k, (0, 0))[0]),
+                            "players": played.get(k, (0, 0))[1],
+                            "pct": round(int(played.get(k, (0, 0))[0]) / top * 100)} for k, icon, name in GAME_LABELS),
+                          key=lambda g: -g["plays"])
+
+    # the words students miss most (wrong game answers and "Not yet" on flashcards), top 8 across levels
+    hard = (db.session.query(HskWordStat.level, HskWordStat.n, func.sum(HskWordStat.misses),
+                             func.count(func.distinct(HskWordStat.user_id)))
+            .filter(HskWordStat.user_id.in_(sids))
+            .group_by(HskWordStat.level, HskWordStat.n)
+            .order_by(func.sum(HskWordStat.misses).desc()).limit(8).all())
+    for lv, n, misses, who in hard:
+        if lv not in LEVELS or not (misses or 0):
+            continue
+        e = next((x for x in _entries(lv) if x["n"] == n), None)
+        if e:
+            out["hard"].append({"hanzi": e["hanzi"], "pinyin": e["pinyin"], "arti": e["arti"], "level": LEVELS[lv]["name"],
+                                "misses": int(misses), "students": who})
+    return out
+
+
 def build_insights(teacher, now=None):
     now = now or datetime.utcnow()
     months = _last_months(now, 6)
@@ -256,28 +342,13 @@ def build_insights(teacher, now=None):
                         "rate": round(ok / seen * 100), "seen": seen})
     hardest.sort(key=lambda x: (x["rate"], -x["seen"]))
 
-    # ───────── Bonus Courses: who practised and played ─────────
-    from ..models import HskActivity, HskGame, HskKnown
-    week_ago = now - timedelta(days=7)
-    bonus_rows = []
-    sids = [u.id for u in students]
-    if sids:
-        acts = defaultdict(list); games = defaultdict(list); known = defaultdict(int)
-        for a in HskActivity.query.filter(HskActivity.user_id.in_(sids)).all():
-            acts[a.user_id].append(a)
-        for g in HskGame.query.filter(HskGame.user_id.in_(sids)).all():
-            games[g.user_id].append(g)
-        for (uid, n) in db.session.query(HskKnown.user_id, db.func.count(HskKnown.id)).filter(HskKnown.user_id.in_(sids)).group_by(HskKnown.user_id).all():
-            known[uid] = n
-        for u in students:
-            stamps = [a.last_at for a in acts[u.id] if a.last_at] + [g.last_at for g in games[u.id] if g.last_at]
-            last = max(stamps) if stamps else None
-            bonus_rows.append({"name": u.name(), "last": _wib(last) if last else None, "recent": bool(last and last >= week_ago),
-                               "reviews": sum(a.reviews or 0 for a in acts[u.id]), "plays": sum(g.plays or 0 for g in games[u.id]),
-                               "known": known[u.id], "_sort": last or datetime.min})
-        bonus_rows.sort(key=lambda r: r["_sort"], reverse=True)
-    bonus = {"rows": bonus_rows[:12], "active": sum(1 for r in bonus_rows if r["recent"]), "total": len(bonus_rows),
-             "idle": [r["name"] for r in bonus_rows if not r["recent"]][:8]}
+    # ───────── Bonus Courses: who practised, what they play, which words are hard ─────────
+    try:
+        bonus = _bonus_insights(students, now)
+    except Exception:                      # a problem in this card must never break the whole Insights tab
+        import logging
+        logging.getLogger(__name__).exception("bonus insights failed")
+        bonus = {"rows": [], "active": 0, "total": 0, "idle": [], "levels": [], "games": [], "hard": [], "not_started": []}
 
     return {
         "bonus": bonus,

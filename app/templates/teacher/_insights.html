@@ -144,6 +144,51 @@
     {% else %}<div class="ins-empty">No students yet.</div>{% endif %}
   </section>
 
+  {% if d.bonus.levels %}
+  <section class="card">
+    <div class="card-title"><span class="card-title-icon">📚</span> Bonus Courses progress</div>
+    <div class="ins-list">
+      {% for l in d.bonus.levels %}
+      <div class="ins-row ins-row-meter">
+        <div class="ins-row-main"><b>{{ l.name }}</b><span>{{ l.students }} student{{ '' if l.students == 1 else 's' }} unlocked · {{ l.active }} active this week · {{ l.mastered }} words mastered in total</span>
+          <div class="ins-meter" role="img" aria-label="{{ l.pct }}% of the level mastered on average"><i style="width:{{ [l.pct, 100]|min }}%"></i></div></div>
+        <div class="ins-row-val">{{ l.pct }}%</div>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="ins-note">The percentage is the share of the level's words that unlocked students have marked as mastered.</p>
+    {% if d.bonus.not_started %}<p class="ins-note"><b>Unlocked but never opened:</b> {{ d.bonus.not_started|join(', ') }}</p>{% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span class="card-title-icon">🎯</span> Words students miss most</div>
+    {% if d.bonus.hard %}
+    <div class="ins-list">
+      {% for w in d.bonus.hard %}
+      <div class="ins-row">
+        <div class="ins-row-main"><b lang="zh" data-no-i18n>{{ w.hanzi }} <span style="font-weight:400">{{ w.pinyin }}</span></b><span data-no-i18n>{{ w.arti }} · {{ w.level }}</span></div>
+        <div class="ins-row-val bad">{{ w.misses }}× · {{ w.students }} student{{ '' if w.students == 1 else 's' }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="ins-note">Counted from wrong game answers and “Not yet” on flashcards. Good words to repeat in your next class.</p>
+    {% else %}<div class="ins-empty">Nothing yet. Words show up here once students get some wrong in games or flashcards.</div>{% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span class="card-title-icon">🕹️</span> Which games they play</div>
+    <div class="ins-list">
+      {% for g in d.bonus.games %}
+      <div class="ins-row ins-row-meter">
+        <div class="ins-row-main"><b>{{ g.icon }} {{ g.name }}</b><span>{{ g.players }} player{{ '' if g.players == 1 else 's' }}</span>
+          <div class="ins-meter"><i style="width:{{ g.pct }}%"></i></div></div>
+        <div class="ins-row-val {{ '' if g.plays else 'muted' }}">{{ g.plays }} play{{ '' if g.plays == 1 else 's' }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
   <section class="card">
     <div class="card-title"><span class="card-title-icon">📝</span> Quizzes</div>
     {% if qz.rows %}

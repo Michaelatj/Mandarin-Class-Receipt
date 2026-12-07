@@ -4,8 +4,8 @@
 {% block qz_attrs %}data-page="hsk-flash"{% endblock %}
 {% block head_extra %}
 {{ super() }}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/hsk.css') + '?v=7' }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/hsk-games.css') + '?v=4' }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hsk.css') + '?v=8' }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hsk-games.css') + '?v=12' }}">
 {% endblock %}
 
 {% block qz_body %}
@@ -57,6 +57,7 @@
         <button type="button" class="hk-ans hk-ans-yes" id="fc-know"><svg class="hk-i"><use href="#i-check"/></svg>Got it</button>
         <button type="button" class="hk-round" id="fc-next" aria-label="Next card" title="Next"><svg class="hk-i"><use href="#i-right"/></svg></button>
       </div>
+      <p class="hk-keys"><kbd>←</kbd> <kbd>→</kbd> previous / next card · <kbd>Space</kbd> flip</p>
     </div>
 
     <div class="hk-panel" id="fc-done" hidden>
@@ -75,4 +76,4 @@
 <script type="application/json" id="hsk-data">{{ items|tojson }}</script>
 {% endblock %}
 
-{% block page_scripts %}<script src="{{ url_for('static', filename='js/hsk.js') + '?v=10' }}"></script>{% endblock %}
+{% block page_scripts %}<script src="{{ url_for('static', filename='js/hsk.js') + '?v=11' }}"></script>{% endblock %}

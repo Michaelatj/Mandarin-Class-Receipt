@@ -1,0 +1,27 @@
+1 | 好啊=hǎo a=bagus! / boleh! ‖ 是啊=shì a=iya, benar
+2 | 爱好者=àihàozhě=penggemar ‖ 兴趣爱好=xìngqù àihào=minat dan hobi
+43 | 告诉他=gàosu tā=memberi tahu dia ‖ 别告诉别人=bié gàosu biérén=jangan beri tahu orang lain
+78 | 开始学习=kāishǐ xuéxí=mulai belajar ‖ 重新开始=chóngxīn kāishǐ=mulai dari awal lagi
+79 | 开学日=kāixuérì=hari pertama masuk sekolah ‖ 开学了=kāixué le=sekolah sudah mulai
+82 | 可能是=kěnéng shì=mungkin adalah ‖ 不可能=bù kěnéng=tidak mungkin
+83 | 一条裤子=yì tiáo kùzi=sehelai celana ‖ 长裤子=cháng kùzi=celana panjang
+101 | 在门口=zài ménkǒu=di depan pintu ‖ 门口见=ménkǒu jiàn=bertemu di depan pintu
+102 | 买门票=mǎi ménpiào=membeli tiket masuk ‖ 一张门票=yì zhāng ménpiào=selembar tiket masuk
+113 | 在旁边=zài pángbiān=di samping ‖ 旁边的人=pángbiān de rén=orang di sebelah
+115 | 去跑步=qù pǎobù=pergi lari ‖ 跑步鞋=pǎobù xié=sepatu lari
+122 | 让我看看=ràng wǒ kànkan=biarkan aku lihat ‖ 让你久等了=ràng nǐ jiǔ děng le=maaf membuatmu menunggu lama
+126 | 上面有=shàngmiàn yǒu=di atas ada ‖ 在上面=zài shàngmiàn=di bagian atas
+134 | 一块手表=yí kuài shǒubiǎo=sebuah jam tangan ‖ 戴手表=dài shǒubiǎo=memakai jam tangan
+135 | 一个书包=yí ge shūbāo=sebuah tas sekolah ‖ 新书包=xīn shūbāo=tas sekolah baru
+144 | 会跳舞=huì tiàowǔ=bisa menari ‖ 跳舞比赛=tiàowǔ bǐsài=lomba menari
+151 | 网上买=wǎngshang mǎi=beli online ‖ 网上聊天=wǎngshang liáotiān=mengobrol online
+153 | 各位=gèwèi=hadirin sekalian ‖ 三位老师=sān wèi lǎoshī=tiga orang guru
+155 | 希望你=xīwàng nǐ=berharap kamu ‖ 很大的希望=hěn dà de xīwàng=harapan besar
+157 | 去洗手间=qù xǐshǒujiān=pergi ke toilet ‖ 男洗手间=nán xǐshǒujiān=toilet pria
+159 | 在下面=zài xiàmiàn=di bawah ‖ 下面有=xiàmiàn yǒu=di bawah ada
+164 | 贵姓=guìxìng=siapa nama marga Anda (sopan) ‖ 你姓什么=nǐ xìng shénme=margamu apa
+166 | 什么颜色=shénme yánsè=warna apa ‖ 红颜色=hóng yánsè=warna merah
+167 | 大眼睛=dà yǎnjing=mata besar ‖ 闭眼睛=bì yǎnjing=menutup mata
+169 | 去药店=qù yàodiàn=pergi ke apotek ‖ 药店老板=yàodiàn lǎobǎn=pemilik apotek
+194 | 自己做=zìjǐ zuò=mengerjakan sendiri ‖ 我自己=wǒ zìjǐ=aku sendiri
+196 | 走路去=zǒulù qù=pergi berjalan kaki ‖ 走路回家=zǒulù huí jiā=pulang jalan kaki

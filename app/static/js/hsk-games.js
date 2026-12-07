@@ -16,6 +16,7 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const short = (w) => String(w.arti).split(/[;；]/)[0].trim();
+  const notice = (m) => (window.UI && UI.alert ? UI.alert(m) : window.alert(m));   // our own dialog, falls back to the browser's
 
   let words = [], knownSet = new Set(), timers = [];
   const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
@@ -34,6 +35,7 @@
   const soundBox = document.getElementById('gm-sound');
   if (soundBox && window.AudioKit) { soundBox.checked = !window.AudioKit.muted(); soundBox.addEventListener('change', () => window.AudioKit.setMuted(!soundBox.checked)); }
   document.addEventListener('change', (e) => {
+    if (e.target.id === 'gm-theme' || e.target.id === 'gm-unknown') markAvailability();
     if (e.target.id === 'gm-showpy') { SET.py = e.target.checked; applySet(); }
     if (e.target.id === 'gm-showmean') { SET.mean = e.target.checked; applySet(); }
   });
@@ -56,8 +58,26 @@
   }
   const ready = load().then(() => {
     if (!words.some((w) => w.riddle)) { const t = document.querySelector('.gm-tile[data-game="riddle"]'); if (t) t.hidden = true; }   // riddles exist only for some levels
+    markAvailability();
   }).catch(() => { words = []; });
 
+  /* games that need special words (riddles, example sentences) can be short on them in one theme: say so up front */
+  const hasSentence = (w) => w.sentence && w.sentence[0] && w.sentence[0].includes(w.hanzi);
+  function unavailable(game, list) {
+    if (game === 'riddle') { const n = list.filter((w) => w.riddle).length; if (n < 4) return 'Only ' + n + ' riddle' + (n === 1 ? '' : 's') + ' for this selection (at least 4 are needed). Try "All words".'; }
+    if (game === 'fill') { const n = list.filter(hasSentence).length; if (n < 4) return 'Not enough example sentences in this selection. Try "All words".'; }
+    if (game === 'match' && list.length < 5) return 'Choose at least 5 words for this game.';
+    return '';
+  }
+  function markAvailability() {
+    if (!words.length) return;
+    const list = pool();
+    menu.querySelectorAll('.gm-tile').forEach((t) => {
+      const na = list.length < 4 || !!unavailable(t.dataset.game, list);
+      t.classList.toggle('gm-na', na);
+      t.setAttribute('aria-disabled', na ? 'true' : 'false');
+    });
+  }
   function pool() {
     const theme = $('gm-theme').value, onlyNew = $('gm-unknown').checked;
     let list = words.filter((w) => theme === 'all' || w.theme === theme);
@@ -86,8 +106,8 @@
     const prompt = mode === 'zh'
       ? `<div class="gm-hanzi">${esc(w.hanzi)}</div><div class="gm-pinyin">${esc(w.pinyin)}</div>`
       : `<div class="gm-meaning">${esc(short(w))}</div>`;
-    const opts = choices(w, field).map((o) =>
-      `<button type="button" class="gm-opt ${mode === 'id' ? 'zh' : ''}" data-n="${esc(o.n)}">${esc(mode === 'zh' ? short(o) : o.hanzi)}${mode === 'id' ? `<div class="gm-pinyin">${esc(o.pinyin)}</div>` : ''}</button>`).join('');
+    const opts = choices(w, field).map((o, i) =>
+      `<button type="button" class="gm-opt ${mode === 'id' ? 'zh' : ''}" data-k="${i + 1}" data-n="${esc(o.n)}">${esc(mode === 'zh' ? short(o) : o.hanzi)}${mode === 'id' ? `<div class="gm-pinyin">${esc(o.pinyin)}</div>` : ''}</button>`).join('');
     return { html: `<div class="card gm-q">${prompt}</div><div class="gm-opts">${opts}</div>` };
   }
 
@@ -97,7 +117,7 @@
     let res = null;
     try {
       const r = await fetch(SCORE_URL, { method: 'POST', credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf }, body: JSON.stringify({ game, score }) });
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf }, body: JSON.stringify({ game, score, wrong: (wrong || []).map((w) => Number(w.n)).filter((n) => n > 0).slice(0, 8) }) });
       res = await r.json();
       if (res && res.ok) { best[game] = { best: res.best, plays: res.plays }; paintBest(); }
     } catch (e) {}
@@ -111,6 +131,7 @@
       <div class="gm-acts"><button type="button" class="btn bg" id="gm-again">Play again</button><button type="button" class="btn bgh" id="gm-back">All games</button></div>
       ${review}</div>`;
     $('gm-again').onclick = () => start(game, true);
+    $('gm-again').focus({ preventScroll: true });
     $('gm-back').onclick = backToMenu;
     if (window.StreakOverlay && (great || score > 0)) {
       later(() => window.StreakOverlay.burst(BADGE, great), 250);
@@ -149,6 +170,7 @@
     const cards = shuffle(picked.flatMap((w) => [{ id: w.n, kind: 'zh', w }, { id: w.n, kind: 'id', w }]));
     const PEEK = Math.max(4, Math.round(pairs * 0.9) + 2);      // seconds to memorise
     let matched = 0, moves = 0, misses = 0, secs = 0, started = false;
+    const mixed = [];
     stage.innerHTML = `<div class="gm-bar"><span class="gm-stat">Pairs <b id="m-p">0</b>/${pairs}</span><span class="gm-stat">Moves <b id="m-m">0</b></span><span class="gm-stat">Time <b id="m-t">0</b>s</span><span class="gm-spacer"></span><button type="button" class="btn bgh bsm" id="gm-quit">Quit</button></div>
       <p class="gm-tip" id="m-tip"></p>
       <div class="gm-board">${cards.map((c, i) => `<button type="button" class="gm-mcard open" data-i="${i}" aria-label="Card ${i + 1}"><span class="gm-mback">文</span><span class="gm-mfront ${c.kind === 'zh' ? 'zh' : ''}">${c.kind === 'zh' ? `${esc(c.w.hanzi)}<small>${esc(c.w.pinyin)}</small>` : esc(short(c.w))}</span></button>`).join('')}</div>`;
@@ -191,10 +213,11 @@
         now.forEach((x) => x.classList.add('done')); matched++; $('m-p').textContent = matched;
         if (matched === pairs) later(() => {
           const score = Math.max(50, pairs * 120 - misses * 15 - secs * 2);
-          finish('memory', score, [`${pairs} pairs in ${moves} moves · ${secs}s`, `${misses} wrong ${misses === 1 ? 'try' : 'tries'}`], score >= pairs * 80);
+          finish('memory', score, [`${pairs} pairs in ${moves} moves · ${secs}s`, `${misses} wrong ${misses === 1 ? 'try' : 'tries'}`], score >= pairs * 80, mixed);
         }, 500);
       } else {
         misses++; now.forEach((x) => x.classList.add('bad'));
+        [a, b].forEach((c) => { if (mixed.length < 8 && !mixed.find((x) => x.n === c.w.n)) mixed.push(c.w); });
         tip.textContent = 'Not a pair. Tap one of the open cards to close it.';
       }
     });
@@ -275,7 +298,7 @@
   /* ---------- draw the lines ---------- */
   function match(list) {
     const ROUNDS = 3, PER = 5;
-    if (list.length < PER) { alert('Choose at least 5 words for this game.'); backToMenu(); return; }
+    if (list.length < PER) { notice('Choose at least 5 words for this game.'); backToMenu(); return; }
     const next = deckOf(list);
     let round = 0, misses = 0, pairs = 0, t0 = Date.now();
     const wrongWords = [];
@@ -346,9 +369,9 @@
     function ask() {
       let q = null;
       for (let i = 0; i < 60 && !q; i++) q = build(next());
-      if (!q) { alert('Not enough suitable words in this selection. Try "All words".'); backToMenu(); return; }
+      if (!q) { notice('Not enough suitable words in this selection. Try "All words".'); backToMenu(); return; }
       cur = q; locked = false; n++; $('q-n').textContent = n;
-      $('q-box').innerHTML = `<div class="card gm-q">${q.prompt}</div><div class="gm-opts">${q.options.map((o) => `<button type="button" class="gm-opt zh" data-n="${esc(o.n)}">${esc(o.hanzi)}<div class="gm-pinyin">${esc(o.pinyin)}</div></button>`).join('')}</div><div class="gm-reveal" id="q-rev"></div>`;
+      $('q-box').innerHTML = `<div class="card gm-q">${q.prompt}</div><div class="gm-opts">${q.options.map((o, i) => `<button type="button" class="gm-opt zh" data-k="${i + 1}" data-n="${esc(o.n)}">${esc(o.hanzi)}<div class="gm-pinyin">${esc(o.pinyin)}</div></button>`).join('')}</div><div class="gm-reveal" id="q-rev"></div>`;
     }
     $('q-box').addEventListener('click', (e) => {
       const b = e.target.closest('.gm-opt'); if (!b || locked) return; locked = true;
@@ -366,7 +389,7 @@
   /* ---------- fill the blank ---------- */
   function fill(list) {
     const pool = list.filter((w) => w.sentence && w.sentence[0] && w.sentence[0].includes(w.hanzi));
-    if (pool.length < 4) { alert('Not enough example sentences in this selection. Try "All words".'); return; }
+    if (pool.length < 4) { notice('Not enough example sentences in this selection. Try "All words".'); return; }
     quiz10('fill', pool, (w) => {
       const [zh, py, id] = w.sentence;
       return { word: w,
@@ -379,7 +402,7 @@
   /* ---------- riddle: a real Indonesian riddle, the answer is one of the 4 words ---------- */
   function riddle(list) {
     const pool = list.filter((w) => w.riddle);
-    if (pool.length < 4) { alert('This selection has fewer than 4 riddles. Try "All words".'); return; }
+    if (pool.length < 4) { notice('This selection has fewer than 4 riddles. Try "All words".'); return; }
     quiz10('riddle', pool, (w) => ({ word: w,
       options: choices(w, 'hanzi'),
       prompt: `<div class="gm-meaning" style="font-size:.9rem">Teka-teki: siapa / apa aku?</div><div class="gm-riddle">${esc(w.riddle)}</div>`,
@@ -393,7 +416,7 @@
       hard: { name: 'Hard', icon: '🚀', note: 'Fast bots. No room for mistakes.', bots: [88, 102, 116], mult: 1.3 } };
     stage.innerHTML = `<div class="gm-bar"><b>🏎️ Racing</b><span class="gm-spacer"></span><button type="button" class="btn bgh bsm" id="gm-quit">Back</button></div>
       <div class="gm-pick"><h2>Choose your difficulty</h2><p>Race three bots over 1,200 m. Harder levels give a higher score.</p></div>
-      <div class="gm-levels">${Object.keys(LV).map((k) => `<button type="button" class="gm-lvl" data-lv="${k}"><span>${LV[k].icon}</span><b>${LV[k].name}</b><small>${LV[k].note}</small></button>`).join('')}</div>`;
+      <div class="gm-levels">${Object.keys(LV).map((k, i) => `<button type="button" class="gm-lvl" data-k="${i + 1}" data-lv="${k}"><span>${LV[k].icon}</span><b>${LV[k].name}</b><small>${LV[k].note}</small></button>`).join('')}</div>`;
     $('gm-quit').onclick = backToMenu;
     stage.querySelector('.gm-levels').onclick = (e) => { const b = e.target.closest('.gm-lvl'); if (b) raceRun(list, LV[b.dataset.lv], b.dataset.lv); };
   }
@@ -504,7 +527,7 @@
           <div class="st-dots" aria-label="Scene ${step}"><span class="st-step">Scene ${step}</span><i class="on"></i>${'<i class="on"></i>'.repeat(Math.min(step - 1, 7))}${'<i></i>'.repeat(Math.max(0, 5 - step))}</div>
           <div class="st-card">${step === 1 ? `<p class="st-narr">${esc(S.intro)}</p>` : ''}${n.narr ? `<p class="st-narr">${esc(n.narr)}</p>` : ''}
             <div class="st-say"><span class="st-who">💬 ${esc(n.say.who)}</span><span class="zh" lang="zh">${esc(n.say.zh)}</span><span class="py">${esc(n.say.py)}</span><span class="id">${esc(n.say.id)}</span></div>
-            <div class="st-ask">👇 What do you do?</div><div class="st-pick">${n.opts.map((o) => `<button type="button" class="st-opt" data-to="${esc(o.to)}"><span class="zh" lang="zh">${esc(o.zh)}</span><span class="py">${esc(o.py)}</span><span class="id">${esc(o.id)}</span></button>`).join('')}</div></div>`;
+            <div class="st-ask">👇 What do you do?</div><div class="st-pick">${n.opts.map((o, i) => `<button type="button" class="st-opt" data-k="${i + 1}" data-to="${esc(o.to)}"><span class="zh" lang="zh">${esc(o.zh)}</span><span class="py">${esc(o.py)}</span><span class="id">${esc(o.id)}</span></button>`).join('')}</div></div>`;
         $('gm-quit').onclick = story;
         const prev = $('st-prev'); if (prev) prev.onclick = () => { trail.pop(); show(trail.pop()); };
         stage.querySelector('.st-pick').onclick = (e) => { const b = e.target.closest('.st-opt'); if (b) show(b.dataset.to); };
@@ -525,7 +548,9 @@
   async function start(game, skipIntro) {
     await ready;
     const list = pool();
-    if (list.length < 4) { alert('Choose more words: this selection has fewer than 4 words. Try "All words".'); return; }
+    if (list.length < 4) { notice('Choose more words: this selection has fewer than 4 words. Try "All words".'); return; }
+    const why = unavailable(game, list);
+    if (why) { notice(why); return; }
     stopTimers(); menu.hidden = true; stage.hidden = false;
     if (!(history.state && history.state.gm)) { try { history.pushState({ gm: 1 }, ''); } catch (err) { /* optional */ } }
     if (backLabel) backLabel.textContent = 'All games';
@@ -535,9 +560,21 @@
     else {                                   // a small "how it works" screen inside the frame
       stage.innerHTML = `<div class="gm-bar"><b>${esc(tile.querySelector('b').textContent)}</b><span class="gm-spacer"></span><button type="button" class="btn bgh bsm" id="gm-quit">Back</button></div>
         <div class="gm-intro"><span class="gm-ico">${tile.querySelector('.gm-ico').textContent}</span><h2>${esc(tile.querySelector('b').textContent)}</h2><p>${esc(tile.querySelector('small').textContent)}</p><button type="button" class="btn bg" id="gm-go">▶ Start</button></div>`;
-      $('gm-quit').onclick = backToMenu; $('gm-go').onclick = run;
+      $('gm-quit').onclick = backToMenu; $('gm-go').onclick = run; $('gm-go').focus({ preventScroll: true });
     }
     window.scrollTo({ top: 0 });
   }
   menu.addEventListener('click', (e) => { const t = e.target.closest('[data-game]'); if (t) start(t.dataset.game); });
+
+  /* keyboard: 1-4 pick an answer / a story choice / a racing difficulty, ← goes back one story scene */
+  document.addEventListener('keydown', (e) => {
+    if (stage.hidden || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+    if (e.target.closest && e.target.closest('input, textarea, select')) return;
+    if (/^[1-9]$/.test(e.key)) {
+      const b = [...stage.querySelectorAll('.gm-opt, .st-opt, .gm-lvl')].filter((x) => !x.disabled)[+e.key - 1];
+      if (b) { e.preventDefault(); b.click(); }
+    } else if (e.key === 'ArrowLeft') {
+      const prev = $('st-prev'); if (prev) { e.preventDefault(); prev.click(); }
+    }
+  });
 })();

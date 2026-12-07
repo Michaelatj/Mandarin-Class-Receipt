@@ -1,0 +1,67 @@
+1 | 阿姨好=āyí hǎo=halo, Tante ‖ 王阿姨=Wáng āyí=Tante Wang
+5 | 安全带=ānquándài=sabuk pengaman ‖ 注意安全=zhùyì ānquán=berhati-hati demi keselamatan
+28 | 变成了=biànchéng le=sudah menjadi ‖ 变成雨=biànchéng yǔ=berubah menjadi hujan
+30 | 表演节目=biǎoyǎn jiémù=menampilkan acara ‖ 精彩的表演=jīngcǎi de biǎoyǎn=pertunjukan yang memukau
+32 | 别人的=biérén de=milik orang lain ‖ 帮助别人=bāngzhù biérén=membantu orang lain
+43 | 不行吗=bùxíng ma=tidak boleh? ‖ 身体不行=shēntǐ bùxíng=badan sedang tidak fit
+52 | 差不多了=chàbuduō le=hampir selesai/sudah cukup ‖ 差不多大=chàbuduō dà=kira-kira sama besar
+57 | 常常去=chángcháng qù=sering pergi ‖ 常常忘=chángcháng wàng=sering lupa
+61 | 迟到了=chídào le=sudah terlambat ‖ 上课迟到=shàngkè chídào=terlambat masuk kelas
+62 | 出发了=chūfā le=berangkat ‖ 明天出发=míngtiān chūfā=berangkat besok
+64 | 已经出院=yǐjīng chūyuàn=sudah keluar rumah sakit ‖ 出院回家=chūyuàn huí jiā=keluar rumah sakit lalu pulang
+70 | 聪明人=cōngmíngrén=orang pintar ‖ 很聪明=hěn cōngmíng=sangat pintar
+73 | 大概是=dàgài shì=kira-kira adalah ‖ 大概知道=dàgài zhīdào=kurang lebih tahu
+74 | 大人们=dàrenmen=orang-orang dewasa ‖ 像大人一样=xiàng dàren yíyàng=seperti orang dewasa
+75 | 大小合适=dàxiǎo héshì=ukurannya pas ‖ 一样大小=yíyàng dàxiǎo=ukurannya sama
+85 | 得分高=défēn gāo=skornya tinggi ‖ 得分王=défēn wáng=pencetak skor terbanyak
+98 | 中国东北=Zhōngguó dōngběi=Tiongkok Timur Laut ‖ 东北菜=dōngběi cài=masakan Timur Laut
+122 | 方向盘=fāngxiàngpán=setir ‖ 走错方向=zǒu cuò fāngxiàng=salah arah
+209 | 结婚了=jiéhūn le=sudah menikah ‖ 结婚照=jiéhūnzhào=foto pernikahan
+212 | 结束了=jiéshù le=sudah berakhir ‖ 比赛结束=bǐsài jiéshù=pertandingan berakhir
+217 | 经过这里=jīngguò zhèlǐ=melewati tempat ini ‖ 经过努力=jīngguò nǔlì=melalui usaha keras
+223 | 一个句子=yí ge jùzi=sebuah kalimat ‖ 造句子=zào jùzi=membuat kalimat
+224 | 做决定=zuò juédìng=mengambil keputusan ‖ 决定了=juédìng le=sudah memutuskan
+226 | 开花了=kāihuā le=sudah berbunga ‖ 春天开花=chūntiān kāihuā=berbunga di musim semi
+227 | 去开会=qù kāihuì=pergi rapat ‖ 开会时间=kāihuì shíjiān=waktu rapat
+229 | 很开心=hěn kāixīn=sangat senang ‖ 开心地笑=kāixīn de xiào=tertawa gembira
+230 | 看来是=kànlái shì=tampaknya adalah ‖ 看来不错=kànlái búcuò=sepertinya bagus
+233 | 很可爱=hěn kě'ài=sangat lucu ‖ 可爱的孩子=kě'ài de háizi=anak yang menggemaskan
+236 | 英语课本=Yīngyǔ kèběn=buku pelajaran bahasa Inggris ‖ 一本课本=yì běn kèběn=sebuah buku pelajaran
+238 | 读课文=dú kèwén=membaca teks pelajaran ‖ 新课文=xīn kèwén=teks pelajaran baru
+240 | 别哭=bié kū=jangan menangis ‖ 哭了=kū le=menangis
+242 | 一瓶矿泉水=yì píng kuàngquánshuǐ=sebotol air mineral ‖ 喝矿泉水=hē kuàngquánshuǐ=minum air mineral
+243 | 来自中国=láizì Zhōngguó=berasal dari Tiongkok ‖ 来自哪里=láizì nǎlǐ=berasal dari mana
+246 | 老人们=lǎorénmen=para lansia ‖ 照顾老人=zhàogù lǎorén=merawat orang tua
+247 | 离开家=líkāi jiā=meninggalkan rumah ‖ 离开这里=líkāi zhèlǐ=meninggalkan tempat ini
+249 | 中国历史=Zhōngguó lìshǐ=sejarah Tiongkok ‖ 历史书=lìshǐ shū=buku sejarah
+253 | 很凉快=hěn liángkuai=sangat sejuk ‖ 凉快的地方=liángkuai de dìfang=tempat yang sejuk
+257 | 很了解=hěn liǎojiě=sangat memahami ‖ 了解情况=liǎojiě qíngkuàng=memahami situasi
+258 | 好邻居=hǎo línjū=tetangga yang baik ‖ 我的邻居=wǒ de línjū=tetanggaku
+259 | 去留学=qù liúxué=pergi belajar ke luar negeri ‖ 出国留学=chūguó liúxué=belajar ke luar negeri
+260 | 外国留学生=wàiguó liúxuéshēng=mahasiswa asing ‖ 留学生们=liúxuéshēngmen=para mahasiswa asing
+261 | 上楼梯=shàng lóutī=naik tangga ‖ 楼梯口=lóutīkǒu=ujung tangga
+262 | 在路边=zài lùbiān=di pinggir jalan ‖ 路边的树=lùbiān de shù=pohon di pinggir jalan
+266 | 马上来=mǎshàng lái=segera datang ‖ 马上就好=mǎshàng jiù hǎo=sebentar lagi selesai
+267 | 很满意=hěn mǎnyì=sangat puas ‖ 不满意=bù mǎnyì=tidak puas
+272 | 名单上=míngdān shang=di dalam daftar nama ‖ 一份名单=yí fèn míngdān=sebuah daftar nama
+273 | 大名人=dà míngrén=selebriti besar ‖ 成为名人=chéngwéi míngrén=menjadi orang terkenal
+277 | 很难过=hěn nánguò=sangat sedih ‖ 别难过=bié nánguò=jangan sedih
+279 | 男人们=nánrénmen=para pria ‖ 好男人=hǎo nánrén=pria yang baik
+280 | 男生们=nánshēngmen=para murid laki-laki ‖ 班里的男生=bān lǐ de nánshēng=murid laki-laki di kelas
+281 | 一道难题=yí dào nántí=satu soal sulit ‖ 解决难题=jiějué nántí=memecahkan masalah sulit
+287 | 女人们=nǚrénmen=para wanita ‖ 好女人=hǎo nǚrén=wanita yang baik
+288 | 女生们=nǚshēngmen=para murid perempuan ‖ 班里的女生=bān lǐ de nǚshēng=murid perempuan di kelas
+291 | 拍照片=pāi zhàopiàn=memotret ‖ 拍张照=pāi zhāng zhào=ambil sebuah foto
+292 | 一个盘子=yí ge pánzi=sebuah piring ‖ 洗盘子=xǐ pánzi=mencuci piring
+294 | 喝啤酒=hē píjiǔ=minum bir ‖ 一瓶啤酒=yì píng píjiǔ=sebotol bir
+295 | 平时很忙=píngshí hěn máng=biasanya sibuk ‖ 平时不吃=píngshí bù chī=biasanya tidak makan
+298 | 很奇怪=hěn qíguài=sangat aneh ‖ 奇怪的人=qíguài de rén=orang yang aneh
+299 | 其实不是=qíshí búshì=sebenarnya bukan ‖ 其实很简单=qíshí hěn jiǎndān=sebenarnya sangat mudah
+386 | 喜爱音乐=xǐ'ài yīnyuè=menyukai musik ‖ 很受喜爱=hěn shòu xǐ'ài=sangat disukai
+404 | 看新闻=kàn xīnwén=membaca/menonton berita ‖ 新闻节目=xīnwén jiémù=acara berita
+443 | 外国游客=wàiguó yóukè=turis asing ‖ 游客很多=yóukè hěn duō=banyak turis
+483 | 终于到了=zhōngyú dào le=akhirnya sampai ‖ 终于成功=zhōngyú chénggōng=akhirnya berhasil
+485 | 很重要=hěn zhòngyào=sangat penting ‖ 重要的事=zhòngyào de shì=hal yang penting
+486 | 这个周末=zhège zhōumò=akhir pekan ini ‖ 周末愉快=zhōumò yúkuài=selamat berakhir pekan
+487 | 主要原因=zhǔyào yuányīn=penyebab utama ‖ 主要是=zhǔyào shì=terutama adalah
+494 | 总是迟到=zǒngshì chídào=selalu terlambat ‖ 总是这样=zǒngshì zhèyàng=selalu begini

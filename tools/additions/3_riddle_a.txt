@@ -1,0 +1,149 @@
+把 | Kata penghitung untuk benda yang punya gagang, seperti kursi, payung, dan pisau.
+搬 | Kata kerja ketika kamu memindahkan lemari dari satu tempat ke tempat lain.
+班级 | Sekumpulan murid yang belajar bersama dengan wali kelas yang sama.
+办 | Kata kerja untuk mengurus atau mengerjakan sesuatu, misalnya mengurus surat penting.
+办法 | Akal atau cara yang kamu temukan untuk memecahkan sebuah masalah.
+半天 | Setengah hari; atau waktu yang terasa sangat lama: 'menunggu ...'.
+帮助 | Tindakan menolong orang yang sedang mengalami kesulitan.
+北方 | Arah yang berlawanan dengan selatan; di Tiongkok daerah ini dingin dan gemar makan pangsit.
+被 | Penanda kalimat pasif: 'kue itu ... dimakan kucing'.
+笔记 | Tulisan ringkas yang kamu buat saat guru menjelaskan di kelas.
+比较 | Kata keterangan 'cukup' atau 'relatif': 'hari ini ... dingin'.
+笔记本 | Buku kosong untuk menulis catatan; bisa juga berarti laptop.
+比如 | Kata pembuka sebuah contoh: 'misalnya ...'.
+必须 | Kata bantu untuk kewajiban: 'harus', tidak ada pilihan lain.
+变 | Kata kerja ketika keadaan atau warna sesuatu tidak lagi sama.
+遍 | Penghitung untuk tindakan yang dilakukan dari awal sampai akhir: 'baca dua ...'.
+变成 | Kata kerja ketika sesuatu berubah menjadi hal lain: 'ulat ... kupu-kupu'.
+变化 | Perbedaan yang muncul dari waktu ke waktu; bisa kata kerja atau kata benda.
+别的 | Kata untuk 'yang lain', misalnya ketika kamu meminta barang selain yang ini.
+别人 | Orang selain dirimu sendiri.
+不但 | Kata sambung pembuka 'tidak hanya', biasanya dipasangkan dengan 'tetapi juga'.
+不见 | Aku muncul di 'tidak terlihat'; dipakai saat barang yang dicari hilang dari pandangan.
+不用 | Kata untuk menolak dengan sopan: 'tidak perlu', misalnya saat ditawari bantuan.
+不同 | Sifat dua benda yang tidak sama.
+不久 | Waktu yang sebentar lagi akan tiba: 'tidak lama ...'.
+不行 | Jawaban untuk permintaan yang ditolak: 'tidak boleh' atau 'tidak bisa'.
+才 | Kata keterangan 'baru', menunjukkan sesuatu terjadi lebih lambat dari yang dikira.
+参加 | Kata kerja ketika kamu ikut serta dalam lomba atau rapat.
+草 | Tumbuhan hijau pendek yang menutupi tanah di lapangan.
+查 | Kata kerja untuk memeriksa atau mencari informasi di kamus atau internet.
+差 | Sifat sesuatu yang kurang bagus; juga berarti selisih.
+差不多 | Dua benda yang hampir sama: 'tinggi mereka ...'.
+常 | Kata keterangan satu karakter untuk 'sering'.
+常见 | Hal yang gampang ditemukan di mana-mana karena umum.
+常用 | Kata atau benda yang sering dipakai: 'kata yang ...'.
+常常 | Kata keterangan 'sering' yang dibentuk dari satu karakter yang diulang.
+出生 | Peristiwa ketika bayi lahir; tanggalnya tercatat di akta.
+除了 | Kata untuk mengecualikan: '... dia, semua orang datang'.
+词典 | Buku tebal tempat kita mencari arti kata.
+打算 | Kata kerja 'berencana': 'aku ... pergi liburan'.
+大概 | Kata keterangan 'kira-kira' atau 'mungkin' untuk perkiraan kasar.
+大人 | Orang yang sudah dewasa, bukan anak-anak.
+大小 | Ukuran sepatu atau baju; seberapa besar atau kecil sesuatu.
+带 | Kata kerja ketika kamu membawa tas atau mengajak seseorang.
+担心 | Perasaan gelisah memikirkan hal buruk yang mungkin terjadi.
+当然 | Kata untuk menjawab 'tentu saja' tanpa keraguan.
+到处 | Kata keterangan untuk 'di mana-mana'.
+得 | Kata kerja ketika kamu memperoleh hadiah atau nilai bagus; juga berarti 'harus' (děi).
+得到 | Kata kerja ketika kamu berhasil mendapatkan sesuatu yang kamu inginkan.
+的话 | Partikel di akhir klausa syarat: 'kalau kamu mau ...'.
+地 | Bumi tempat kita berpijak; juga bagian dari kata 'tempat'.
+地点 | Lokasi tempat suatu acara berlangsung.
+地方 | Tempat atau daerah, misalnya 'tempat yang bagus'.
+丢 | Kata kerja ketika dompetmu hilang atau kamu membuang sesuatu.
+东方 | Arah matahari terbit; juga sebutan bagi kawasan Asia.
+懂得 | Kata kerja ketika kamu mengerti dan menguasai suatu cara atau aturan.
+段 | Penghitung untuk bagian: paragraf, potongan jalan, atau kurun waktu.
+对话 | Percakapan antara dua orang; bagian latihan dalam buku bahasa.
+而且 | Kata sambung 'dan lagi', menambahkan hal lain setelah 'tidak hanya'.
+发 | Kata kerja ketika kamu mengirim pesan atau surat.
+发生 | Kata kerja untuk peristiwa yang terjadi, misalnya kecelakaan.
+发现 | Kata kerja ketika kamu menemukan sesuatu yang sebelumnya tidak diketahui.
+发展 | Proses ketika kota atau ekonomi menjadi lebih maju.
+方便 | Sifat sesuatu yang praktis dan gampang dipakai.
+方法 | Langkah atau metode yang dipakai untuk mengerjakan sesuatu.
+方向 | Arah yang dituju, misalnya utara atau kiri.
+放 | Kata kerja ketika kamu menaruh buku di atas meja.
+放假 | Kegiatan berhenti sekolah atau kerja untuk berlibur.
+放心 | Perasaan tenang karena tidak ada lagi yang dicemaskan.
+分开 | Kata kerja ketika dua benda atau orang dipisahkan satu dari yang lain.
+服务 | Pekerjaan membantu pelanggan di restoran atau hotel.
+附近 | Tempat yang tidak jauh dari posisi kita.
+该 | Kata bantu untuk 'seharusnya': 'sekarang ... tidur'.
+感兴趣 | Perasaan ingin tahu lebih banyak tentang sebuah hobi.
+感到 | Kata kerja 'merasa' yang diikuti perasaan, misalnya senang.
+干 | Kata kerja yang dibaca gàn, artinya mengerjakan sesuatu.
+刚 | Kata keterangan untuk sesuatu yang baru saja terjadi.
+刚才 | Waktu beberapa menit yang lalu, yaitu 'tadi'.
+刚刚 | Kata keterangan 'baru saja' versi dua karakter.
+根据 | Kata depan 'berdasarkan': '... jadwal, kereta berangkat jam tujuh'.
+更 | Kata keterangan 'lebih lagi' untuk perbandingan: 'hari ini ... dingin'.
+刮 | Kata kerja untuk angin yang bertiup kencang.
+关 | Kata kerja ketika kamu menutup pintu atau mematikan lampu.
+关系 | Hubungan antara dua orang atau dua hal.
+关心 | Perasaan peduli dan perhatian terhadap orang lain.
+关于 | Kata depan 'tentang': 'buku ... sejarah'.
+关注 | Tindakan memberi perhatian pada sebuah berita atau akun.
+过节 | Merayakan hari raya bersama keluarga, misalnya Imlek.
+过去 | Waktu yang sudah lewat; kebalikan dari masa depan.
+害怕 | Perasaan takut saat melihat hantu atau berada di tempat gelap.
+好多 | Jumlah yang sangat banyak: 'ada ... orang'.
+好久 | Waktu yang lama sekali: 'sudah ... tidak bertemu'.
+好像 | Kata untuk 'seperti' atau 'sepertinya' ketika kamu belum yakin.
+合适 | Sifat baju atau waktu yang cocok dan pas.
+后来 | Kata waktu untuk 'kemudian', merujuk pada kejadian setelah yang diceritakan.
+后年 | Dua tahun setelah tahun ini.
+欢迎 | Ucapan atau sikap menyambut tamu yang datang.
+还 | Kata kerja ketika kamu mengembalikan buku yang dipinjam.
+环境 | Keadaan alam atau sekitar tempat kita tinggal.
+换 | Kata kerja ketika kamu menukar baju lama dengan yang baru.
+回答 | Tindakan menjawab pertanyaan guru.
+会 | Pertemuan banyak orang untuk membahas sesuatu: 'rapat'.
+会议 | Pertemuan resmi yang dihadiri banyak orang di ruang rapat.
+或 | Kata sambung satu karakter untuk 'atau' dalam pernyataan.
+或者 | Kata sambung 'atau' untuk memilih salah satu dalam pernyataan.
+几乎 | Kata keterangan 'hampir' untuk sesuatu yang nyaris terjadi.
+机会 | Peluang yang datang dan sebaiknya tidak disia-siakan.
+极 | Kata keterangan 'sangat' yang ditaruh di belakang kata sifat.
+急 | Perasaan tergesa-gesa karena waktu hampir habis.
+记 | Kata kerja ketika kamu mengingat atau mencatat sesuatu.
+季 | Satu dari empat bagian dalam setahun, seperti musim semi dan gugur.
+季节 | Pembagian waktu setahun menurut cuaca, misalnya musim dingin atau panas.
+加 | Kata kerja ketika kamu menambah sesuatu ke dalam jumlah yang sudah ada.
+假期 | Rentang hari ketika kamu tidak bekerja atau bersekolah.
+坚持 | Kata kerja ketika kamu terus berusaha dan tidak menyerah.
+检查 | Tindakan memeriksa dengan teliti, misalnya tubuh atau jawaban ujian.
+简单 | Sifat soal yang mudah dan tidak rumit.
+讲 | Kata kerja ketika guru menjelaskan atau menceritakan sesuatu.
+角 | Satuan uang yang nilainya sepersepuluh yuan.
+节 | Penghitung untuk jam pelajaran: 'dua ... pelajaran'.
+结束 | Kata kerja ketika sebuah acara sudah selesai.
+解决 | Kata kerja ketika masalah selesai dipecahkan.
+姐妹 | Dua perempuan yang bersaudara kandung.
+借 | Kata kerja ketika kamu meminjam buku dari perpustakaan.
+斤 | Satuan berat tradisional yang setara setengah kilogram.
+经过 | Kata kerja ketika kamu melewati suatu tempat dalam perjalanan.
+久 | Sifat waktu yang berlangsung panjang.
+酒 | Minuman keras yang dibuat lewat fermentasi.
+句 | Penghitung untuk kalimat atau ucapan: 'satu ... kata mutiara'.
+决定 | Kata kerja ketika kamu memutuskan sesuatu setelah berpikir.
+卡 | Kartu plastik kecil untuk membayar atau membuka pintu apartemen.
+开花 | Peristiwa ketika kuncup tumbuhan terbuka dan mekar.
+开会 | Berkumpul di ruang rapat untuk membahas sebuah rencana.
+开机 | Menekan tombol agar sebuah perangkat menyala.
+看来 | Ungkapan 'tampaknya' ketika kamu menyimpulkan dari apa yang terlihat.
+可 | Kata sambung 'tetapi' dalam bahasa lisan; juga berarti 'boleh'.
+可是 | Kata sambung 'tetapi' yang menyatakan pertentangan.
+刻 | Satuan seperempat jam; 'pukul tiga ...' berarti lewat lima belas menit.
+课文 | Bacaan dalam buku pelajaran yang harus dibaca murid.
+来自 | Kata kerja untuk menyebut asal: 'aku ... Indonesia'.
+老 | Sifat orang yang usianya sudah lanjut.
+离开 | Kata kerja ketika kamu meninggalkan sebuah tempat.
+练 | Kata kerja ketika kamu mengulang-ulang sesuatu supaya mahir.
+练习 | Latihan soal atau gerakan agar semakin mahir.
+凉快 | Sifat udara yang sejuk dan nyaman, tidak panas.
+聊 | Kata kerja ketika kamu berbincang santai dengan teman.
+聊天儿 | Berbincang santai tanpa tujuan tertentu, dengan akhiran logat Beijing.
+了解 | Kata kerja ketika kamu mengenal atau memahami sesuatu dengan baik.
+留学 | Kegiatan belajar di negeri orang.

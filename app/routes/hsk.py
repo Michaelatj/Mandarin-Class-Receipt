@@ -19,7 +19,7 @@ from flask import (Blueprint, abort, jsonify, make_response, redirect, request,
 from .. import db
 from datetime import datetime
 
-from ..models import BonusAccess, HskActivity, HskGame, HskKnown, HskStoryEnding, User
+from ..models import BonusAccess, HskActivity, HskGame, HskKnown, HskStoryEnding, HskWordStat, User
 
 logger = logging.getLogger(__name__)
 hsk_bp = Blueprint("hsk", __name__)
@@ -229,6 +229,22 @@ def theme(user, level, theme_id):
                  theme_id=meta[0], icon=meta[1], label=meta[2], items=items)
 
 
+def _count_misses(user, level, ns, now):
+    """Add one miss to each word number in ns (a set of ints, already validated). One SELECT, no commit:
+    the caller commits together with its own change, so this costs no extra round trip."""
+    if not ns:
+        return
+    have = {r.n: r for r in HskWordStat.query.filter(HskWordStat.user_id == user.id, HskWordStat.level == level,
+                                                     HskWordStat.n.in_(list(ns))).all()}
+    for n in ns:
+        row = have.get(n)
+        if row:
+            row.misses = (row.misses or 0) + 1
+            row.last_at = now
+        else:
+            db.session.add(HskWordStat(user_id=user.id, level=level, n=n, misses=1, last_at=now))
+
+
 @hsk_bp.route("/hsk<int:level>/progress", methods=["GET", "POST"])
 @guard(json_response=True)
 def progress(user, level):
@@ -247,11 +263,13 @@ def progress(user, level):
     total = len(_entries(level))
     if not isinstance(items, list) or not items or len(items) > 400:
         return jsonify(ok=False, msg="bad request"), 400
-    wanted = {}
+    wanted, missed = {}, set()
     for it in items:
         n, k = (it.get("n"), it.get("known")) if isinstance(it, dict) else (None, None)
         if isinstance(n, int) and not isinstance(n, bool) and 1 <= n <= total and isinstance(k, bool):
             wanted[n] = k
+            if it.get("miss") is True and not k:     # the student pressed "Not yet" on a flashcard
+                missed.add(n)
     if not wanted:
         return jsonify(ok=False, msg="bad request"), 400
     have = {r.n: r for r in HskKnown.query.filter(HskKnown.user_id == user.id, HskKnown.level == level,
@@ -269,6 +287,7 @@ def progress(user, level):
         db.session.add(act)
     act.reviews = (act.reviews or 0) + len(wanted)
     act.last_at = now
+    _count_misses(user, level, missed, now)
     try:
         db.session.commit()
     except Exception:                      # two taps at once can race on the unique key
@@ -328,6 +347,12 @@ def game_score(user, level):
         row.best = score
     row.plays = (row.plays or 0) + 1
     row.last_at = datetime.utcnow()
+    # the words answered wrong in this round (max 8, sent by the game itself): they feed the teacher's "hardest words"
+    total = len(_entries(level))
+    wrong = body.get("wrong")
+    if isinstance(wrong, list):
+        ns = {n for n in wrong[:8] if isinstance(n, int) and not isinstance(n, bool) and 1 <= n <= total}
+        _count_misses(user, level, ns, row.last_at)
     try:
         db.session.commit()
     except Exception:
