@@ -1,0 +1,47 @@
+{% extends "quiz/layout.html" %}
+{% block title %}Slides{% endblock %}
+{% block qz_title %}Slides{% endblock %}
+{% block head_extra %}{{ super() }}<link rel="stylesheet" href="{{ url_for('static', filename='css/slides.css') + '?v=1' }}">{% endblock %}
+{% block qz_attrs %}data-page="slides-index"{% endblock %}
+
+{% block qz_body %}
+<div class="qz-head">
+  <div>
+    <h1 class="qz-h1">Slides</h1>
+    <p class="qz-sub">Make lesson slides with a chatbot, then present them on screen share. Only you control them, students just watch.</p>
+  </div>
+  <a class="btn qz-btn-gold qz-btn-sm" href="{{ url_for('slides.new') }}">New slides</a>
+</div>
+
+<div class="card">
+  {% if decks %}
+    {% for d in decks %}
+    {% set c = summary(d.slides) %}
+    <div class="qz-item" data-deck="{{ d.id }}">
+      <div class="qz-item-main">
+        <div class="qz-item-title" data-no-i18n>{{ d.title }}</div>
+        {% if d.description %}<div class="qz-item-desc" data-no-i18n>{{ d.description }}</div>{% endif %}
+        <div class="qz-meta">
+          <span>{{ d.slides|length }} slide{{ '' if d.slides|length == 1 else 's' }}</span>
+          {% if c.get('conversation') %}<span>💬 {{ c.get('conversation') }}</span>{% endif %}
+          {% if c.get('material') or c.get('vocab') %}<span>📚 {{ (c.get('material', 0) + c.get('vocab', 0)) }}</span>{% endif %}
+          {% if c.get('story') or c.get('question') %}<span>📖 {{ (c.get('story', 0) + c.get('question', 0)) }}</span>{% endif %}
+        </div>
+      </div>
+      <div class="qz-item-actions">
+        <a class="btn qz-btn-gold qz-btn-sm" href="{{ url_for('slides.present', deck_id=d.id) }}">Present</a>
+        <button type="button" class="btn bgh qz-btn-sm sl-del" data-url="{{ url_for('slides.api_delete', deck_id=d.id) }}">Delete</button>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">🎞️</div>
+      <div class="empty-title">No slides yet</div>
+      <div class="empty-sub">Create your first slides from a chatbot's reply.</div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block page_scripts %}<script src="{{ url_for('static', filename='js/slides-teacher.js') + '?v=1' }}"></script>{% endblock %}

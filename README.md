@@ -36,6 +36,14 @@ The app has two roles, chosen when registering: **teacher** and **student**. Eac
 - Each attempt gets an accuracy score, an XP score, a longest streak, and a title based on the result (童生 up to 状元).
 - The teacher sees per-question statistics.
 
+### Slides (presented on screen share)
+
+- The teacher pastes the JSON a chatbot made from the lesson, same idea as Quiz. The prompt is generated on the *New slides* page.
+- Slide types: title, vocabulary, material (explanation + Mandarin examples), conversation, story, and story questions.
+- The presenter is full screen and teacher only; students just watch the shared screen, so nothing is synced. Each tap reveals one thing: in a conversation the Indonesian line comes first (students read it in Mandarin), the next tap shows the Mandarin and pinyin; a question shows its answer on the next tap.
+- Keys: arrows / Space = next or back, A = show all, P = pinyin, M = Indonesian meaning, S = read aloud, B = black screen, O = all slides, T = theme, F = full screen, ? = help. The top bar hides itself so the class does not see it.
+- Stored in one table, `slide_deck` (created automatically on start-up, no migration).
+
 ### Monthly recap and WhatsApp
 
 - From the Students tab the teacher opens a recap for any of the last six months: attendance dates, receipts issued, and what is still unpaid, as a one-page PDF (generated with ReportLab).

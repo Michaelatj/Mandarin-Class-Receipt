@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>{{ deck.title }} · 中文课堂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/slides-present.css') + '?v=1' }}">
+<script>
+/* saved look of the presenter, applied before the first paint */
+(function () { try { var t = localStorage.getItem('slidesTheme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
+</script>
+</head>
+<body class="pz">
+
+<main id="stage" aria-live="polite"><div id="slide" class="slide"></div></main>
+
+<div id="blank" hidden></div>
+
+<header id="hud" class="hud">
+  <a class="hud-btn" href="{{ back }}" title="Back to slides">←</a>
+  <span class="hud-title" data-title>{{ deck.title }}</span>
+  <span class="hud-grow"></span>
+  <button type="button" class="hud-btn" id="b-prev" title="Previous (←)">◀</button>
+  <button type="button" class="hud-btn" id="b-next" title="Next (→ or Space)">▶</button>
+  <button type="button" class="hud-btn" id="b-all" title="Show everything on this slide (A)">Show all</button>
+  <button type="button" class="hud-btn" id="b-py" title="Pinyin on/off (P)">Pinyin</button>
+  <button type="button" class="hud-btn" id="b-mean" title="Indonesian meaning on/off (M)">Arti</button>
+  <button type="button" class="hud-btn" id="b-sound" title="Read aloud (S)">🔊</button>
+  <button type="button" class="hud-btn" id="b-ov" title="All slides (O)">☰</button>
+  <button type="button" class="hud-btn" id="b-theme" title="Light / dark (T)">🌓</button>
+  <button type="button" class="hud-btn" id="b-fs" title="Full screen (F)">⛶</button>
+  <button type="button" class="hud-btn" id="b-help" title="Shortcuts (?)">?</button>
+</header>
+
+<footer id="foot"><div id="bar"><i id="barfill"></i></div><span id="count"></span></footer>
+
+<section id="overview" class="overlay" hidden><div class="ov-card"><div class="ov-head">All slides <small>click one to jump, Esc to close</small></div><ol id="ov-list"></ol></div></section>
+
+<section id="help" class="overlay" hidden>
+  <div class="ov-card help">
+    <div class="ov-head">Keyboard</div>
+    <dl>
+      <dt>→ &nbsp; Space &nbsp; Enter</dt><dd>Next step (reveals the next line, then the next slide)</dd>
+      <dt>←</dt><dd>Back one step</dd>
+      <dt>A</dt><dd>Show everything on this slide</dd>
+      <dt>P / M</dt><dd>Pinyin / Indonesian meaning on or off</dd>
+      <dt>S</dt><dd>Read the last shown Chinese sentence aloud</dd>
+      <dt>B</dt><dd>Black screen (press again to come back)</dd>
+      <dt>O</dt><dd>All slides, to jump</dd>
+      <dt>Home / End</dt><dd>First / last slide</dd>
+      <dt>T / F</dt><dd>Light or dark / full screen</dd>
+    </dl>
+    <p class="ov-note">The buttons at the top hide by themselves, so the class does not see them. Move the mouse to bring them back. To let students hear the sound, share the tab together with its audio.</p>
+  </div>
+</section>
+
+<script id="deck-data" type="application/json">{{ deck.slides|tojson }}</script>
+<script src="{{ url_for('static', filename='js/audio-kit.js') }}?v=5"></script>
+<script src="{{ url_for('static', filename='js/slides-present.js') + '?v=1' }}"></script>
+</body>
+</html>

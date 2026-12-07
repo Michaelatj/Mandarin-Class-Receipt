@@ -378,3 +378,17 @@ class Notification(db.Model):
     url        = db.Column(db.String(300), default="")
     created_at = db.Column(db.DateTime, default=datetime.utcnow, index=True)
     read_at    = db.Column(db.DateTime, nullable=True)
+
+
+class SlideDeck(db.Model):
+    """A slide deck the teacher presents on screen share (conversation, material, story and question
+    slides). Students never open it: the teacher shares her screen. Slides live in one JSON column.
+    Created automatically on start-up (db.create_all), so no migration is needed."""
+    __tablename__ = "slide_deck"
+
+    id          = db.Column(db.Integer, primary_key=True)
+    teacher_id  = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False, index=True)
+    title       = db.Column(db.String(200), nullable=False)
+    description = db.Column(db.String(500), default="")
+    slides      = db.Column(db.JSON, nullable=False, default=list)
+    created_at  = db.Column(db.DateTime, default=datetime.utcnow)

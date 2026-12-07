@@ -1,0 +1,326 @@
+/* slides-present.js - the presenter. The teacher shares her screen and drives it; students only watch.
+   One tap (or key) reveals one thing: the next line of a conversation, the next point, the answer of a question.
+   Everything from the deck is written with textContent, never as HTML. */
+(function () {
+  'use strict';
+  let slides = [];
+  try { slides = JSON.parse(document.getElementById('deck-data').textContent) || []; } catch (e) { slides = []; }
+
+  const $ = (id) => document.getElementById(id);
+  const stage = $('stage'), slideEl = $('slide'), hud = $('hud'), body = document.body;
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
+  };
+
+  /* ---------- small helpers ---------- */
+  function h(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function toast(msg) {
+    let t = $('pz-toast');
+    if (!t) { t = h('div', 'toast'); t.id = 'pz-toast'; body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 3500);
+  }
+  function say(text) {
+    if (!window.AudioKit) { toast('Sound is not available here.'); return; }
+    window.AudioKit.speak(text, toast);
+  }
+  /* a Chinese sentence with its pinyin; the 🔊 reads it aloud */
+  function zhBlock(item) {
+    const wrap = h('div', 'zhwrap');
+    const zh = h('div', 'zh', item.zh);
+    zh.dataset.say = item.zh;
+    const b = h('button', 'spk', '🔊');
+    b.type = 'button'; b.setAttribute('aria-label', 'Read aloud'); b.tabIndex = -1;
+    b.addEventListener('click', (e) => { e.stopPropagation(); say(item.zh); });
+    zh.appendChild(b);
+    wrap.appendChild(zh);
+    if (item.pinyin) wrap.appendChild(h('div', 'py', item.pinyin));
+    return wrap;
+  }
+  function head(s, scene) {
+    const d = h('div', 's-head');
+    d.appendChild(h('h2', 's-title', s.title));
+    if (scene) d.appendChild(h('span', 's-scene', scene));
+    return d;
+  }
+
+  /* ---------- one builder per slide type; every element with class "fx" is one reveal step, in page order ---------- */
+  const build = {
+    title(s) {
+      const r = h('div', 'k-title');
+      r.appendChild(h('h1', 's-title', s.title));
+      if (s.zh) r.appendChild(h('div', 'zh', s.zh));
+      if (s.subtitle) r.appendChild(h('div', 'sub', s.subtitle));
+      return r;
+    },
+
+    conversation(s) {
+      const r = h('div');
+      r.appendChild(head(s, s.scene));
+      const chat = h('div', 'chat');
+      const sides = new Map();
+      s.lines.forEach((ln) => {
+        const key = ln.speaker || '';
+        if (!sides.has(key)) sides.set(key, sides.size % 2);
+        const turn = h('div', 'turn fx' + (sides.get(key) ? ' r' : ''));   // the whole turn (name + bubble) appears together
+        if (ln.speaker) turn.appendChild(h('div', 'who', ln.speaker));
+        const bubble = h('div', 'bubble');
+        if (ln.id) {                       // Indonesian first, the Mandarin comes on the next tap
+          bubble.appendChild(h('div', 'id', ln.id));
+          const zb = h('div', 'zhbox fx');
+          zb.appendChild(zhBlock(ln));
+          bubble.appendChild(zb);
+        } else {
+          bubble.classList.add('only-zh');
+          bubble.appendChild(zhBlock(ln));
+        }
+        turn.appendChild(bubble);
+        chat.appendChild(turn);
+      });
+      r.appendChild(chat);
+      return r;
+    },
+
+    material(s) {
+      const r = h('div');
+      r.appendChild(head(s));
+      const list = h('div', 'points');
+      s.points.forEach((p) => {
+        const d = h('div', 'pt fx');
+        if (p.text) d.appendChild(h('div', 'pt-text', p.text));
+        p.examples.forEach((e) => {
+          const ex = h('div', 'ex');
+          ex.appendChild(zhBlock(e));
+          if (e.id) ex.appendChild(h('div', 'mean', e.id));
+          d.appendChild(ex);
+        });
+        list.appendChild(d);
+      });
+      r.appendChild(list);
+      return r;
+    },
+
+    vocab(s) {
+      const r = h('div');
+      r.appendChild(head(s));
+      const grid = h('div', 'vgrid');
+      s.items.forEach((it) => {
+        const c = h('div', 'vcard fx');
+        c.appendChild(zhBlock(it));
+        if (it.id) c.appendChild(h('div', 'id mean', it.id));
+        grid.appendChild(c);
+      });
+      r.appendChild(grid);
+      return r;
+    },
+
+    story(s) {
+      const r = h('div');
+      r.appendChild(head(s));
+      s.paragraphs.forEach((p) => {
+        const d = h('div', 'para fx');
+        d.appendChild(zhBlock(p));
+        if (p.id) d.appendChild(h('div', 'mean', p.id));
+        r.appendChild(d);
+      });
+      return r;
+    },
+
+    question(s) {
+      const r = h('div');
+      r.appendChild(h('div', 'q-text', s.question));
+      if (s.questionMeaning) r.appendChild(h('div', 'q-mean mean', s.questionMeaning));
+      const opts = h('div', 'opts');
+      s.options.forEach((o, i) => {
+        const d = h('div', 'opt' + (s.answers.includes(o) ? ' right' : ''));
+        d.appendChild(h('b', '', String.fromCharCode(65 + i)));
+        d.appendChild(h('span', '', o));
+        opts.appendChild(d);
+      });
+      r.appendChild(opts);
+      r.appendChild(h('div', 'explain fx', s.explanation));   // the answer step: highlights the right option, shows why
+      return r;
+    },
+  };
+
+  /* ---------- state ---------- */
+  let idx = 0, step = 0, steps = [];
+  const clamp = (n) => Math.max(0, Math.min(slides.length - 1, n));
+
+  function fit() {                         // shrink the text until the whole slide fits the screen
+    const kid = slideEl.firstElementChild;
+    if (!kid) return;
+    const cs = getComputedStyle(stage);
+    const room = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    let v = 1;
+    slideEl.style.setProperty('--fs', 1);
+    while (v > 0.45 && kid.offsetHeight > room) { v -= 0.04; slideEl.style.setProperty('--fs', v.toFixed(2)); }
+  }
+
+  function paint() {
+    steps.forEach((e, i) => e.classList.toggle('on', i < step));
+    slideEl.dataset.step = step;
+    const frac = steps.length ? step / steps.length : 1;
+    $('barfill').style.width = (((idx + frac) / slides.length) * 100).toFixed(1) + '%';
+    $('count').textContent = (idx + 1) + ' / ' + slides.length;
+  }
+
+  function mount(i, stepTo) {
+    idx = clamp(i);
+    const s = slides[idx];
+    slideEl.replaceChildren((build[s.type] || build.title)(s));
+    slideEl.classList.remove('enter'); void slideEl.offsetWidth; slideEl.classList.add('enter');
+    steps = [...slideEl.querySelectorAll('.fx')];
+    step = stepTo === 'all' ? steps.length : (stepTo || 0);
+    paint(); fit();
+    try { history.replaceState(null, '', '#' + (idx + 1)); } catch (e) { /* optional */ }
+  }
+
+  function next() {
+    if (step < steps.length) { step++; paint(); }
+    else if (idx < slides.length - 1) mount(idx + 1, 0);
+  }
+  function prev() {
+    if (step > 0) { step--; paint(); }
+    else if (idx > 0) mount(idx - 1, 'all');
+  }
+  function showAll() { step = steps.length; paint(); }
+
+  function isShown(e) {                    // not hidden inside a step that has not come yet
+    for (let n = e; n && n !== slideEl; n = n.parentElement) {
+      if (n.classList.contains('fx') && !n.classList.contains('on')) return false;
+    }
+    return true;
+  }
+  function speakLast() {
+    const list = [...slideEl.querySelectorAll('[data-say]')].filter(isShown);
+    if (!list.length) { toast('Nothing to read aloud on this slide.'); return; }
+    say(list[list.length - 1].dataset.say);
+  }
+
+  /* ---------- toggles ---------- */
+  function setFlag(cls, btn, on) {
+    body.classList.toggle(cls, !on);
+    $(btn).classList.toggle('on', on);
+    fit();
+  }
+  let pyOn = store.get('slidesPinyin', '1') === '1';
+  let meanOn = store.get('slidesMean', '1') === '1';
+  function togglePy() { pyOn = !pyOn; store.set('slidesPinyin', pyOn ? '1' : '0'); setFlag('no-py', 'b-py', pyOn); }
+  function toggleMean() { meanOn = !meanOn; store.set('slidesMean', meanOn ? '1' : '0'); setFlag('no-mean', 'b-mean', meanOn); }
+  function toggleTheme() {
+    const r = document.documentElement;
+    const t = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', t); store.set('slidesTheme', t);
+  }
+  function toggleFs() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => toast('Full screen is not allowed here.'));
+  }
+  function paintSound() {
+    const off = window.AudioKit && window.AudioKit.muted();
+    $('b-sound').textContent = off ? '🔇' : '🔊';
+    $('b-sound').classList.toggle('on', !off);
+  }
+  function toggleSound() { if (window.AudioKit) { window.AudioKit.setMuted(!window.AudioKit.muted()); paintSound(); } }
+  function toggleBlank() { $('blank').hidden = !$('blank').hidden; }
+
+  /* ---------- overlays ---------- */
+  const ov = $('overview'), help = $('help');
+  const overlayOpen = () => !ov.hidden || !help.hidden;
+  function closeOverlays() { ov.hidden = true; help.hidden = true; }
+  const TYPE_NAMES = { title: 'Title', conversation: 'Conversation', material: 'Material', vocab: 'Vocabulary', story: 'Story', question: 'Question' };
+  function openOverview() {
+    const list = $('ov-list');
+    list.replaceChildren();
+    slides.forEach((s, i) => {
+      const li = h('li'), b = h('button', i === idx ? 'cur' : '');
+      b.type = 'button';
+      b.appendChild(h('span', 'n', String(i + 1)));
+      b.appendChild(h('span', '', (s.title || s.question || TYPE_NAMES[s.type] || '').slice(0, 70)));
+      b.appendChild(h('span', 't', TYPE_NAMES[s.type] || s.type));
+      b.addEventListener('click', () => { closeOverlays(); mount(i, 0); });
+      li.appendChild(b); list.appendChild(li);
+    });
+    help.hidden = true; ov.hidden = false;
+    const cur = list.querySelector('.cur'); if (cur) cur.scrollIntoView({ block: 'center' });
+  }
+  [ov, help].forEach((o) => o.addEventListener('click', (e) => { if (e.target === o) closeOverlays(); }));
+
+  /* ---------- the bar at the top hides itself so the class never sees it ---------- */
+  let idleTimer = null, overHud = false;
+  function wake() {
+    hud.classList.remove('idle');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => { if (!overHud) hud.classList.add('idle'); }, 2500);
+  }
+  hud.addEventListener('mouseenter', () => { overHud = true; });
+  hud.addEventListener('mouseleave', () => { overHud = false; wake(); });
+  document.addEventListener('mousemove', wake);
+
+  /* ---------- input ---------- */
+  stage.addEventListener('click', (e) => {
+    if (e.target.closest('.spk')) return;
+    (e.clientX < window.innerWidth * 0.28) ? prev() : next();
+  });
+  $('blank').addEventListener('click', toggleBlank);
+  const wire = (id, fn) => $(id).addEventListener('click', (e) => { fn(); e.currentTarget.blur(); });
+  wire('b-prev', prev); wire('b-next', next); wire('b-all', showAll); wire('b-py', togglePy); wire('b-mean', toggleMean);
+  wire('b-sound', toggleSound); wire('b-ov', openOverview); wire('b-theme', toggleTheme); wire('b-fs', toggleFs);
+  wire('b-help', () => { ov.hidden = true; help.hidden = !help.hidden; });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (k === 'Escape') { if (overlayOpen()) closeOverlays(); else if (!$('blank').hidden) toggleBlank(); return; }
+    if ((k === ' ' || k === 'Enter') && e.target.closest('button, a')) return;   // let a focused button do its own thing
+    if (overlayOpen() && !['o', 'O', '?', 'b', 'B'].includes(k)) return;
+    switch (k) {
+      case 'ArrowRight': case 'PageDown': case ' ': case 'Enter': case 'ArrowDown': next(); break;
+      case 'ArrowLeft': case 'PageUp': case 'ArrowUp': case 'Backspace': prev(); break;
+      case 'Home': mount(0, 0); break;
+      case 'End': mount(slides.length - 1, 'all'); break;
+      case 'a': case 'A': showAll(); break;
+      case 'p': case 'P': togglePy(); break;
+      case 'm': case 'M': toggleMean(); break;
+      case 's': case 'S': speakLast(); break;
+      case 'b': case 'B': toggleBlank(); break;
+      case 'o': case 'O': ov.hidden ? openOverview() : closeOverlays(); break;
+      case 't': case 'T': toggleTheme(); break;
+      case 'f': case 'F': toggleFs(); break;
+      case '?': help.hidden = !help.hidden; ov.hidden = true; break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+
+  let touchX = null;                       // swipe on a tablet
+  stage.addEventListener('touchstart', (e) => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+    if (Math.abs(dx) > 60) { dx < 0 ? next() : prev(); e.preventDefault(); }
+  });
+
+  window.addEventListener('hashchange', () => {   // typing #5 in the address bar jumps to slide 5
+    const n = parseInt((location.hash || '').slice(1), 10);
+    if (!isNaN(n) && n - 1 !== idx) mount(n - 1, 0);
+  });
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+  /* ---------- start ---------- */
+  if (!slides.length) { slideEl.appendChild(h('div', 'k-title', 'This deck has no slides.')); return; }
+  setFlag('no-py', 'b-py', pyOn);
+  setFlag('no-mean', 'b-mean', meanOn);
+  paintSound();
+  const start = parseInt((location.hash || '').slice(1), 10);
+  mount(isNaN(start) ? 0 : start - 1, 0);
+  wake();
+})();
