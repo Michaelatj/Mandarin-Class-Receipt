@@ -18,40 +18,67 @@
   }
 
   /* ------------------------------------------------------------------
-     The prompt
+     The prompt. Every slide type says exactly which fields it has; pinyin and the Indonesian meaning always get
+     their own field, so the presenter can hide each of them.
      ------------------------------------------------------------------ */
   const KINDS = [
     { id: 'vocab', label: 'Vocabulary', hint: 'A grid of new words with pinyin and the Indonesian meaning.', on: true,
-      text: 'VOCAB slide: {"type": "vocab", "title": "...", "items": [{"zh": "你好", "pinyin": "nǐ hǎo", "id": "halo"}]}. 6 to 12 items per slide; use a second vocab slide if there are more words.' },
-    { id: 'material', label: 'Material (explanation)', hint: 'Grammar or explanation in Indonesian with Mandarin examples.', on: true,
-      text: 'MATERIAL slide: {"type": "material", "title": "...", "points": [{"text": "Explanation in Indonesian, 1 or 2 short sentences", "examples": [{"zh": "我在家。", "pinyin": "Wǒ zài jiā.", "id": "Saya di rumah."}]}]}. 2 to 4 points per slide, each with at most 2 examples. Keep the sentences short, the slide is read from a distance.' },
+      text: 'VOCAB: {"type": "vocab", "title": "Kosakata", "items": [{"zh": "你好", "pinyin": "nǐ hǎo", "id": "halo", "note": "optional tip, e.g. the radical or a memory trick"}]}. 6 to 12 items per slide; use a second vocab slide for more words.' },
+    { id: 'pattern', label: 'Sentence pattern', hint: 'A grammar pattern as a formula, with examples.', on: true,
+      text: 'PATTERN: {"type": "pattern", "title": "Pola 想 + Verb", "formula": "S + 想 + V + O", "note": "One short Indonesian sentence that explains it", "examples": [{"zh": "我想喝茶。", "pinyin": "Wǒ xiǎng hē chá.", "id": "Saya ingin minum teh."}]}. One pattern per slide, 2 or 3 examples.' },
+    { id: 'material', label: 'Material (explanation)', hint: 'Explanations, tips, culture or a recap in Indonesian, with Mandarin examples.', on: true,
+      text: 'MATERIAL: {"type": "material", "title": "...", "points": [{"text": "Explanation in Indonesian, 1 or 2 short sentences", "examples": [{"zh": "我在家。", "pinyin": "Wǒ zài jiā.", "id": "Saya di rumah."}]}]}. 2 to 4 points per slide; "examples" is optional. Also use this type for a recap (rangkuman) or homework.' },
     { id: 'conversation', label: 'Conversation', hint: 'A dialogue between two students. The class sees the Indonesian first and reads it in Mandarin.', on: true,
-      text: 'CONVERSATION slide: {"type": "conversation", "title": "...", "scene": "One short Indonesian sentence that sets the scene", "lines": [{"speaker": "小明", "id": "Indonesian sentence", "zh": "Chinese sentence", "pinyin": "pinyin with tone marks"}]}. Two speakers with Chinese names, 4 to 6 lines per slide (never more than 8). Write the "id" line as natural Indonesian so the students can try to say it in Mandarin before the answer is shown. Make several conversation slides if the lesson has several situations.' },
+      text: 'CONVERSATION: {"type": "conversation", "title": "...", "scene": "One short Indonesian sentence that sets the scene", "lines": [{"speaker": "小明", "id": "Indonesian sentence", "zh": "Chinese sentence", "pinyin": "pinyin with tone marks"}]}. Two speakers with Chinese names, 4 to 6 lines per slide (never more than 8). Write the "id" line as natural Indonesian so the students can try to say it in Mandarin before the answer is shown. Make several conversation slides if the lesson has several situations.' },
     { id: 'story', label: 'Story', hint: 'A short reading passage shown one paragraph at a time.', on: true,
-      text: 'STORY slide: {"type": "story", "title": "...", "paragraphs": [{"zh": "Chinese paragraph", "pinyin": "pinyin", "id": "Indonesian translation"}]}. 2 to 4 short paragraphs, only words and grammar from the level.' },
-    { id: 'question', label: 'Story questions', hint: 'Multiple choice questions about the story. The answer is shown on the next tap.', on: true,
-      text: 'QUESTION slide: {"type": "question", "question": "Question in Chinese with pinyin", "questionMeaning": "Indonesian meaning", "options": ["A (pinyin)", "B (pinyin)", "C (pinyin)"], "answer": "exactly one of the options, copied letter for letter", "explanation": "One short Indonesian sentence on why."}. 3 or 4 options. Put the questions right after the story slide, one question per slide.' },
+      text: 'STORY: {"type": "story", "title": "小明吃饭", "titlePinyin": "Xiǎomíng chīfàn", "paragraphs": [{"zh": "Chinese paragraph", "pinyin": "pinyin", "id": "Indonesian translation"}]}. 2 to 4 short paragraphs, only words and grammar from the level.' },
+    { id: 'question', label: 'Story questions', hint: 'Multiple choice questions. The answer is shown on the next tap.', on: true,
+      text: 'QUESTION: {"type": "question", "question": "小明去哪儿吃面？", "questionPinyin": "Xiǎomíng qù nǎr chī miàn?", "questionMeaning": "Indonesian meaning", "options": [{"zh": "学校", "pinyin": "xuéxiào", "id": "sekolah"}, {"zh": "饭馆", "pinyin": "fànguǎn", "id": "restoran"}], "answer": "饭馆", "explanation": "One short Indonesian sentence on why."}. 3 or 4 options. "answer" is the "zh" of exactly one option. One question per slide, right after the story it is about.' },
+    { id: 'fill', label: 'Fill the blank', hint: 'Sentences with a blank. The answer fills it in on the next tap.', on: true,
+      text: 'FILL: {"type": "fill", "title": "Isi titik-titik", "instruction": "Short Indonesian instruction", "items": [{"zh": "我＿＿喝茶。", "pinyin": "Wǒ xiǎng hē chá.", "id": "Saya ingin minum teh.", "answer": "想"}]}. 3 to 5 items. The blank is written ＿＿ once in "zh"; "answer" is the missing word; "pinyin" and "id" are for the COMPLETE sentence.' },
+    { id: 'reorder', label: 'Reorder the sentence', hint: 'Scrambled words that the class puts in order.', on: true,
+      text: 'REORDER: {"type": "reorder", "title": "Susun kalimat", "instruction": "Short Indonesian instruction", "items": [{"chunks": ["我", "想", "喝", "茶"], "pinyin": "Wǒ xiǎng hē chá.", "id": "Saya ingin minum teh."}]}. 2 to 4 items. "chunks" are the words in the CORRECT order (2 to 6 chunks); the slide shuffles them itself.' },
+    { id: 'match', label: 'Matching', hint: 'Chinese words on the left, shuffled meanings on the right.', on: true,
+      text: 'MATCH: {"type": "match", "title": "Jodohkan", "instruction": "Short Indonesian instruction", "pairs": [{"zh": "菜单", "pinyin": "càidān", "id": "menu"}]}. 4 to 6 pairs. "id" is the Indonesian meaning, short.' },
   ];
 
-  function buildPrompt(hsk, count, kindIds) {
-    const kinds = KINDS.filter((k) => kindIds.includes(k.id));
+  const LENGTHS = { auto: 'usually 12 to 20 slides for one class', short: 'about 8 to 10 slides', medium: 'about 12 to 16 slides', long: 'about 20 to 28 slides' };
+
+  function buildPrompt(o) {
+    const auto = o.mode === 'auto';
+    const kinds = auto ? KINDS : KINDS.filter((k) => o.kindIds.includes(k.id));
     const list = kinds.map((k, i) => `${i + 1}. ${k.text}`).join('\n');
-    const names = kinds.map((k) => k.label.toLowerCase()).join(', ') || 'a mix of slide types';
-    return `You are a Mandarin teacher in Indonesia. Turn the TEACHING MATERIAL at the bottom into presentation slides for HSK ${hsk} students. The slides are shown on a shared screen, so every slide must be short, big and easy to read.
+    const size = auto ? `Choose the number of slides yourself (${LENGTHS[o.length] || LENGTHS.auto}).` : `The deck has about ${o.count} slides.`;
+    const structure = auto
+      ? `STRUCTURE: YOU decide which slide types the lesson needs. Read the material first, then use the types that fit it and skip the ones it does not need. Do not pad.
+- Start with a title slide: {"type": "title", "title": "Indonesian title", "zh": "Chinese title", "pinyin": "pinyin of the Chinese title", "subtitle": "Indonesian subtitle"}.
+- A list of new words: vocab slides.
+- A grammar point or sentence pattern: a pattern slide, then material slides for extra explanation if needed.
+- A situation or phrases people say: conversation slides (write a short natural dialogue if the material only lists phrases).
+- A reading text: a story slide, then question slides about it.
+- End with 2 to 4 practice slides that match what was taught: fill, reorder, match or question.
+- A recap or homework: a material slide.`
+      : `STRUCTURE: start with a title slide: {"type": "title", "title": "Indonesian title", "zh": "Chinese title", "pinyin": "pinyin of the Chinese title", "subtitle": "Indonesian subtitle"}. Then use only these slide types, in a sensible teaching order.`;
+
+    return `You are a Mandarin teacher in Indonesia. Turn the TEACHING MATERIAL at the bottom into presentation slides for HSK ${o.hsk} students. The slides are shown on a shared screen and the teacher reveals them step by step, so every slide must be short, big and easy to read.
 
 OUTPUT: reply with ONE JSON object and nothing else (no explanation, no markdown fence). Shape:
-{"title": "Lesson title", "description": "One short Indonesian sentence", "slides": [ ...${count} slides... ]}
+{"title": "Lesson title", "description": "One short Indonesian sentence", "slides": [ ... ]}
 
-The deck has about ${count} slides. Start with a title slide: {"type": "title", "title": "...", "zh": "Chinese title", "subtitle": "Indonesian subtitle"}. Then use these slide types (${names}), in a sensible teaching order:
+${size}
 
+${structure}
+
+SLIDE TYPES (exact fields):
 ${list}
 
 RULES
 - Simplified Chinese (简体字). Pinyin always with tone marks (nǐ hǎo, not ni3 hao3), spaced by word.
-- Everything that explains or translates is in Indonesian. Chinese appears only in "zh" fields, the title slide and questions.
-- Use only vocabulary and grammar that fit HSK ${hsk}, plus the words in the teaching material.
-- Do not put pinyin or Indonesian inside the "zh" fields. Do not invent extra fields.
-- Valid JSON only: double quotes, no trailing commas.
+- Keep every kind of text in its own field. The Chinese fields ("zh", "question", "chunks") contain Chinese only: never put pinyin or a translation in brackets inside them. The teacher can switch pinyin and meanings off, so they must stay separate.
+- If a "title" is Chinese, add "titlePinyin".
+- Everything that explains or translates is in Indonesian. Chinese appears only in the Chinese fields.
+- Use only vocabulary and grammar that fit HSK ${o.hsk}, plus the words in the teaching material.
+- Do not invent extra fields. Valid JSON only: double quotes, no trailing commas.
 
 TEACHING MATERIAL:
 [PASTE YOUR LESSON MATERIAL HERE]`;
@@ -72,12 +99,16 @@ TEACHING MATERIAL:
 
   function initNew() {
     const hsk = document.getElementById('sl-hsk');
+    const length = document.getElementById('sl-length');
+    const lengthBox = document.getElementById('sl-length-box');
     const count = document.getElementById('sl-count');
+    const manual = document.getElementById('sl-manual');
     const kindsBox = document.getElementById('sl-kinds');
     const promptBox = document.getElementById('sl-prompt');
     const jsonBox = document.getElementById('sl-json');
     const errBox = document.getElementById('sl-errors');
     const createBtn = document.getElementById('sl-create');
+    const mode = () => document.querySelector('input[name="sl-mode"]:checked').value;
 
     kindsBox.innerHTML = KINDS.map((k) => `
       <label class="qz-kind">
@@ -87,12 +118,20 @@ TEACHING MATERIAL:
     if (window.I18N) window.I18N.apply(kindsBox);
 
     function refresh() {
-      const n = Math.max(6, Math.min(40, parseInt(count.value, 10) || 14));
-      const ids = [...kindsBox.querySelectorAll('input:checked')].map((i) => i.value);
-      promptBox.value = buildPrompt(hsk.value, n, ids);
+      const auto = mode() === 'auto';
+      manual.hidden = auto;
+      lengthBox.hidden = !auto;
+      promptBox.value = buildPrompt({
+        hsk: hsk.value,
+        mode: mode(),
+        length: length.value,
+        count: Math.max(6, Math.min(40, parseInt(count.value, 10) || 14)),
+        kindIds: [...kindsBox.querySelectorAll('input:checked')].map((i) => i.value),
+      });
     }
-    [hsk, count].forEach((el) => el.addEventListener('input', refresh));
+    [hsk, length, count].forEach((el) => el.addEventListener('input', refresh));
     kindsBox.addEventListener('change', refresh);
+    document.querySelectorAll('input[name="sl-mode"]').forEach((r) => r.addEventListener('change', refresh));
     refresh();
 
     document.getElementById('sl-copy').addEventListener('click', async () => {

@@ -24,8 +24,9 @@
         <div class="qz-meta">
           <span>{{ d.slides|length }} slide{{ '' if d.slides|length == 1 else 's' }}</span>
           {% if c.get('conversation') %}<span>💬 {{ c.get('conversation') }}</span>{% endif %}
-          {% if c.get('material') or c.get('vocab') %}<span>📚 {{ (c.get('material', 0) + c.get('vocab', 0)) }}</span>{% endif %}
+          {% if c.get('material') or c.get('vocab') or c.get('pattern') %}<span>📚 {{ (c.get('material', 0) + c.get('vocab', 0) + c.get('pattern', 0)) }}</span>{% endif %}
           {% if c.get('story') or c.get('question') %}<span>📖 {{ (c.get('story', 0) + c.get('question', 0)) }}</span>{% endif %}
+          {% if c.get('fill') or c.get('reorder') or c.get('match') %}<span>✏️ {{ (c.get('fill', 0) + c.get('reorder', 0) + c.get('match', 0)) }}</span>{% endif %}
         </div>
       </div>
       <div class="qz-item-actions">
@@ -44,4 +45,4 @@
 </div>
 {% endblock %}
 
-{% block page_scripts %}<script src="{{ url_for('static', filename='js/slides-teacher.js') + '?v=1' }}"></script>{% endblock %}
+{% block page_scripts %}<script src="{{ url_for('static', filename='js/slides-teacher.js') + '?v=2' }}"></script>{% endblock %}

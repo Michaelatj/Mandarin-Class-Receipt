@@ -14,8 +14,8 @@ body.pz { background: var(--bg); color: var(--text); font-family: var(--font-bod
 @keyframes sl-in { from { opacity: 0; transform: translateY(1.2vh); } to { opacity: 1; transform: none; } }
 
 /* one tap = one reveal */
-.fx { opacity: 0; visibility: hidden; transform: translateY(.5em); transition: opacity .3s ease, transform .3s ease, visibility 0s .3s; }
-.fx.on { opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease, transform .3s ease; }
+.fx, .fxs { opacity: 0; visibility: hidden; transform: translateY(.5em); transition: opacity .3s ease, transform .3s ease, visibility 0s .3s; }
+.fx.on, .fxs.on { opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease, transform .3s ease; }
 body.no-py .py { display: none; }
 body.no-mean .mean, body.no-mean .bubble .id { display: none; }   /* "Arti" off hides every Indonesian meaning, also the line in a conversation */
 
@@ -109,8 +109,48 @@ body.no-mean .bubble .zhbox { margin-top: 0; padding-top: 0; border-top: 0; }   
 .ov-note { font-size: .8rem; color: var(--text3); margin: 1rem 0 0; line-height: 1.5; }
 
 @media (max-width: 700px) { .hud-title { display: none; } .hud-btn { padding: .3rem .5rem; } .turn { max-width: 100%; } }
-@media (prefers-reduced-motion: reduce) { .fx, .fx.on, .slide.enter { transition: none; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .fx, .fx.on, .fxs, .fxs.on, .slide.enter { transition: none; animation: none; } }
 
 .explain:empty { display: none; }
 .toast { position: fixed; left: 50%; bottom: 40px; transform: translate(-50%, 12px); background: #000c; color: #fff; padding: .55rem 1rem; border-radius: .6rem; font-size: .85rem; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 60; max-width: 80vw; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- question: pinyin and meaning of the question and options are their own lines ---------- */
+.q-py { font-size: .95em; margin-bottom: .2em; }
+.opt-body { display: flex; flex-direction: column; min-width: 0; }
+.opt-body .py { font-family: var(--font-body); font-weight: 400; font-size: .6em; }
+.opt-body .mean { font-family: var(--font-body); font-size: .55em; }
+
+/* ---------- pattern ---------- */
+.formula { font-family: var(--font-zh); font-weight: 700; font-size: 2.1em; color: var(--gold); background: var(--panel); border: 2px solid var(--gold); border-radius: .7em; padding: .35em .8em; margin: 0 0 .5em; text-align: center; line-height: 1.4; overflow-wrap: anywhere; }
+.pnote { margin-bottom: .7em; color: var(--text2); }
+
+/* ---------- exercises: fill, reorder ---------- */
+.rows { display: flex; flex-direction: column; gap: .75em; }
+.qrow { display: flex; gap: .8em; align-items: flex-start; background: var(--panel); border: 1px solid var(--line); border-radius: .7em; padding: .55em .9em; }
+.num { flex: none; width: 1.9em; height: 1.9em; border-radius: 50%; display: grid; place-items: center; background: var(--panel2); color: var(--text2); font-size: .85em; font-weight: 600; }
+.qbody { flex: 1; min-width: 0; }
+.qbody > .zh { font-size: 1.9em; font-weight: 400; color: var(--text); }
+.slot { display: inline-grid; vertical-align: baseline; margin: 0 .1em; min-width: 1.6em; }
+.slot > * { grid-area: 1 / 1; text-align: center; }
+.blank { color: var(--text3); border-bottom: 2px solid var(--text3); letter-spacing: .1em; }
+.ans { color: var(--green); font-weight: 700; }
+.gone { opacity: 0; transition: opacity .3s; }
+.reveal { margin-top: .25em; }
+.reveal .zh { font-size: 1.9em; }
+.chips { display: flex; flex-wrap: wrap; gap: .5em; }
+.chip { font-family: var(--font-zh); font-size: 1.7em; font-weight: 600; background: var(--panel2); border: 1px solid var(--line); border-radius: .5em; padding: .1em .6em; }
+
+/* ---------- match ---------- */
+.matchgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; align-items: start; }
+.mcol { display: flex; flex-direction: column; gap: .6em; }
+.mitem { display: flex; align-items: center; gap: .7em; background: var(--panel); border: 2px solid var(--line); border-radius: .7em; padding: .45em .8em; transition: border-color .3s, background .3s; }
+.mitem .mgrow { flex: 1; min-width: 0; }
+.mitem .zh { font-size: 1.7em; }
+.mright { font-size: 1.25em; }
+.mright.on { border-color: var(--green); background: color-mix(in srgb, var(--green) 14%, var(--panel)); }
+.letter { flex: none; width: 1.7em; height: 1.7em; border-radius: 50%; display: grid; place-items: center; background: var(--panel2); font-size: .8em; }
+.mright.on .letter { background: var(--green); color: #fff; }
+.mbadge { flex: none; color: var(--green); font-size: 1.2em; }
+.vnote { margin-top: .25em; font-size: .8em; color: var(--text3); }
+@media (max-width: 700px) { .matchgrid { grid-template-columns: 1fr; } }
