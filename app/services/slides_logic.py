@@ -1,28 +1,58 @@
 """
 services/slides_logic.py - checks and cleans the slide JSON a chatbot made for the teacher.
 
-Slide types:
-  title         title, subtitle
-  conversation  title, scene, lines[{speaker, zh, pinyin, id}]      (Indonesian first, Mandarin on the next tap)
-  material      title, points[{text, examples[{zh, pinyin, id}]}]   (explanation in Indonesian + Mandarin examples)
-  vocab         title, items[{zh, pinyin, id}]
-  story         title, paragraphs[{zh, pinyin, id}]                 (or "text" / "pinyin" / "meaning" as plain text)
-  question      question, questionMeaning, options[], answer | answers[], explanation
+Slide types (every slide may also have "titlePinyin" when its title is Chinese):
+  title         title, zh, pinyin, subtitle
+  vocab         title, items[{zh, pinyin, id, note}]
+  material      title, points[{text, examples[{zh, pinyin, id}]}]      explanation in Indonesian + Mandarin examples
+  pattern       title, formula, note, examples[{zh, pinyin, id}]        a sentence pattern shown as a formula
+  conversation  title, scene, lines[{speaker, zh, pinyin, id}]          Indonesian first, Mandarin on the next tap
+  story         title, paragraphs[{zh, pinyin, id}]                     (or "text" / "pinyin" / "meaning" as plain text)
+  question      question, questionPinyin, questionMeaning, options[{zh, pinyin, id}], answer, explanation
+  fill          title, instruction, items[{zh with ＿＿, pinyin, id, answer}]
+  reorder       title, instruction, items[{chunks[], zh, pinyin, id}]    scrambled words, the sentence on the next tap
+  match         title, instruction, pairs[{zh, pinyin, id}]              Chinese on the left, shuffled meanings on the right
 
+Pinyin and Indonesian meanings are always kept in their own fields (never inside the Chinese text), so the presenter
+can hide each of them. Old decks that wrote "饭馆 (fànguǎn)" in one string are split automatically.
 Everything is cut to a safe length. Nothing here is trusted as HTML: the presenter page writes it with textContent.
 """
+import re
 
 MAX_SLIDES = 60
 MAX_LINES = 10          # conversation lines on one slide
 MAX_POINTS = 8
 MAX_EXAMPLES = 4
-MAX_ITEMS = 16
+MAX_ITEMS = 16          # vocab
 MAX_PARAS = 12
-TYPES = ("title", "conversation", "material", "vocab", "story", "question")
+MAX_FILL = 8
+MAX_REORDER = 6
+MIN_CHUNKS, MAX_CHUNKS = 2, 8
+MIN_PAIRS, MAX_PAIRS = 3, 6
+TYPES = ("title", "conversation", "material", "pattern", "vocab", "story", "question", "fill", "reorder", "match")
+
+_TONE = "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ"
+_CJK = re.compile(r"[\u4e00-\u9fff]")
+_PY_TAIL = re.compile(r"^(?P<zh>.*?)\s*[（(]\s*(?P<py>[^()（）]+?)\s*[)）]\s*$", re.S)
+_BLANK = re.compile(r"[＿_]{2,}|（\s*）|\(\s*\)")
 
 
 def _s(v, n=300):
     return v.strip()[:n] if isinstance(v, str) else ""
+
+
+def _looks_like_pinyin(t):
+    t = t.lower()
+    return any(c in _TONE for c in t) or re.search(r"[a-zü]+[1-5]\b", t) is not None
+
+
+def split_pinyin(text):
+    """'饭馆 (fànguǎn)' -> ('饭馆', 'fànguǎn'). Text without pinyin in brackets at the end comes back unchanged."""
+    text = (text or "").strip()
+    m = _PY_TAIL.match(text)
+    if m and _CJK.search(m.group("zh")) and _looks_like_pinyin(m.group("py")):
+        return m.group("zh").strip(), m.group("py").strip()
+    return text, ""
 
 
 def _zh_item(raw, keys=("zh", "pinyin", "id")):
@@ -47,9 +77,42 @@ def _story_paragraphs(raw):
             for i, z in enumerate(zh[:MAX_PARAS])]
 
 
-def _answers(raw, options):
+def _question(raw, where, errs):
+    """Question text, options and answer, each with pinyin and meaning in their own field."""
+    q, qpy = split_pinyin(_s(raw.get("question"), 500))
+    out = {"question": q, "questionPinyin": _s(raw.get("questionPinyin"), 500) or qpy,
+           "questionMeaning": _s(raw.get("questionMeaning"), 500), "options": [], "optionsPinyin": [], "optionsMeaning": []}
+    raw_opts = raw.get("options") if isinstance(raw.get("options"), list) else []
+    for o in raw_opts[:6]:
+        if isinstance(o, dict):
+            zh = _s(o.get("zh") or o.get("text") or o.get("option"), 300)
+            py, idn = _s(o.get("pinyin"), 300), _s(o.get("id") or o.get("meaning"), 300)
+            if not py:
+                zh, py = split_pinyin(zh)
+        else:
+            (zh, py), idn = split_pinyin(_s(o, 300)), ""
+        if zh:
+            out["options"].append(zh); out["optionsPinyin"].append(py); out["optionsMeaning"].append(idn)
+
     given = raw.get("answers") if isinstance(raw.get("answers"), list) else [raw.get("answer")]
-    return [a for a in (_s(x, 300) for x in given) if a in options]
+    answers = []
+    for g in given:
+        g = _s(g, 300)
+        if re.fullmatch(r"[A-Fa-f]", g) and ord(g.upper()) - 65 < len(out["options"]):
+            g = out["options"][ord(g.upper()) - 65]          # "B" means the second option
+        else:
+            g = split_pinyin(g)[0]
+        if g in out["options"] and g not in answers:
+            answers.append(g)
+    out["answers"] = answers
+    out["explanation"] = _s(raw.get("explanation"), 600)
+    if not out["question"]:
+        errs.append(f"{where}: the question text is missing.")
+    if len(out["options"]) < 2:
+        errs.append(f"{where}: a question needs at least 2 options.")
+    elif not answers:
+        errs.append(f'{where}: "answer" must be one of the options.')
+    return out
 
 
 def _clean_slide(raw, n):
@@ -60,11 +123,12 @@ def _clean_slide(raw, n):
     kind = _s(raw.get("type"), 20).lower()
     if kind not in TYPES:
         return None, [f'{where}: "type" must be one of {", ".join(TYPES)}.']
-    out, errs = {"type": kind, "title": _s(raw.get("title"), 200)}, []
+    out, errs = {"type": kind, "title": _s(raw.get("title"), 200), "titlePinyin": _s(raw.get("titlePinyin"), 200)}, []
 
     if kind == "title":
         out["subtitle"] = _s(raw.get("subtitle"), 300)
         out["zh"] = _s(raw.get("zh"), 100)
+        out["pinyin"] = _s(raw.get("pinyin"), 200)
         if not out["title"]:
             errs.append(f'{where}: a title slide needs a "title".')
 
@@ -91,12 +155,22 @@ def _clean_slide(raw, n):
         else:
             for i, p in enumerate(points[:MAX_POINTS], 1):
                 p = p if isinstance(p, dict) else {}
-                exs = [_zh_item(e) for e in (p.get("examples") or [])[:MAX_EXAMPLES]
-                       if isinstance(e, dict) and _s(e.get("zh"))] if isinstance(p.get("examples"), list) else []
+                exs = [_zh_item(e) for e in p.get("examples")[:MAX_EXAMPLES] if isinstance(e, dict) and _s(e.get("zh"))] \
+                    if isinstance(p.get("examples"), list) else []
                 pt = {"text": _s(p.get("text"), 500), "examples": exs}
                 if not pt["text"] and not exs:
                     errs.append(f'{where}, point {i}: needs "text" or "examples".')
                 out["points"].append(pt)
+
+    elif kind == "pattern":
+        out["formula"] = _s(raw.get("formula"), 200)
+        out["note"] = _s(raw.get("note"), 500)
+        exs = raw.get("examples")
+        out["examples"] = [_zh_item(e) for e in exs[:MAX_EXAMPLES] if isinstance(e, dict) and _s(e.get("zh"))] if isinstance(exs, list) else []
+        if not out["formula"]:
+            errs.append(f'{where}: a pattern slide needs a "formula", for example "S + 想 + V".')
+        if not out["examples"]:
+            errs.append(f'{where}: a pattern slide needs at least one example.')
 
     elif kind == "vocab":
         items = raw.get("items")
@@ -105,7 +179,7 @@ def _clean_slide(raw, n):
             errs.append(f'{where}: a vocab slide needs an "items" list.')
         else:
             for i, it in enumerate(items[:MAX_ITEMS], 1):
-                item = _zh_item(it)
+                item = _zh_item(it, ("zh", "pinyin", "id", "note"))
                 if not item["zh"]:
                     errs.append(f'{where}, item {i}: "zh" is missing.')
                 out["items"].append(item)
@@ -116,19 +190,51 @@ def _clean_slide(raw, n):
             errs.append(f'{where}: a story needs "paragraphs" (or a "text" in Chinese).')
 
     elif kind == "question":
-        options = [o for o in (_s(x, 300) for x in (raw.get("options") or [])[:6]) if o] \
-            if isinstance(raw.get("options"), list) else []
-        out["question"] = _s(raw.get("question"), 500)
-        out["questionMeaning"] = _s(raw.get("questionMeaning"), 500)
-        out["options"] = options
-        out["answers"] = _answers(raw, options)
-        out["explanation"] = _s(raw.get("explanation"), 600)
-        if not out["question"]:
-            errs.append(f'{where}: the question text is missing.')
-        if len(options) < 2:
-            errs.append(f"{where}: a question needs at least 2 options.")
-        elif not out["answers"]:
-            errs.append(f'{where}: "answer" must be exactly one of the options.')
+        out.update(_question(raw, where, errs))
+
+    elif kind == "fill":
+        out["instruction"] = _s(raw.get("instruction"), 300)
+        out["items"] = []
+        items = raw.get("items")
+        if not isinstance(items, list) or not items:
+            errs.append(f'{where}: a fill slide needs an "items" list.')
+        else:
+            for i, it in enumerate(items[:MAX_FILL], 1):
+                item = _zh_item(it, ("zh", "pinyin", "id", "answer"))
+                item["zh"] = _BLANK.sub("＿＿", item["zh"])
+                if "＿＿" not in item["zh"]:
+                    errs.append(f'{where}, item {i}: the Chinese sentence needs a blank written as ＿＿.')
+                if not item["answer"]:
+                    errs.append(f'{where}, item {i}: "answer" is missing.')
+                out["items"].append(item)
+
+    elif kind == "reorder":
+        out["instruction"] = _s(raw.get("instruction"), 300)
+        out["items"] = []
+        items = raw.get("items")
+        if not isinstance(items, list) or not items:
+            errs.append(f'{where}: a reorder slide needs an "items" list.')
+        else:
+            for i, it in enumerate(items[:MAX_REORDER], 1):
+                it = it if isinstance(it, dict) else {}
+                chunks = [c for c in (_s(x, 60) for x in (it.get("chunks") or [])[:MAX_CHUNKS]) if c] if isinstance(it.get("chunks"), list) else []
+                if len(chunks) < MIN_CHUNKS:
+                    errs.append(f'{where}, item {i}: "chunks" needs at least {MIN_CHUNKS} words in the right order.')
+                out["items"].append({"chunks": chunks, "zh": _s(it.get("zh"), 300) or "".join(chunks),
+                                     "pinyin": _s(it.get("pinyin"), 400), "id": _s(it.get("id"), 400)})
+
+    elif kind == "match":
+        out["instruction"] = _s(raw.get("instruction"), 300)
+        pairs = raw.get("pairs")
+        out["pairs"] = []
+        if not isinstance(pairs, list) or len(pairs) < MIN_PAIRS:
+            errs.append(f'{where}: a match slide needs at least {MIN_PAIRS} "pairs".')
+        else:
+            for i, p in enumerate(pairs[:MAX_PAIRS], 1):
+                item = _zh_item(p)
+                if not item["zh"] or not item["id"]:
+                    errs.append(f'{where}, pair {i}: needs "zh" and "id" (the meaning).')
+                out["pairs"].append(item)
     return (None if errs else out), errs
 
 

@@ -46,9 +46,30 @@
   function head(s, scene) {
     const d = h('div', 's-head');
     d.appendChild(h('h2', 's-title', s.title));
+    if (s.titlePinyin) d.appendChild(h('span', 'py', s.titlePinyin));   // for a title that is Chinese
     if (scene) d.appendChild(h('span', 's-scene', scene));
     return d;
   }
+
+  /* "饭馆 (fànguǎn)" -> {zh: "饭馆", py: "fànguǎn"}: decks made before pinyin got its own field */
+  const TONE = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/i, CJK = /[\u4e00-\u9fff]/;
+  function splitPinyin(t, explicit) {
+    t = (t || '').trim();
+    if (explicit) return { zh: t, py: explicit };
+    const m = /^(.*?)\s*[（(]\s*([^()（）]+?)\s*[)）]\s*$/s.exec(t);
+    if (m && CJK.test(m[1]) && (TONE.test(m[2]) || /[a-zü]+[1-5]\b/i.test(m[2]))) return { zh: m[1].trim(), py: m[2].trim() };
+    return { zh: t, py: '' };
+  }
+  /* the same shuffle every time the slide is shown, and never the right order */
+  function shuffled(arr, seed) {
+    const a = arr.map((v, i) => [v, i]);
+    let x = (seed + 1) * 9301 + 49297;
+    const rnd = () => { x = (x * 9301 + 49297) % 233280; return x / 233280; };
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    if (a.every((p, i) => p[1] === i)) a.push(a.shift());
+    return a;
+  }
+  const letter = (i) => String.fromCharCode(65 + i);
 
   /* ---------- one builder per slide type; every element with class "fx" is one reveal step, in page order ---------- */
   const build = {
@@ -56,6 +77,7 @@
       const r = h('div', 'k-title');
       r.appendChild(h('h1', 's-title', s.title));
       if (s.zh) r.appendChild(h('div', 'zh', s.zh));
+      if (s.pinyin) r.appendChild(h('div', 'py', s.pinyin));
       if (s.subtitle) r.appendChild(h('div', 'sub', s.subtitle));
       return r;
     },
@@ -115,6 +137,7 @@
         const c = h('div', 'vcard fx');
         c.appendChild(zhBlock(it));
         if (it.id) c.appendChild(h('div', 'id mean', it.id));
+        if (it.note) c.appendChild(h('div', 'vnote', it.note));
         grid.appendChild(c);
       });
       r.appendChild(grid);
@@ -135,17 +158,120 @@
 
     question(s) {
       const r = h('div');
-      r.appendChild(h('div', 'q-text', s.question));
+      const q = splitPinyin(s.question, s.questionPinyin);
+      r.appendChild(h('div', 'q-text', q.zh));
+      if (q.py) r.appendChild(h('div', 'q-py py', q.py));
       if (s.questionMeaning) r.appendChild(h('div', 'q-mean mean', s.questionMeaning));
       const opts = h('div', 'opts');
       s.options.forEach((o, i) => {
+        const part = splitPinyin(o, (s.optionsPinyin || [])[i]);       // old decks: pinyin written inside the option
         const d = h('div', 'opt' + (s.answers.includes(o) ? ' right' : ''));
-        d.appendChild(h('b', '', String.fromCharCode(65 + i)));
-        d.appendChild(h('span', '', o));
+        d.appendChild(h('b', '', letter(i)));
+        const body = h('span', 'opt-body');
+        body.appendChild(h('span', 'opt-zh', part.zh));
+        if (part.py) body.appendChild(h('span', 'py opt-py', part.py));
+        const idn = (s.optionsMeaning || [])[i];
+        if (idn) body.appendChild(h('span', 'mean opt-mean', idn));
+        d.appendChild(body);
         opts.appendChild(d);
       });
       r.appendChild(opts);
       r.appendChild(h('div', 'explain fx', s.explanation));   // the answer step: highlights the right option, shows why
+      return r;
+    },
+
+    pattern(s) {                         // a sentence pattern as a formula, then its examples one by one
+      const r = h('div');
+      r.appendChild(head(s));
+      r.appendChild(h('div', 'formula', s.formula));
+      if (s.note) r.appendChild(h('div', 'pt-text pnote', s.note));
+      const list = h('div', 'points');
+      s.examples.forEach((e) => {
+        const d = h('div', 'pt fx');
+        d.appendChild(zhBlock(e));
+        if (e.id) d.appendChild(h('div', 'mean', e.id));
+        list.appendChild(d);
+      });
+      r.appendChild(list);
+      return r;
+    },
+
+    fill(s) {                            // a sentence with a blank; the tap fills it in and shows pinyin + meaning
+      const r = h('div');
+      r.appendChild(head(s, s.instruction));
+      const list = h('div', 'rows');
+      s.items.forEach((it, i) => {
+        const row = h('div', 'qrow');
+        row.appendChild(h('span', 'num', String(i + 1)));
+        const body = h('div', 'qbody');
+        const at = it.zh.indexOf('＿＿');
+        const zh = h('div', 'zh');
+        zh.appendChild(document.createTextNode(it.zh.slice(0, at)));
+        const slot = h('span', 'slot'), blank = h('span', 'blank', '＿＿'), ans = h('span', 'ans fxs', it.answer);
+        slot.append(blank, ans);                 // both sit in the same place, so nothing jumps when the answer comes
+        zh.appendChild(slot);
+        zh.appendChild(document.createTextNode(it.zh.slice(at + 2)));
+        body.appendChild(zh);
+        const rev = h('div', 'reveal fx');
+        if (it.pinyin) rev.appendChild(h('div', 'py', it.pinyin));
+        if (it.id) rev.appendChild(h('div', 'mean', it.id));
+        rev._on = [ans]; rev._off = [blank];
+        rev.dataset.say = it.zh.replace('＿＿', it.answer);
+        body.appendChild(rev);
+        row.appendChild(body);
+        list.appendChild(row);
+      });
+      r.appendChild(list);
+      return r;
+    },
+
+    reorder(s) {                         // scrambled words; the tap shows the right sentence
+      const r = h('div');
+      r.appendChild(head(s, s.instruction));
+      const list = h('div', 'rows');
+      s.items.forEach((it, i) => {
+        const row = h('div', 'qrow');
+        row.appendChild(h('span', 'num', String(i + 1)));
+        const body = h('div', 'qbody');
+        const chips = h('div', 'chips');
+        shuffled(it.chunks, i).forEach(([c]) => chips.appendChild(h('span', 'chip', c)));
+        body.appendChild(chips);
+        const rev = h('div', 'reveal fx');
+        rev.appendChild(zhBlock({ zh: it.zh, pinyin: it.pinyin }));
+        if (it.id) rev.appendChild(h('div', 'mean', it.id));
+        body.appendChild(rev);
+        row.appendChild(body);
+        list.appendChild(row);
+      });
+      r.appendChild(list);
+      return r;
+    },
+
+    match(s) {                           // Chinese on the left, shuffled meanings on the right; each tap shows one pair
+      const r = h('div');
+      r.appendChild(head(s, s.instruction));
+      const grid = h('div', 'matchgrid');
+      const left = h('div', 'mcol'), right = h('div', 'mcol');
+      const rightEls = [], place = [];
+      shuffled(s.pairs, 3).forEach(([p, orig], k) => {
+        const it = h('div', 'mitem mright');
+        it.appendChild(h('b', 'letter', letter(k)));
+        it.appendChild(h('span', '', p.id));
+        right.appendChild(it);
+        rightEls[orig] = it; place[orig] = letter(k);
+      });
+      s.pairs.forEach((p, i) => {
+        const it = h('div', 'mitem');
+        it.appendChild(h('span', 'num', String(i + 1)));
+        const z = zhBlock(p); z.classList.add('mgrow');
+        it.appendChild(z);
+        const badge = h('b', 'mbadge fx', '→ ' + place[i]);
+        badge._on = [rightEls[i]];
+        it.appendChild(badge);
+        left.appendChild(it);
+      });
+      grid.append(left, right);
+      r.appendChild(grid);
       return r;
     },
   };
@@ -165,7 +291,12 @@
   }
 
   function paint() {
-    steps.forEach((e, i) => e.classList.toggle('on', i < step));
+    steps.forEach((e, i) => {
+      const on = i < step;
+      e.classList.toggle('on', on);
+      (e._on || []).forEach((x) => x.classList.toggle('on', on));      // follow the step: the filled-in answer, the matched meaning
+      (e._off || []).forEach((x) => x.classList.toggle('gone', on));   // ...and what the step replaces: the blank
+    });
     slideEl.dataset.step = step;
     const frac = steps.length ? step / steps.length : 1;
     $('barfill').style.width = (((idx + frac) / slides.length) * 100).toFixed(1) + '%';
@@ -241,7 +372,7 @@
   const ov = $('overview'), help = $('help');
   const overlayOpen = () => !ov.hidden || !help.hidden;
   function closeOverlays() { ov.hidden = true; help.hidden = true; }
-  const TYPE_NAMES = { title: 'Title', conversation: 'Conversation', material: 'Material', vocab: 'Vocabulary', story: 'Story', question: 'Question' };
+  const TYPE_NAMES = { title: 'Title', conversation: 'Conversation', material: 'Material', pattern: 'Pattern', vocab: 'Vocabulary', story: 'Story', question: 'Question', fill: 'Fill the blank', reorder: 'Reorder', match: 'Matching' };
   function openOverview() {
     const list = $('ov-list');
     list.replaceChildren();

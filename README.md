@@ -39,7 +39,7 @@ The app has two roles, chosen when registering: **teacher** and **student**. Eac
 ### Slides (presented on screen share)
 
 - The teacher pastes the JSON a chatbot made from the lesson, same idea as Quiz. The prompt is generated on the *New slides* page.
-- Slide types: title, vocabulary, material (explanation + Mandarin examples), conversation, story, and story questions.
+- Slide types: title, vocabulary, material, sentence pattern, conversation, story, multiple-choice question, fill the blank, reorder the sentence and matching. In *Automatic* mode the chatbot decides which types and how many slides the lesson needs. Pinyin and Indonesian meanings are always separate fields, so P and M hide them on every slide.
 - The presenter is full screen and teacher only; students just watch the shared screen, so nothing is synced. Each tap reveals one thing: in a conversation the Indonesian line comes first (students read it in Mandarin), the next tap shows the Mandarin and pinyin; a question shows its answer on the next tap.
 - Keys: arrows / Space = next or back, A = show all, P = pinyin, M = Indonesian meaning, S = read aloud, B = black screen, O = all slides, T = theme, F = full screen, ? = help. The top bar hides itself so the class does not see it.
 - Stored in one table, `slide_deck` (created automatically on start-up, no migration).

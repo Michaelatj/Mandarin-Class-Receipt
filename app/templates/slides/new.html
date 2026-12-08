@@ -23,13 +23,29 @@
         {% for n in range(1, 7) %}<option value="{{ n }}" {% if n == 2 %}selected{% endif %}>HSK {{ n }}</option>{% endfor %}
       </select>
     </div>
-    <div class="qz-field">
+    <div class="qz-field" id="sl-length-box">
+      <label for="sl-length">How long</label>
+      <select id="sl-length">
+        <option value="auto" selected>Automatic</option>
+        <option value="short">Short (about 8 slides)</option>
+        <option value="medium">Medium (about 14 slides)</option>
+        <option value="long">Long (about 22 slides)</option>
+      </select>
+    </div>
+  </div>
+
+  <label>Slide types</label>
+  <div class="qz-kinds" style="margin-top:6px">
+    <label class="qz-kind"><input type="radio" name="sl-mode" value="auto" checked><span>🤖 Let the AI decide<small>It reads your lesson and picks how many slides and which types fit best: vocabulary, patterns, dialogues, a story, exercises.</small></span></label>
+    <label class="qz-kind"><input type="radio" name="sl-mode" value="manual"><span>I choose myself<small>Pick the slide types and the number of slides.</small></span></label>
+  </div>
+  <div id="sl-manual" hidden>
+    <div class="qz-field" style="max-width:260px;margin-top:10px">
       <label for="sl-count">Number of slides (6 to 40)</label>
       <input type="number" id="sl-count" min="6" max="40" value="14">
     </div>
+    <div class="qz-kinds" id="sl-kinds" style="margin-top:10px"></div>
   </div>
-  <label>Slide types</label>
-  <div class="qz-kinds" id="sl-kinds" style="margin-top:6px"></div>
 
   <label for="sl-prompt">Prompt</label>
   <textarea id="sl-prompt" class="qz-textarea" readonly data-no-i18n style="margin-top:6px"></textarea>
@@ -49,4 +65,4 @@
 </div>
 {% endblock %}
 
-{% block page_scripts %}<script src="{{ url_for('static', filename='js/slides-teacher.js') + '?v=1' }}"></script>{% endblock %}
+{% block page_scripts %}<script src="{{ url_for('static', filename='js/slides-teacher.js') + '?v=2' }}"></script>{% endblock %}
