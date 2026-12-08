@@ -155,8 +155,9 @@ def play(user, set_id):
             for r in GameSetPlay.query.filter_by(set_id=gs.id, student_id=user.id).all()}
     total = total_points([user.id]).get(user.id, 0) if user.role == "student" else 0
     allowed = _allowed(gs.id)
-    resp = render_template("gamesets/play.html", allowed=allowed, game_labels=GAME_LABELS,
-                           autostart=allowed[0] if len(allowed) == 1 else "",       # one game chosen: go straight into it home=url_for("hsk.lobby"), gs=gs, best=best,
+    resp = render_template("gamesets/play.html", home=url_for("hsk.lobby"), gs=gs, best=best,
+                           allowed=allowed, game_labels=GAME_LABELS,
+                           autostart=allowed[0] if len(allowed) == 1 else "",   # one game chosen: go straight into it
                            badge_key=_badge_key(user), scores=user.role == "student" and gs.reward > 0,
                            preview=user.role == "teacher", total=total, per_step=POINTS_PER_STEP)
     return resp, 200, {"Cache-Control": "no-store"}
