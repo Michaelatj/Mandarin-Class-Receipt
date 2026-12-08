@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600&family=Noto+Serif+SC:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/slides-present.css') + '?v=1' }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/slides-present.css') + '?v=3' }}">
 <script>
 /* saved look of the presenter, applied before the first paint */
 (function () { try { var t = localStorage.getItem('slidesTheme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
@@ -60,6 +60,6 @@
 
 <script id="deck-data" type="application/json">{{ deck.slides|tojson }}</script>
 <script src="{{ url_for('static', filename='js/audio-kit.js') }}?v=5"></script>
-<script src="{{ url_for('static', filename='js/slides-present.js') + '?v=1' }}"></script>
+<script src="{{ url_for('static', filename='js/slides-present.js') + '?v=2' }}"></script>
 </body>
 </html>

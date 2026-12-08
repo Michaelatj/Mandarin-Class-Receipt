@@ -17,7 +17,7 @@ body.pz { background: var(--bg); color: var(--text); font-family: var(--font-bod
 .fx { opacity: 0; visibility: hidden; transform: translateY(.5em); transition: opacity .3s ease, transform .3s ease, visibility 0s .3s; }
 .fx.on { opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease, transform .3s ease; }
 body.no-py .py { display: none; }
-body.no-mean .mean { display: none; }
+body.no-mean .mean, body.no-mean .bubble .id { display: none; }   /* "Arti" off hides every Indonesian meaning, also the line in a conversation */
 
 .s-title { font-family: var(--font-display); font-size: 2.2em; font-weight: 600; line-height: 1.15; margin: 0 0 .35em; }
 .s-head { display: flex; align-items: baseline; gap: .8em; flex-wrap: wrap; margin-bottom: .7em; }
@@ -46,6 +46,7 @@ body.no-mean .mean { display: none; }
 .bubble .zhbox { margin-top: .3em; padding-top: .3em; border-top: 1px dashed var(--line); }
 .bubble .zhbox .zh { font-size: 1.7em; }
 .bubble.only-zh .zh { font-size: 1.7em; }
+body.no-mean .bubble .zhbox { margin-top: 0; padding-top: 0; border-top: 0; }   /* no Indonesian line above it, so no divider */
 
 /* ---------- material ---------- */
 .points { display: flex; flex-direction: column; gap: .8em; }

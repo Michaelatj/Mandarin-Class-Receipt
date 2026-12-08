@@ -72,6 +72,7 @@
         if (ln.speaker) turn.appendChild(h('div', 'who', ln.speaker));
         const bubble = h('div', 'bubble');
         if (ln.id) {                       // Indonesian first, the Mandarin comes on the next tap
+          turn.dataset.meanstep = '1';     // with "Arti" off this line is hidden, so its tap is skipped
           bubble.appendChild(h('div', 'id', ln.id));
           const zb = h('div', 'zhbox fx');
           zb.appendChild(zhBlock(ln));
@@ -182,12 +183,14 @@
     try { history.replaceState(null, '', '#' + (idx + 1)); } catch (e) { /* optional */ }
   }
 
+  // a step that only shows an Indonesian line means nothing while "Arti" is off: do not stop on it
+  const skippable = (i) => body.classList.contains('no-mean') && steps[i] && steps[i].dataset.meanstep;
   function next() {
-    if (step < steps.length) { step++; paint(); }
+    if (step < steps.length) { step++; while (step < steps.length && skippable(step - 1)) step++; paint(); }
     else if (idx < slides.length - 1) mount(idx + 1, 0);
   }
   function prev() {
-    if (step > 0) { step--; paint(); }
+    if (step > 0) { step--; while (step > 0 && skippable(step - 1)) step--; paint(); }
     else if (idx > 0) mount(idx - 1, 'all');
   }
   function showAll() { step = steps.length; paint(); }
@@ -213,7 +216,10 @@
   let pyOn = store.get('slidesPinyin', '1') === '1';
   let meanOn = store.get('slidesMean', '1') === '1';
   function togglePy() { pyOn = !pyOn; store.set('slidesPinyin', pyOn ? '1' : '0'); setFlag('no-py', 'b-py', pyOn); }
-  function toggleMean() { meanOn = !meanOn; store.set('slidesMean', meanOn ? '1' : '0'); setFlag('no-mean', 'b-mean', meanOn); }
+  function toggleMean() {
+    meanOn = !meanOn; store.set('slidesMean', meanOn ? '1' : '0'); setFlag('no-mean', 'b-mean', meanOn);
+    if (step > 0 && step < steps.length && skippable(step - 1)) { step++; paint(); }   // do not leave an empty bubble on screen
+  }
   function toggleTheme() {
     const r = document.documentElement;
     const t = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
