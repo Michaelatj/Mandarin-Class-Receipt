@@ -1,0 +1,60 @@
+{% extends "quiz/layout.html" %}
+{% block title %}Game sets{% endblock %}
+{% block qz_title %}Game sets{% endblock %}
+{% block qz_back %}Back to Bonus Courses{% endblock %}
+{% block qz_attrs %}data-page="gs-index"{% endblock %}
+
+{% block qz_body %}
+<div class="qz-head">
+  <div>
+    <h1 class="qz-h1">🎯 Game sets</h1>
+    {% if teacher %}
+    <p class="qz-sub">Make games from your own lesson words, give them to your students, and let the points lift their badges.</p>
+    {% else %}
+    <p class="qz-sub">Games your teacher made from the lesson. Finish each game to earn points for your badge.</p>
+    {% endif %}
+  </div>
+  {% if teacher %}<a class="btn qz-btn-gold qz-btn-sm" href="{{ url_for('gamesets.new') }}">New game set</a>{% endif %}
+</div>
+
+{% if not teacher %}
+<div class="card" style="margin-bottom:12px"><b>⭐ {{ total }} badge points</b>
+  <span class="qz-hint-text" style="display:block;margin-top:4px">{{ to_next }} more point{{ '' if to_next == 1 else 's' }} and your badge gets closer to the next level (every {{ per_step }} points counts as one class in a row).</span></div>
+{% endif %}
+
+<div class="card">
+  {% if sets %}
+    {% for s in sets %}
+    <div class="qz-item">
+      <div class="qz-item-main">
+        <div class="qz-item-title" data-no-i18n>{{ s.title }}</div>
+        {% if s.description %}<div class="qz-item-desc" data-no-i18n>{{ s.description }}</div>{% endif %}
+        <div class="qz-meta">
+          <span>{{ s.words|length }} words</span>
+          {% if teacher %}
+            <span>{% if s.assign_all %}All students{% else %}{{ given.get(s.id, 0) }} student{{ '' if given.get(s.id, 0) == 1 else 's' }}{% endif %}</span>
+            <span>{{ s.reward }} pts per game</span>
+          {% else %}
+            <span>⭐ {{ pts.get(s.id, 0) or 0 }} earned</span>
+          {% endif %}
+        </div>
+      </div>
+      <div class="qz-item-actions">
+        {% if teacher %}
+          <a class="btn bgh qz-btn-sm" href="{{ url_for('gamesets.play', set_id=s.id) }}">Try it</a>
+          <a class="btn qz-btn-gold qz-btn-sm" href="{{ url_for('gamesets.detail', set_id=s.id) }}">Manage</a>
+        {% else %}
+          <a class="btn qz-btn-gold qz-btn-sm" href="{{ url_for('gamesets.play', set_id=s.id) }}">Play</a>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">🎯</div>
+      <div class="empty-title">No game sets yet</div>
+      <div class="empty-sub">{% if teacher %}Make your first set from a chatbot's reply.{% else %}When your teacher gives you one, it shows up here.{% endif %}</div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

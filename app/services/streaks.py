@@ -39,6 +39,7 @@ from datetime import datetime, timedelta
 from sqlalchemy import or_
 
 from .. import db
+from .gamepoints import POINTS_PER_STEP, total_points
 from ..models import (WIB_OFFSET, Attendance, Schedule, ScheduleAbsent, ScheduleInvite, ScheduleJoin,
                       StreakEntry, User)
 
@@ -196,6 +197,7 @@ def compute_streaks(student_ids, now=None, grace_minutes=GRACE_MINUTES, freeze_i
             marks.setdefault((stu_id, teacher_id), []).append(when)
 
     created = {u.id: u.created_at for u in User.query.filter(User.id.in_(student_ids)).all()}
+    pts = total_points(student_ids)        # badge points from the teacher's game sets
     settled_before = now - SETTLE_AFTER
 
     result = {}
@@ -246,14 +248,18 @@ def compute_streaks(student_ids, now=None, grace_minutes=GRACE_MINUTES, freeze_i
         live = [{"title": s.title, "at": s.scheduled_at, "minutes_left": max(1, int((s.start_utc - cutoff).total_seconds() // 60))}
                 for s, ok in live_now if not ok]
 
-        tier = tier_for(current)
-        nxt_tier = _next_tier(current)
+        # the badge is worked out from the streak PLUS the steps earned with game points. next_at is
+        # lowered by the same steps, so "next_at - current" stays "how many more classes are still needed".
+        boost = pts.get(sid, 0) // POINTS_PER_STEP
+        eff = current + boost
+        tier = tier_for(eff)
+        nxt_tier = _next_tier(eff)
         nxt = nxt_tier[0] if nxt_tier else None
-        progress = 100 if nxt is None else int(round((current - tier["min"]) / (nxt - tier["min"]) * 100))
+        progress = 100 if nxt is None else int(round((eff - tier["min"]) / (nxt - tier["min"]) * 100))
         result[sid] = {
-            "current": current, "best": best,
+            "current": current, "best": best, "points": pts.get(sid, 0), "boost": boost,
             "attended": sum(ok for _, ok in timeline), "total": len(timeline),
-            "tier": tier, "next_at": nxt, "next_name": nxt_tier[3] if nxt_tier else None,
+            "tier": tier, "next_at": (nxt - boost) if nxt else None, "next_name": nxt_tier[3] if nxt_tier else None,
             "progress": progress, "live": live,
         }
 

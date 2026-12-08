@@ -313,8 +313,10 @@ def games(user, level):
     story_seen = {}
     for r in HskStoryEnding.query.filter_by(user_id=user.id, level=level).all():
         story_seen.setdefault(str(r.story), []).append(r.ending)
+    from .gamesets import panel_data        # the teacher's own material + giving it to students, student's assigned sets
     return _page("hsk/games.html", user, level, back=url_for("hsk.index", level=level), themes=themes,
-                 total=len(entries), best=best, badge_key=(badge or {}).get("key", "gold"), story_seen=story_seen)
+                 total=len(entries), best=best, badge_key=(badge or {}).get("key", "gold"), story_seen=story_seen,
+                 **panel_data(user))
 
 
 @hsk_bp.route("/hsk<int:level>/leaderboard/<game>")

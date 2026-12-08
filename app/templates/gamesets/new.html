@@ -1,0 +1,48 @@
+{% extends "quiz/layout.html" %}
+{% block title %}New game set{% endblock %}
+{% block qz_title %}New game set{% endblock %}
+{% block qz_back %}Back to game sets{% endblock %}
+{% block head_extra %}{{ super() }}<link rel="stylesheet" href="{{ url_for('static', filename='css/slides.css') + '?v=1' }}">{% endblock %}
+{% block qz_attrs %}data-page="gs-new" data-create-url="{{ url_for('gamesets.api_create') }}"{% endblock %}
+
+{% block qz_body %}
+<div class="qz-head">
+  <div>
+    <h1 class="qz-h1">New game set</h1>
+    <p class="qz-sub">Copy a ready-made prompt, let a free chatbot turn your lesson into a word list, then paste its reply here. Your students can then play the games with exactly these words.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="qz-section-title">Step 1. Make the prompt</div>
+  <div class="qz-row">
+    <div class="qz-field">
+      <label for="gs-hsk">HSK level</label>
+      <select id="gs-hsk">{% for n in range(1, 7) %}<option value="{{ n }}" {% if n == 2 %}selected{% endif %}>HSK {{ n }}</option>{% endfor %}</select>
+    </div>
+    <div class="qz-field">
+      <label for="gs-count">Number of words (6 to 40)</label>
+      <input type="number" id="gs-count" min="6" max="40" value="15">
+    </div>
+  </div>
+  <label class="qz-student" style="margin-top:8px"><input type="checkbox" id="gs-sent" checked><span>Example sentences (for "Fill the blank")</span></label>
+  <label class="qz-student" style="margin-top:6px"><input type="checkbox" id="gs-riddle" checked><span>Riddles (for "Riddles")</span></label>
+  <label for="gs-prompt" style="margin-top:12px">Prompt</label>
+  <textarea id="gs-prompt" class="qz-textarea" readonly data-no-i18n style="margin-top:6px;min-height:200px"></textarea>
+  <div class="qz-actions-row"><button type="button" class="btn bgh qz-btn-sm" id="gs-copy">Copy prompt</button></div>
+</div>
+
+<div class="card">
+  <div class="qz-section-title">Step 2. Paste the reply</div>
+  <ol class="qz-steps">
+    <li>Paste the prompt into any free AI chatbot.</li>
+    <li>Replace the line that says to paste your lesson material with your own lesson.</li>
+    <li>Send it, then copy the reply and paste it below.</li>
+  </ol>
+  <textarea id="gs-json" class="qz-textarea" data-no-i18n placeholder="{&quot;title&quot;: &quot;...&quot;, &quot;words&quot;: [...]}" style="min-height:180px"></textarea>
+  <div class="qz-actions-row"><button type="button" class="btn qz-btn-gold qz-btn-sm" id="gs-create">Create game set</button></div>
+  <div class="qz-errors" id="gs-errors" hidden></div>
+</div>
+{% endblock %}
+
+{% block page_scripts %}<script src="{{ url_for('static', filename='js/gamesets-teacher.js') + '?v=1' }}"></script>{% endblock %}

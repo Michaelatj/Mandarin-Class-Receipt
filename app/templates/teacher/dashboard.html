@@ -51,6 +51,10 @@
       <span class="snav-icon">📝</span>
         <span class="snav-label">{{ tr('nav_quiz') }}</span>
       </a>
+      <a class="snav-link" href="{{ url_for('slides.index') }}">
+        <span class="snav-icon">🎞️</span>
+        <span class="snav-label">{{ tr('nav_slides') }}</span>
+      </a>
       <a class="snav-link" href="{{ url_for('hsk.lobby') }}">
         <span class="snav-icon">🎁</span>
         <span class="snav-label">{{ tr('nav_hsk') }}</span>
@@ -532,6 +536,10 @@
     <a class="bnav-btn" href="{{ url_for('quiz.index') }}" style="text-decoration:none">
     <div class="bnav-icon">📝</div>
       <span>{{ tr('nav_quiz') }}</span>
+    </a>
+    <a class="bnav-btn" href="{{ url_for('slides.index') }}" style="text-decoration:none">
+      <div class="bnav-icon">🎞️</div>
+      <span>{{ tr('nav_slides') }}</span>
     </a>
     <a class="bnav-btn" href="{{ url_for('hsk.lobby') }}" style="text-decoration:none">
       <div class="bnav-icon">🎁</div>

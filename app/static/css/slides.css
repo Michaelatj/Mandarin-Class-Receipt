@@ -1,0 +1,3 @@
+/* slides.css - the list and "new slides" pages. Looks come from quiz.css; the presenter has slides-present.css. */
+.qz-item-actions .sl-del:hover { color: var(--red); border-color: var(--red); }
+#sl-prompt { min-height: 220px; }

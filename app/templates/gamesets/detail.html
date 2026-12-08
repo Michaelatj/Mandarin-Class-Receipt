@@ -1,0 +1,71 @@
+{% extends "quiz/layout.html" %}
+{% block title %}{{ gs.title }}{% endblock %}
+{% block qz_title %}{{ gs.title }}{% endblock %}
+{% block qz_back %}Back to game sets{% endblock %}
+{% block qz_attrs %}data-page="gs-detail" data-update-url="{{ url_for('gamesets.api_update', set_id=gs.id) }}" data-delete-url="{{ url_for('gamesets.api_delete', set_id=gs.id) }}" data-list-url="{{ url_for('gamesets.index') }}"{% endblock %}
+
+{% block qz_body %}
+<div class="qz-head">
+  <div>
+    <h1 class="qz-h1" data-no-i18n>{{ gs.title }}</h1>
+    <p class="qz-sub">{{ gs.words|length }} words. Give it to your students: they get a notification, and every game they finish earns points for their badge.</p>
+  </div>
+  <a class="btn bgh qz-btn-sm" href="{{ url_for('gamesets.play', set_id=gs.id) }}">Try it</a>
+</div>
+
+<div class="card">
+  <div class="qz-section-title">Give it to students</div>
+  <label class="qz-student" style="margin-bottom:8px"><input type="checkbox" id="gs-all" {% if gs.assign_all %}checked{% endif %}><span>All students</span></label>
+  <div id="gs-pick" {% if gs.assign_all %}hidden{% endif %}>
+    {% if students %}
+    <div class="qz-students">
+      {% for s in students %}
+      <label class="qz-student"><input type="checkbox" class="gs-stu" value="{{ s.id }}" {% if s.id in assigned_ids %}checked{% endif %}><span data-no-i18n>{{ s.name() }}</span></label>
+      {% endfor %}
+    </div>
+    {% else %}<p class="qz-hint-text">No students have registered yet.</p>{% endif %}
+  </div>
+  <div class="qz-field" style="max-width:260px;margin-top:10px">
+    <label for="gs-reward">Points per game</label>
+    <input type="number" id="gs-reward" min="0" max="{{ max_reward }}" value="{{ gs.reward }}">
+  </div>
+  <p class="qz-hint-text">A student gets this many points the first time they finish each game, and the same again for a great result. Every {{ per_step }} points count as one class in a row for the badge. Use 0 for practice only.</p>
+  <div class="qz-actions-row"><button type="button" class="btn qz-btn-gold qz-btn-sm" id="gs-save">Save and notify new students</button></div>
+</div>
+
+<div class="card">
+  <div class="qz-section-title">Progress</div>
+  {% set rows = [] %}
+  {% for s in students %}{% if gs.assign_all or s.id in assigned_ids or s.id in plays %}{% set _ = rows.append(s) %}{% endif %}{% endfor %}
+  {% if rows %}
+  <div class="qz-table-wrap"><table class="qz-table">
+    <thead><tr><th>Student</th><th>Games finished</th><th>Points</th></tr></thead>
+    <tbody>
+      {% for s in rows %}{% set p = plays.get(s.id, (0, 0)) %}
+      <tr><td data-no-i18n>{{ s.name() }}</td><td>{{ p[0] }}</td><td>{{ p[1] }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}<p class="qz-hint-text">Nobody has been given this set yet.</p>{% endif %}
+</div>
+
+<div class="card">
+  <div class="qz-section-title">Words</div>
+  <div class="qz-table-wrap"><table class="qz-table">
+    <thead><tr><th>#</th><th>Word</th><th>Pinyin</th><th>Meaning</th><th>Extras</th></tr></thead>
+    <tbody>
+      {% for w in gs.words %}
+      <tr data-no-i18n><td>{{ w.n }}</td><td lang="zh">{{ w.hanzi }}</td><td>{{ w.pinyin }}</td><td>{{ w.arti }}</td><td>{{ '💬' if w.sentence }}{{ '🧩' if w.riddle }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+  <p class="qz-hint-text">💬 has an example sentence, 🧩 has a riddle. "Fill the blank" and "Riddles" need at least 4 of them.</p>
+</div>
+
+<div class="card">
+  <div class="qz-actions-row"><button type="button" class="btn bgh qz-btn-sm" id="gs-delete" style="color:var(--red)">Delete this set</button></div>
+  <p class="qz-hint-text">Points students already earned are kept.</p>
+</div>
+{% endblock %}
+
+{% block page_scripts %}<script src="{{ url_for('static', filename='js/gamesets-teacher.js') + '?v=1' }}"></script>{% endblock %}

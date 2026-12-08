@@ -52,13 +52,14 @@
   async function load() {
     const [d, p] = await Promise.all([
       fetch(DATA_URL, { credentials: 'same-origin' }).then((r) => r.json()),
-      fetch('/hsk' + LEVEL + '/progress', { credentials: 'same-origin' }).then((r) => r.json()).catch(() => ({ known: [] })),
+      app.dataset.noProgress ? Promise.resolve({ known: [] }) : fetch('/hsk' + LEVEL + '/progress', { credentials: 'same-origin' }).then((r) => r.json()).catch(() => ({ known: [] })),
     ]);
     words = d; knownSet = new Set((p && p.known) || []);
   }
   const ready = load().then(() => {
     if (!words.some((w) => w.riddle)) { const t = document.querySelector('.gm-tile[data-game="riddle"]'); if (t) t.hidden = true; }   // riddles exist only for some levels
     markAvailability();
+    if (app.dataset.autostart) start(app.dataset.autostart);   // game sets: the teacher picked one game, go straight into it
   }).catch(() => { words = []; });
 
   /* games that need special words (riddles, example sentences) can be short on them in one theme: say so up front */
@@ -117,12 +118,14 @@
     let res = null;
     try {
       const r = await fetch(SCORE_URL, { method: 'POST', credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf }, body: JSON.stringify({ game, score, wrong: (wrong || []).map((w) => Number(w.n)).filter((n) => n > 0).slice(0, 8) }) });
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf }, body: JSON.stringify({ game, score, great: !!great, wrong: (wrong || []).map((w) => Number(w.n)).filter((n) => n > 0).slice(0, 8) }) });
       res = await r.json();
       if (res && res.ok) { best[game] = { best: res.best, plays: res.plays }; paintBest(); }
     } catch (e) {}
+    if (res && res.msg) lines = lines.concat('<b>⭐ ' + esc(res.msg) + '</b>');   // game sets: points and badge news
+    if (res && res.rank) lines = lines.concat('🏆 Rank #' + Number(res.rank) + ' of ' + Number(res.players) + ' in this game');   // game sets: where this score stands
     const review = (wrong || []).length
-      ? `<div class="gm-review"><b style="font-size:.8rem;font-family:inherit">Words to review</b>${wrong.map((w) => `<div><b>${esc(w.hanzi)}</b><span class="py">${esc(w.pinyin)} · </span>${esc(w.arti)}</div>`).join('')}</div>` : '';
+      ? `<div class="gm-review"><b style="font-size:1.05rem;font-family:inherit">Words to review</b>${wrong.map((w) => `<div><b>${esc(w.hanzi)}</b><span class="py">${esc(w.pinyin)} · </span>${esc(w.arti)}</div>`).join('')}</div>` : '';
     stage.innerHTML = `<div class="card gm-end">
       <h2>${great ? 'Excellent! 太棒了!' : 'Finished! 加油!'}</h2>
       <div class="gm-big">${score}</div>
@@ -134,7 +137,7 @@
     $('gm-again').focus({ preventScroll: true });
     $('gm-back').onclick = backToMenu;
     if (window.StreakOverlay && (great || score > 0)) {
-      later(() => window.StreakOverlay.burst(BADGE, great), 250);
+      later(() => window.StreakOverlay.burst(res && res.tier_up ? res.badge_key : BADGE, great || !!(res && res.tier_up)), 250);
     }
   }
   /* ---------- leaderboard (top 10 of one game; one tiny request when the menu opens or the game is changed) ---------- */
@@ -394,7 +397,7 @@
       const [zh, py, id] = w.sentence;
       return { word: w,
         options: choices(w, 'hanzi'),
-        prompt: `<div class="gm-sent" lang="zh">${esc(zh.replace(w.hanzi, '＿＿'))}</div><div class="gm-meaning" style="font-size:1rem">${esc(id || '')}</div>`,
+        prompt: `<div class="gm-sent" lang="zh">${esc(zh.replace(w.hanzi, '＿＿'))}</div><div class="gm-meaning" style="font-size:1.2rem">${esc(id || '')}</div>`,
         reveal: `<b lang="zh">${esc(zh)}</b><br><span class="py">${esc(py || '')}</span>` };
     });
   }
@@ -405,7 +408,7 @@
     if (pool.length < 4) { notice('This selection has fewer than 4 riddles. Try "All words".'); return; }
     quiz10('riddle', pool, (w) => ({ word: w,
       options: choices(w, 'hanzi'),
-      prompt: `<div class="gm-meaning" style="font-size:.9rem">Teka-teki: siapa / apa aku?</div><div class="gm-riddle">${esc(w.riddle)}</div>`,
+      prompt: `<div class="gm-meaning" style="font-size:1.1rem">Teka-teki: siapa / apa aku?</div><div class="gm-riddle">${esc(w.riddle)}</div>`,
       reveal: `<b lang="zh">${esc(w.hanzi)}</b> <span class="py">${esc(w.pinyin)} · </span>${esc(w.arti)}` }));
   }
 

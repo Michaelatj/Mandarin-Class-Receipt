@@ -191,7 +191,7 @@
   /* ---------------- notification bell ---------------- */
   const loggedIn = document.body.dataset.notif != null;
   if (loggedIn) {
-    const KIND = { class: '📆', quiz: '📝', receipt: '🧾', hsk: '🎁', student: '👤', info: '🔔' };
+    const KIND = { class: '📆', quiz: '📝', receipt: '🧾', hsk: '🎁', game: '🎮', student: '👤', info: '🔔' };
     let unread = parseInt(document.body.dataset.notif, 10) || 0, panel = null, bell = null, badge = null;
     const ago = (iso) => {
       const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
