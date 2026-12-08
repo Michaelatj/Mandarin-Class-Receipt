@@ -5,7 +5,7 @@
 {% block head_extra %}
 {{ super() }}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/hsk.css') + '?v=9' }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/hsk-games.css') + '?v=13' }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hsk-games.css') + '?v=15' }}">
 {% endblock %}
 
 {% block qz_body %}
@@ -57,16 +57,24 @@
 
     {% for g in gs_sets %}
     {% set taken = gs_assigned.get(g.id, []) %}
+    {% set al = gs_games.get(g.id, []) %}
     <div class="gs-set" data-set="{{ g.id }}">
       <div class="gs-set-top">
         <div class="gs-set-main">
           <div class="gs-set-title" data-no-i18n>{{ g.title }}</div>
-          <div class="gs-set-meta">{{ g.words|length }} words · {% if g.assign_all %}all students{% else %}{{ taken|length }} student{{ '' if taken|length == 1 else 's' }}{% endif %} · {{ g.reward }} pts per game</div>
+          <div class="gs-set-meta">{{ g.words|length }} words · {% if g.assign_all %}all students{% else %}{{ taken|length }} student{{ '' if taken|length == 1 else 's' }}{% endif %} · {{ g.reward }} pts per game{% if al|length < gs_game_labels|length %} · {% for gid in al %}{{ gs_game_names[gid] }}{{ ', ' if not loop.last }}{% endfor %}{% endif %}</div>
         </div>
         <div class="gs-set-btns">
           <a class="btn bgh bsm" href="{{ url_for('gamesets.play', set_id=g.id) }}">Try it</a>
+          <button type="button" class="btn bgh bsm" data-act="board">🏆 Scores</button>
           <button type="button" class="btn qz-btn-gold bsm" data-act="assign">Give to students</button>
         </div>
+      </div>
+
+      <div class="gs-board" hidden data-url="{{ url_for('gamesets.leaderboard', set_id=g.id, game='GAME') }}">
+        <div class="gm-board-head"><b>🏆 Scores</b>
+          <select class="gs-board-game" aria-label="Game">{% if al|length > 1 %}<option value="all">⭐ All games</option>{% endif %}{% for gid, label in gs_game_labels %}{% if gid in al %}<option value="{{ gid }}">{{ label }}</option>{% endif %}{% endfor %}</select></div>
+        <ol class="gm-board-list"><li class="gm-board-empty">Loading…</li></ol>
       </div>
 
       <div class="gs-assign" hidden>
@@ -77,6 +85,17 @@
             {% for st in gs_students %}<label class="qz-student"><input type="checkbox" class="gs-stu" value="{{ st.id }}" {% if st.id in taken %}checked{% endif %}><span data-no-i18n>{{ st.name() }}</span></label>{% endfor %}
           </div>
           {% else %}<p class="qz-hint-text">No students have registered yet.</p>{% endif %}
+        </div>
+        <div class="gs-games">
+          <b>Games they can play</b>
+          {% set n_sent = g.words|selectattr('sentence')|list|length %}{% set n_rid = g.words|selectattr('riddle')|list|length %}
+          <div class="qz-students">
+            {% for gid, label in gs_game_labels %}
+            {% set why = 'needs 4+ example sentences' if gid == 'fill' and n_sent < 4 else ('needs 4+ riddles' if gid == 'riddle' and n_rid < 4 else ('needs 5+ words' if gid == 'match' and g.words|length < 5 else '')) %}
+            <label class="qz-student"><input type="checkbox" class="gs-game" value="{{ gid }}" {% if gid in al and not why %}checked{% endif %} {% if why %}disabled{% endif %}><span>{{ label }}{% if why %} <small>({{ why }})</small>{% endif %}</span></label>
+            {% endfor %}
+          </div>
+          <p class="qz-hint-text">Pick just one game and the students go straight into it when they tap the notification.</p>
         </div>
         <div class="qz-field" style="max-width:240px;margin-top:10px"><label>Points per game</label><input type="number" class="gs-reward" min="0" max="{{ gs_max_reward }}" value="{{ g.reward }}"></div>
         <p class="qz-hint-text">A student gets this many points the first time they finish each game, and the same again for a great result. Every {{ gs_per_step }} points count as one class in a row for the badge. Use 0 for practice only.</p>
@@ -100,10 +119,18 @@
   <div class="card gs-panel">
     <div class="gs-head"><div><b>🎯 From your teacher</b><small>Finish each game to earn points. You have ⭐ {{ gs_total }} points; {{ gs_to_next }} more and your badge climbs closer to the next level.</small></div></div>
     {% for g in gs_sets %}
-    <div class="gs-set"><div class="gs-set-top">
-      <div class="gs-set-main"><div class="gs-set-title" data-no-i18n>{{ g.title }}</div><div class="gs-set-meta">{{ g.words|length }} words · ⭐ {{ gs_pts.get(g.id, 0) or 0 }} earned</div></div>
-      <div class="gs-set-btns"><a class="btn qz-btn-gold bsm" href="{{ url_for('gamesets.play', set_id=g.id) }}">Play</a></div>
-    </div></div>
+    {% set al = gs_games.get(g.id, []) %}
+    <div class="gs-set" data-set="{{ g.id }}"><div class="gs-set-top">
+      <div class="gs-set-main"><div class="gs-set-title" data-no-i18n>{{ g.title }}</div><div class="gs-set-meta">{{ g.words|length }} words · ⭐ {{ gs_pts.get(g.id, 0) or 0 }} earned{% if al|length < gs_game_labels|length %} · {% for gid in al %}{{ gs_game_names[gid] }}{{ ', ' if not loop.last }}{% endfor %}{% endif %}</div></div>
+      <div class="gs-set-btns"><button type="button" class="btn bgh bsm" data-act="board">🏆 Scores</button><a class="btn qz-btn-gold bsm" href="{{ url_for('gamesets.play', set_id=g.id) }}">Play</a></div>
+    </div>
+
+      <div class="gs-board" hidden data-url="{{ url_for('gamesets.leaderboard', set_id=g.id, game='GAME') }}">
+        <div class="gm-board-head"><b>🏆 Scores</b>
+          <select class="gs-board-game" aria-label="Game">{% if al|length > 1 %}<option value="all">⭐ All games</option>{% endif %}{% for gid, label in gs_game_labels %}{% if gid in al %}<option value="{{ gid }}">{{ label }}</option>{% endif %}{% endfor %}</select></div>
+        <ol class="gm-board-list"><li class="gm-board-empty">Loading…</li></ol>
+      </div>
+    </div>
     {% endfor %}
   </div>
   {% endif %}
@@ -135,4 +162,4 @@
 </div>
 {% endblock %}
 
-{% block page_scripts %}<script src="{{ url_for('static', filename='js/streak-overlay.js') + '?v=8' }}"></script><script src="{{ url_for('static', filename='js/hsk-stories' ~ level ~ '.js') + '?v=1' }}"></script><script src="{{ url_for('static', filename='js/hsk-games.js') + '?v=13' }}"></script>{% if gs_teacher %}<script src="{{ url_for('static', filename='js/gamesets-panel.js') + '?v=1' }}"></script>{% endif %}{% endblock %}
+{% block page_scripts %}<script src="{{ url_for('static', filename='js/streak-overlay.js') + '?v=8' }}"></script><script src="{{ url_for('static', filename='js/hsk-stories' ~ level ~ '.js') + '?v=1' }}"></script><script src="{{ url_for('static', filename='js/hsk-games.js') + '?v=15' }}"></script>{% if gs_sets %}<script src="{{ url_for('static', filename='js/gamesets-board.js') + '?v=1' }}"></script>{% endif %}{% if gs_teacher %}<script src="{{ url_for('static', filename='js/gamesets-panel.js') + '?v=2' }}"></script>{% endif %}{% endblock %}

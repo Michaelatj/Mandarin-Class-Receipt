@@ -113,7 +113,9 @@ TEACHING MATERIAL:
         assign_all: box.querySelector('.gs-all').checked,
         student_ids: [...box.querySelectorAll('.gs-stu:checked')].map((i) => +i.value),
         reward: parseInt(box.querySelector('.gs-reward').value, 10) || 0,
+        games: [...box.querySelectorAll('.gs-game:checked')].map((i) => i.value),
       };
+      if (!body.games.length) { toast('Pick at least one game.', 'err'); btn.disabled = false; return; }
       try {
         const res = await post(urlFor(panel.dataset.updateUrl, id), body);
         if (res.ok) {

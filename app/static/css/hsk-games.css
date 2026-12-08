@@ -304,5 +304,12 @@
   .gs-head > div { flex: 1 1 100%; }
   .gs-head .btn { width: 100%; }
   .gs-set-btns { width: 100%; }
-  .gs-set-btns .btn { flex: 1; }
+  .gs-set-btns { flex-wrap: wrap; }
+  .gs-set-btns .btn { flex: 1 1 auto; white-space: nowrap; }
+  .gs-set-btns .qz-btn-gold { flex-basis: 100%; }
 }
+.gs-board { margin-top: 12px; padding: 12px; background: var(--surface2); border-radius: 10px; }
+
+.gs-games { margin-top: 12px; }
+.gs-games > b { display: block; margin-bottom: 6px; }
+.gs-games small { color: var(--text3); }

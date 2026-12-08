@@ -59,6 +59,7 @@
   const ready = load().then(() => {
     if (!words.some((w) => w.riddle)) { const t = document.querySelector('.gm-tile[data-game="riddle"]'); if (t) t.hidden = true; }   // riddles exist only for some levels
     markAvailability();
+    if (app.dataset.autostart) start(app.dataset.autostart);   // game sets: the teacher picked one game, go straight into it
   }).catch(() => { words = []; });
 
   /* games that need special words (riddles, example sentences) can be short on them in one theme: say so up front */
@@ -122,6 +123,7 @@
       if (res && res.ok) { best[game] = { best: res.best, plays: res.plays }; paintBest(); }
     } catch (e) {}
     if (res && res.msg) lines = lines.concat('<b>⭐ ' + esc(res.msg) + '</b>');   // game sets: points and badge news
+    if (res && res.rank) lines = lines.concat('🏆 Rank #' + Number(res.rank) + ' of ' + Number(res.players) + ' in this game');   // game sets: where this score stands
     const review = (wrong || []).length
       ? `<div class="gm-review"><b style="font-size:1.05rem;font-family:inherit">Words to review</b>${wrong.map((w) => `<div><b>${esc(w.hanzi)}</b><span class="py">${esc(w.pinyin)} · </span>${esc(w.arti)}</div>`).join('')}</div>` : '';
     stage.innerHTML = `<div class="card gm-end">

@@ -437,3 +437,12 @@ class GameSetPlay(db.Model):
     got_great      = db.Column(db.Boolean, default=False)    # the "great result" points were paid
     points_awarded = db.Column(db.Integer, default=0)
     last_at        = db.Column(db.DateTime, default=datetime.utcnow)
+
+
+class GameSetGames(db.Model):
+    """Which games of a game set the teacher wants the students to play. No row = all games are open.
+    A separate small table (not a column on game_set) so that no column migration is needed."""
+    __tablename__ = "game_set_games"
+
+    set_id = db.Column(db.Integer, primary_key=True)          # not a foreign key, same as GameSetPlay
+    games  = db.Column(db.JSON, nullable=False, default=list)
