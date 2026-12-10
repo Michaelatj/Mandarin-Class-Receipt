@@ -1,0 +1,56 @@
+{% extends "quiz/layout.html" %}
+{% block title %}Speaking · Taiwan{% endblock %}
+{% block qz_title %}Speaking · Taiwan{% endblock %}
+{% block qz_back %}{{ level_name }}{% endblock %}
+{% block qz_attrs %}data-page="hsk-speaking"{% endblock %}
+{% block head_extra %}
+{{ super() }}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/speaking.css') + '?v=1' }}">
+{% endblock %}
+
+{% block qz_body %}
+<div class="qz-head"><div>
+  <h1 class="qz-h1">🗣️ Speaking in real life · Taiwan</h1>
+  <p class="qz-sub">{{ sp_intro }}</p>
+</div></div>
+
+<div class="card sp-about">
+  <b>Mandarin ala Taiwan, bukan Beijing.</b>
+  Dialog memakai huruf tradisional (繁體字) seperti yang kamu lihat di Taiwan, dengan huruf sederhana di sebelahnya.
+  Tekan 🔊 untuk mendengar suara berlogat Taiwan. Setiap pelajaran memuat ungkapan yang benar-benar dipakai, perbedaan kata Taiwan dan Beijing, dan tugas bicara.
+</div>
+
+{% if lessons %}
+<div class="sp-grid">
+  {% for l in lessons %}
+  <a class="sp-card" href="{{ url_for('hsk.speaking_lesson', level=level, lesson_id=l.id) }}">
+    <span class="sp-card-ico">{{ l.icon }}</span>
+    <span class="sp-card-main">
+      <b data-no-i18n>{{ l.title }}</b>
+      <span class="sp-card-zh" lang="zh-TW">{{ l.zh }}</span>
+      <small data-no-i18n>{{ l.goal }}</small>
+    </span>
+    <span class="sp-card-go">{{ loop.index }}/{{ loop.length }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card"><p class="qz-hint-text" style="margin:0">Belum ada pelajaran speaking untuk level ini.</p></div>
+{% endif %}
+
+{% if cheat %}
+<details class="card sp-cheat">
+  <summary>Kata Taiwan vs Beijing di level ini ({{ cheat|length }})</summary>
+  <div class="sp-cheat-list">
+    {% for v in cheat %}
+    <div class="sp-cheat-row">
+      <div><span class="sp-tag">Taiwan</span> <span lang="zh-TW" class="sp-tw">{{ v.tw }}</span> <span class="sp-py">{{ v.tw_py }}</span></div>
+      <div><span class="sp-tag sp-tag-cn">Beijing</span> <span lang="zh-CN">{{ v.cn }}</span> <span class="sp-py">{{ v.cn_py }}</span></div>
+      <div class="sp-id" data-no-i18n>{{ v.id }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</details>
+{% endif %}
+{% endblock %}

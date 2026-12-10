@@ -1,0 +1,903 @@
+{
+ "level": 2,
+ "intro": "Situasi sehari-hari: minimarket, naik MRT, bertanya arah, jajan di pasar malam, dan mengajak teman.",
+ "lessons": [
+  {
+   "id": "bianli",
+   "icon": "🏪",
+   "title": "Di minimarket (7-ELEVEN, 全家)",
+   "zh": "便利商店",
+   "goal": "Membeli makanan dan minuman, menjawab pertanyaan kasir, dan membayar dengan kartu.",
+   "intro": "Di minimarket dekat rumah, saat makan malam.",
+   "dialogue": [
+    {
+     "who": "店員",
+     "who_id": "Kasir",
+     "voice": "f",
+     "tw": "歡迎光臨！",
+     "cn": "欢迎光临！",
+     "py": "Huānyíng guānglín!",
+     "id": "Selamat datang!"
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "我要這個便當，還有一瓶綠茶。",
+     "cn": "我要这个便当，还有一瓶绿茶。",
+     "py": "Wǒ yào zhège biàndāng, háiyǒu yì píng lǜchá.",
+     "id": "Aku mau bento ini, dan sebotol teh hijau."
+    },
+    {
+     "who": "店員",
+     "who_id": "Kasir",
+     "voice": "f",
+     "tw": "便當要加熱嗎？",
+     "cn": "便当要加热吗？",
+     "py": "Biàndāng yào jiārè ma?",
+     "id": "Bentonya mau dihangatkan?"
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "要，謝謝。",
+     "cn": "要，谢谢。",
+     "py": "Yào, xièxie.",
+     "id": "Mau, terima kasih."
+    },
+    {
+     "who": "店員",
+     "who_id": "Kasir",
+     "voice": "f",
+     "tw": "需要袋子嗎？",
+     "cn": "需要袋子吗？",
+     "py": "Xūyào dàizi ma?",
+     "id": "Perlu kantong?"
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "不用，我有帶袋子。",
+     "cn": "不用，我有带袋子。",
+     "py": "Bú yòng, wǒ yǒu dài dàizi.",
+     "id": "Tidak usah, aku bawa kantong."
+    },
+    {
+     "who": "店員",
+     "who_id": "Kasir",
+     "voice": "f",
+     "tw": "一共九十五塊。有會員卡嗎？",
+     "cn": "一共九十五块。有会员卡吗？",
+     "py": "Yígòng jiǔshíwǔ kuài. Yǒu huìyuánkǎ ma?",
+     "id": "Totalnya 95. Punya kartu member?"
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "沒有。可以刷卡嗎？",
+     "cn": "没有。可以刷卡吗？",
+     "py": "Méiyǒu. Kěyǐ shuākǎ ma?",
+     "id": "Tidak punya. Boleh bayar pakai kartu?"
+    },
+    {
+     "who": "店員",
+     "who_id": "Kasir",
+     "voice": "f",
+     "tw": "可以。這是你的發票，請收好。",
+     "cn": "可以。这是你的发票，请收好。",
+     "py": "Kěyǐ. Zhè shì nǐ de fāpiào, qǐng shōuhǎo.",
+     "id": "Boleh. Ini struk (faktur) kamu, tolong disimpan."
+    }
+   ],
+   "phrases": [
+    {
+     "tw": "一瓶綠茶",
+     "cn": "一瓶绿茶",
+     "py": "Yì píng lǜchá",
+     "id": "Sebotol teh hijau",
+     "note": "瓶 píng = botol, satuan untuk minuman botol."
+    },
+    {
+     "tw": "便當",
+     "cn": "便当",
+     "py": "Biàndāng",
+     "id": "Bento, makanan kotak siap makan",
+     "note": "Dijual hangat di minimarket dan stasiun."
+    },
+    {
+     "tw": "要加熱嗎？",
+     "cn": "要加热吗？",
+     "py": "Yào jiārè ma?",
+     "id": "Mau dihangatkan?",
+     "note": "Kasir akan memanaskan makananmu di microwave."
+    },
+    {
+     "tw": "需要袋子嗎？",
+     "cn": "需要袋子吗？",
+     "py": "Xūyào dàizi ma?",
+     "id": "Perlu kantong?",
+     "note": "Jawab: 要 / 不用。"
+    },
+    {
+     "tw": "有載具嗎？",
+     "cn": "有载具吗？",
+     "py": "Yǒu zàijù ma?",
+     "id": "Punya ‘zàijù’?",
+     "note": "載具 adalah barcode di HP agar struk elektronik tersimpan otomatis. Jawab: 沒有 jika tidak punya."
+    },
+    {
+     "tw": "有會員卡嗎？",
+     "cn": "有会员卡吗？",
+     "py": "Yǒu huìyuánkǎ ma?",
+     "id": "Punya kartu member?",
+     "note": "Jawab: 沒有。"
+    },
+    {
+     "tw": "可以刷卡嗎？",
+     "cn": "可以刷卡吗？",
+     "py": "Kěyǐ shuākǎ ma?",
+     "id": "Boleh bayar pakai kartu?",
+     "note": ""
+    },
+    {
+     "tw": "發票",
+     "cn": "发票",
+     "py": "Fāpiào",
+     "id": "Struk / faktur",
+     "note": "Di Taiwan struk punya nomor undian."
+    },
+    {
+     "tw": "請收好",
+     "cn": "请收好",
+     "py": "Qǐng shōuhǎo",
+     "id": "Tolong disimpan",
+     "note": "Diucapkan kasir saat menyerahkan struk."
+    }
+   ],
+   "vs": [
+    {
+     "tw": "便利商店",
+     "tw_py": "biànlì shāngdiàn",
+     "cn": "便利店",
+     "cn_py": "biànlìdiàn",
+     "id": "minimarket",
+     "note": "Orang Taiwan juga menyingkatnya jadi 超商 chāoshāng.",
+     "tw_cn": "便利商店"
+    },
+    {
+     "tw": "便當",
+     "tw_py": "biàndāng",
+     "cn": "盒饭",
+     "cn_py": "héfàn",
+     "id": "makanan kotak",
+     "note": "Daratan lebih sering 盒饭.",
+     "tw_cn": "便当"
+    },
+    {
+     "tw": "集點",
+     "tw_py": "jídiǎn",
+     "cn": "积分",
+     "cn_py": "jīfēn",
+     "id": "kumpul poin member",
+     "note": "",
+     "tw_cn": "集点"
+    }
+   ],
+   "sound": [
+    "Pertanyaan ya/tidak berakhir dengan 嗎 ma (ringan, nada naik). Jawab pendek: 要 / 不用 / 可以 / 沒有。",
+    "Kasir berbicara cepat dan datar. Tangkap kata kuncinya saja: 加熱, 袋子, 會員, 發票."
+   ],
+   "culture": [
+    "7-ELEVEN dan 全家 (FamilyMart) ada hampir di setiap sudut. Di sana bisa bayar tagihan, ambil paket, beli tiket, dan makan di meja yang disediakan.",
+    "Kantong plastik dibatasi atau berbayar, jadi kasir akan bertanya 需要袋子嗎？",
+    "Struk (發票) punya nomor undian. Banyak orang menyimpannya otomatis lewat 載具 di HP."
+   ],
+   "practice": [
+    "Beli satu makanan dan satu minuman: jawab ‘要加熱嗎？’, tolak kantong, lalu bayar dengan kartu."
+   ]
+  },
+  {
+   "id": "jieyun",
+   "icon": "🚇",
+   "title": "Naik MRT (捷運)",
+   "zh": "搭捷運",
+   "goal": "Membeli dan mengisi kartu EasyCard, bertanya cara pindah jalur, dan memahami aturan di MRT.",
+   "intro": "Di stasiun MRT Taipei, hari pertama di kota.",
+   "dialogue": [
+    {
+     "who": "旅客",
+     "who_id": "Penumpang",
+     "voice": "f",
+     "tw": "你好，我想買一張悠遊卡。",
+     "cn": "你好，我想买一张悠游卡。",
+     "py": "Nǐ hǎo, wǒ xiǎng mǎi yì zhāng yōuyóukǎ.",
+     "id": "Halo, aku mau beli satu kartu EasyCard."
+    },
+    {
+     "who": "站務員",
+     "who_id": "Petugas stasiun",
+     "voice": "m",
+     "tw": "好的。要儲值多少錢？",
+     "cn": "好的。要储值多少钱？",
+     "py": "Hǎo de. Yào chǔzhí duōshao qián?",
+     "id": "Baik. Mau diisi saldo berapa?"
+    },
+    {
+     "who": "旅客",
+     "who_id": "Penumpang",
+     "voice": "f",
+     "tw": "儲值五百塊，可以嗎？",
+     "cn": "储值五百块，可以吗？",
+     "py": "Chǔzhí wǔ bǎi kuài, kěyǐ ma?",
+     "id": "Isi 500, boleh?"
+    },
+    {
+     "who": "站務員",
+     "who_id": "Petugas stasiun",
+     "voice": "m",
+     "tw": "可以。一共六百塊。",
+     "cn": "可以。一共六百块。",
+     "py": "Kěyǐ. Yígòng liù bǎi kuài.",
+     "id": "Boleh. Totalnya 600 (kartu dan saldo)."
+    },
+    {
+     "who": "旅客",
+     "who_id": "Penumpang",
+     "voice": "f",
+     "tw": "謝謝！請問去西門要在哪裡轉車？",
+     "cn": "谢谢！请问去西门要在哪里转车？",
+     "py": "Xièxie! Qǐngwèn qù Xīmén yào zài nǎlǐ zhuǎn chē?",
+     "id": "Terima kasih! Kalau ke Ximen, pindah kereta di mana?"
+    },
+    {
+     "who": "站務員",
+     "who_id": "Petugas stasiun",
+     "voice": "m",
+     "tw": "你先搭到台北車站，再換藍線。",
+     "cn": "你先搭到台北车站，再换蓝线。",
+     "py": "Nǐ xiān dā dào Táiběi Chēzhàn, zài huàn lánxiàn.",
+     "id": "Naik dulu sampai Stasiun Taipei, lalu ganti ke jalur biru."
+    },
+    {
+     "who": "旅客",
+     "who_id": "Penumpang",
+     "voice": "f",
+     "tw": "謝謝你！還有，捷運上可以吃東西嗎？",
+     "cn": "谢谢你！还有，捷运上可以吃东西吗？",
+     "py": "Xièxie nǐ! Háiyǒu, jiéyùn shàng kěyǐ chī dōngxi ma?",
+     "id": "Terima kasih! Satu lagi, boleh makan di dalam MRT?"
+    },
+    {
+     "who": "站務員",
+     "who_id": "Petugas stasiun",
+     "voice": "m",
+     "tw": "不可以喔，捷運上不能吃東西，也不能喝水。",
+     "cn": "不可以喔，捷运上不能吃东西，也不能喝水。",
+     "py": "Bù kěyǐ o, jiéyùn shàng bù néng chī dōngxi, yě bù néng hē shuǐ.",
+     "id": "Tidak boleh ya. Di MRT tidak boleh makan dan juga tidak boleh minum."
+    }
+   ],
+   "phrases": [
+    {
+     "tw": "一張悠遊卡",
+     "cn": "一张悠游卡",
+     "py": "Yì zhāng yōuyóukǎ",
+     "id": "Satu kartu EasyCard",
+     "note": "張 zhāng adalah satuan untuk benda pipih seperti kartu dan tiket."
+    },
+    {
+     "tw": "悠遊卡",
+     "cn": "悠游卡",
+     "py": "Yōuyóukǎ",
+     "id": "Kartu EasyCard",
+     "note": "Kartu isi ulang untuk MRT, bus, YouBike, dan minimarket."
+    },
+    {
+     "tw": "儲值",
+     "cn": "储值",
+     "py": "Chǔzhí",
+     "id": "Isi saldo",
+     "note": ""
+    },
+    {
+     "tw": "搭捷運",
+     "cn": "搭捷运",
+     "py": "Dā jiéyùn",
+     "id": "Naik MRT",
+     "note": ""
+    },
+    {
+     "tw": "轉車、換藍線",
+     "cn": "转车、换蓝线",
+     "py": "Zhuǎn chē, huàn lánxiàn",
+     "id": "Pindah kereta, ganti ke jalur biru",
+     "note": "Jalur MRT diberi nama warna: 紅線 (merah), 藍線 (biru), 綠線 (hijau)."
+    },
+    {
+     "tw": "下一站",
+     "cn": "下一站",
+     "py": "Xià yí zhàn",
+     "id": "Stasiun berikutnya",
+     "note": "Terdengar di pengumuman setiap stasiun."
+    },
+    {
+     "tw": "博愛座",
+     "cn": "博爱座",
+     "py": "Bó'àizuò",
+     "id": "Kursi prioritas",
+     "note": "Untuk lansia, ibu hamil, dan penyandang disabilitas."
+    }
+   ],
+   "vs": [
+    {
+     "tw": "捷運",
+     "tw_py": "jiéyùn",
+     "cn": "地铁",
+     "cn_py": "dìtiě",
+     "id": "MRT / kereta bawah tanah",
+     "note": "",
+     "tw_cn": "捷运"
+    },
+    {
+     "tw": "搭捷運",
+     "tw_py": "dā jiéyùn",
+     "cn": "坐地铁",
+     "cn_py": "zuò dìtiě",
+     "id": "naik MRT",
+     "note": "Taiwan memakai 搭 untuk naik kendaraan umum.",
+     "tw_cn": "搭捷运"
+    },
+    {
+     "tw": "公車",
+     "tw_py": "gōngchē",
+     "cn": "公交车",
+     "cn_py": "gōngjiāochē",
+     "id": "bus",
+     "note": "",
+     "tw_cn": "公车"
+    },
+    {
+     "tw": "計程車",
+     "tw_py": "jìchéngchē",
+     "cn": "出租车",
+     "cn_py": "chūzūchē",
+     "id": "taksi",
+     "note": "",
+     "tw_cn": "计程车"
+    },
+    {
+     "tw": "儲值",
+     "tw_py": "chǔzhí",
+     "cn": "充值",
+     "cn_py": "chōngzhí",
+     "id": "isi saldo",
+     "note": "",
+     "tw_cn": "储值"
+    }
+   ],
+   "sound": [
+    "Pengumuman di MRT Taipei memakai Mandarin, bahasa Taiwan, Hakka, dan Inggris. Dengarkan nama stasiun dalam Mandarin setelah ‘下一站’.",
+    "Orang Taiwan memakai 搭 (dā) untuk naik kendaraan umum: 搭捷運, 搭公車, 搭高鐵. Di daratan lebih sering 坐 (zuò)."
+   ],
+   "culture": [
+    "Di MRT dilarang makan, minum, dan mengunyah permen karet. Pelanggar bisa didenda.",
+    "悠遊卡 bisa dipakai di MRT, bus, YouBike, dan minimarket. Isi ulang (儲值) di mesin stasiun atau di minimarket.",
+    "Kursi prioritas (博愛座) untuk yang membutuhkan. Banyak orang tidak duduk di sana walaupun gerbong sepi."
+   ],
+   "practice": [
+    "Di loket: beli kartu, isi saldo, tanya cara ke satu stasiun, dan tanya apakah boleh makan di dalam MRT."
+   ]
+  },
+  {
+   "id": "wenlu",
+   "icon": "🧭",
+   "title": "Bertanya arah",
+   "zh": "問路",
+   "goal": "Bertanya arah, memahami ‘lurus, belok, di sebelah’, dan menjawab terima kasih dengan 不會.",
+   "intro": "Di jalan dekat stasiun, mencari MRT.",
+   "dialogue": [
+    {
+     "who": "旅客",
+     "who_id": "Wisatawan",
+     "voice": "f",
+     "tw": "不好意思，請問附近有捷運站嗎？",
+     "cn": "不好意思，请问附近有捷运站吗？",
+     "py": "Bù hǎoyìsi, qǐngwèn fùjìn yǒu jiéyùn zhàn ma?",
+     "id": "Permisi, apakah di dekat sini ada stasiun MRT?"
+    },
+    {
+     "who": "路人",
+     "who_id": "Orang lewat",
+     "voice": "f",
+     "tw": "有啊。你往前走，到紅綠燈右轉。",
+     "cn": "有啊。你往前走，到红绿灯右转。",
+     "py": "Yǒu a. Nǐ wǎng qián zǒu, dào hónglǜdēng yòu zhuǎn.",
+     "id": "Ada. Jalan lurus, di lampu merah belok kanan."
+    },
+    {
+     "who": "旅客",
+     "who_id": "Wisatawan",
+     "voice": "f",
+     "tw": "離這裡遠嗎？",
+     "cn": "离这里远吗？",
+     "py": "Lí zhèlǐ yuǎn ma?",
+     "id": "Jauh dari sini?"
+    },
+    {
+     "who": "路人",
+     "who_id": "Orang lewat",
+     "voice": "f",
+     "tw": "不遠，走路大概五分鐘。",
+     "cn": "不远，走路大概五分钟。",
+     "py": "Bù yuǎn, zǒulù dàgài wǔ fēnzhōng.",
+     "id": "Tidak jauh, jalan kaki sekitar lima menit."
+    },
+    {
+     "who": "旅客",
+     "who_id": "Wisatawan",
+     "voice": "f",
+     "tw": "在哪一邊？左邊還是右邊？",
+     "cn": "在哪一边？左边还是右边？",
+     "py": "Zài nǎ yì biān? Zuǒbiān háishi yòubiān?",
+     "id": "Di sisi mana? Kiri atau kanan?"
+    },
+    {
+     "who": "路人",
+     "who_id": "Orang lewat",
+     "voice": "f",
+     "tw": "右邊，在便利商店的旁邊。",
+     "cn": "右边，在便利商店的旁边。",
+     "py": "Yòubiān, zài biànlì shāngdiàn de pángbiān.",
+     "id": "Kanan, di sebelah minimarket."
+    },
+    {
+     "who": "旅客",
+     "who_id": "Wisatawan",
+     "voice": "f",
+     "tw": "好，謝謝你！",
+     "cn": "好，谢谢你！",
+     "py": "Hǎo, xièxie nǐ!",
+     "id": "Oke, terima kasih!"
+    },
+    {
+     "who": "路人",
+     "who_id": "Orang lewat",
+     "voice": "f",
+     "tw": "不會！路上小心。",
+     "cn": "不会！路上小心。",
+     "py": "Bú huì! Lùshàng xiǎoxīn.",
+     "id": "Sama-sama! Hati-hati di jalan."
+    }
+   ],
+   "phrases": [
+    {
+     "tw": "附近",
+     "cn": "附近",
+     "py": "Fùjìn",
+     "id": "Di dekat sini",
+     "note": "Dipakai saat mencari tempat terdekat: 附近有……嗎？"
+    },
+    {
+     "tw": "不好意思，請問……",
+     "cn": "不好意思，请问……",
+     "py": "Bù hǎoyìsi, qǐngwèn……",
+     "id": "Permisi, boleh tanya ……",
+     "note": "Pembuka paling sopan untuk bertanya pada orang asing."
+    },
+    {
+     "tw": "往前走、左轉、右轉",
+     "cn": "往前走、左转、右转",
+     "py": "Wǎng qián zǒu, zuǒ zhuǎn, yòu zhuǎn",
+     "id": "Jalan lurus, belok kiri, belok kanan",
+     "note": ""
+    },
+    {
+     "tw": "在……旁邊",
+     "cn": "在……旁边",
+     "py": "Zài …… pángbiān",
+     "id": "Di sebelah ……",
+     "note": ""
+    },
+    {
+     "tw": "走路大概五分鐘",
+     "cn": "走路大概五分钟",
+     "py": "Zǒulù dàgài wǔ fēnzhōng",
+     "id": "Jalan kaki kira-kira lima menit",
+     "note": "大概 dàgài = kira-kira."
+    },
+    {
+     "tw": "紅綠燈",
+     "cn": "红绿灯",
+     "py": "Hónglǜdēng",
+     "id": "Lampu lalu lintas",
+     "note": "Dipakai sebagai patokan arah."
+    },
+    {
+     "tw": "不會",
+     "cn": "不会",
+     "py": "Bú huì",
+     "id": "Sama-sama / tidak apa-apa",
+     "note": "Jawaban atas terima kasih. Sering ditambah ‘啦’: 不會啦。"
+    },
+    {
+     "tw": "路上小心",
+     "cn": "路上小心",
+     "py": "Lùshàng xiǎoxīn",
+     "id": "Hati-hati di jalan",
+     "note": ""
+    }
+   ],
+   "vs": [
+    {
+     "tw": "這裡 / 那裡",
+     "tw_py": "zhèlǐ / nàlǐ",
+     "cn": "这儿 / 那儿",
+     "cn_py": "zhèr / nàr",
+     "id": "di sini / di sana",
+     "note": "Taiwan memakai 里 (lǐ), daratan memakai 儿 (r).",
+     "tw_cn": "这里 / 那里"
+    },
+    {
+     "tw": "不會",
+     "tw_py": "bú huì",
+     "cn": "不客气",
+     "cn_py": "bú kèqi",
+     "id": "sama-sama",
+     "note": "Di Taiwan 不會 dan 不客氣 sama-sama dipakai."
+    }
+   ],
+   "sound": [
+    "‘這裡 zhèlǐ’ dan ‘那裡 nàlǐ’: bunyi lǐ diucapkan jelas, tidak berubah menjadi r.",
+    "‘不會 bú huì’ sebagai jawaban atas terima kasih diucapkan cepat dan ringan, sering diikuti ‘啦’."
+   ],
+   "culture": [
+    "Orang Taiwan biasanya ramah saat ditanya arah. Mereka sering memberi patokan dengan minimarket (7-ELEVEN, 全家).",
+    "Skuter (機車) sangat banyak. Tunggu lampu hijau dan lihat kiri-kanan. Lampu penyeberangan punya ‘si hijau kecil’ (小綠人) yang berjalan."
+   ],
+   "practice": [
+    "Tanyakan arah ke dua tempat berbeda, lalu ulangi petunjuknya dengan kata-katamu sendiri."
+   ]
+  },
+  {
+   "id": "yeshi",
+   "icon": "🏮",
+   "title": "Jajan di pasar malam",
+   "zh": "逛夜市",
+   "goal": "Memesan jajanan, menjawab ‘pedas atau tidak?’, dan bertanya letak lapak lain.",
+   "intro": "Malam hari di 夜市 (pasar malam), lapak ayam goreng.",
+   "dialogue": [
+    {
+     "who": "老闆",
+     "who_id": "Penjual",
+     "voice": "m",
+     "tw": "來，美女，要吃什麼？",
+     "cn": "来，美女，要吃什么？",
+     "py": "Lái, měinǚ, yào chī shénme?",
+     "id": "Silakan, nona, mau makan apa?"
+    },
+    {
+     "who": "客人",
+     "who_id": "Pembeli",
+     "voice": "f",
+     "tw": "我要一個雞排。",
+     "cn": "我要一个鸡排。",
+     "py": "Wǒ yào yí ge jīpái.",
+     "id": "Aku mau satu jipai (ayam goreng besar)."
+    },
+    {
+     "who": "老闆",
+     "who_id": "Penjual",
+     "voice": "m",
+     "tw": "要辣嗎？",
+     "cn": "要辣吗？",
+     "py": "Yào là ma?",
+     "id": "Mau pedas?"
+    },
+    {
+     "who": "客人",
+     "who_id": "Pembeli",
+     "voice": "f",
+     "tw": "不要太辣。",
+     "cn": "不要太辣。",
+     "py": "Bú yào tài là.",
+     "id": "Jangan terlalu pedas."
+    },
+    {
+     "who": "老闆",
+     "who_id": "Penjual",
+     "voice": "m",
+     "tw": "好。要切嗎？",
+     "cn": "好。要切吗？",
+     "py": "Hǎo. Yào qiē ma?",
+     "id": "Oke. Mau dipotong?"
+    },
+    {
+     "who": "客人",
+     "who_id": "Pembeli",
+     "voice": "f",
+     "tw": "要，謝謝。多少錢？",
+     "cn": "要，谢谢。多少钱？",
+     "py": "Yào, xièxie. Duōshao qián?",
+     "id": "Mau, terima kasih. Berapa?"
+    },
+    {
+     "who": "老闆",
+     "who_id": "Penjual",
+     "voice": "m",
+     "tw": "八十塊。",
+     "cn": "八十块。",
+     "py": "Bāshí kuài.",
+     "id": "Delapan puluh."
+    },
+    {
+     "who": "客人",
+     "who_id": "Pembeli",
+     "voice": "f",
+     "tw": "老闆，請問臭豆腐在哪裡？",
+     "cn": "老板，请问臭豆腐在哪里？",
+     "py": "Lǎobǎn, qǐngwèn chòudòufu zài nǎlǐ?",
+     "id": "Pak, tahu busuk di mana ya?"
+    },
+    {
+     "who": "老闆",
+     "who_id": "Penjual",
+     "voice": "m",
+     "tw": "前面右邊那家，很好吃喔！",
+     "cn": "前面右边那家，很好吃喔！",
+     "py": "Qiánmiàn yòubiān nà jiā, hěn hǎochī o!",
+     "id": "Di depan sebelah kanan, toko itu. Enak banget lho!"
+    }
+   ],
+   "phrases": [
+    {
+     "tw": "雞排",
+     "cn": "鸡排",
+     "py": "Jīpái",
+     "id": "Jipai, ayam goreng tepung besar",
+     "note": "Jajanan khas pasar malam Taiwan."
+    },
+    {
+     "tw": "要辣嗎？不要太辣",
+     "cn": "要辣吗？不要太辣",
+     "py": "Yào là ma? Bú yào tài là",
+     "id": "Mau pedas? Jangan terlalu pedas",
+     "note": "Penjual akan menanyakannya hampir pada setiap jajanan."
+    },
+    {
+     "tw": "要切嗎？",
+     "cn": "要切吗？",
+     "py": "Yào qiē ma?",
+     "id": "Mau dipotong?",
+     "note": "Agar mudah dimakan sambil berjalan."
+    },
+    {
+     "tw": "臭豆腐",
+     "cn": "臭豆腐",
+     "py": "Chòudòufu",
+     "id": "Tahu busuk goreng",
+     "note": "Baunya menyengat, rasanya digemari."
+    },
+    {
+     "tw": "美女、帥哥",
+     "cn": "美女、帅哥",
+     "py": "Měinǚ, shuàigē",
+     "id": "Nona, mas (sapaan penjual)",
+     "note": "Cara ramah penjual memanggil pembeli. Cukup balas dengan senyum."
+    },
+    {
+     "tw": "好香喔",
+     "cn": "好香喔",
+     "py": "Hǎo xiāng o",
+     "id": "Wangi banget",
+     "note": "‘喔 o’ membuat ucapanmu lebih lembut."
+    }
+   ],
+   "vs": [
+    {
+     "tw": "面紙",
+     "tw_py": "miànzhǐ",
+     "cn": "纸巾",
+     "cn_py": "zhǐjīn",
+     "id": "tisu",
+     "note": "",
+     "tw_cn": "面纸"
+    },
+    {
+     "tw": "免洗筷",
+     "tw_py": "miǎnxǐkuài",
+     "cn": "一次性筷子",
+     "cn_py": "yícìxìng kuàizi",
+     "id": "sumpit sekali pakai",
+     "note": ""
+    }
+   ],
+   "sound": [
+    "‘喔 o’, ‘啦 la’, ‘耶 ye’ terdengar di mana-mana di pasar malam. Tiru nada lembutnya.",
+    "Penjual sering berseru cepat dan bernada tinggi: ‘來來來！’ (lái lái lái) berarti ‘ayo, ayo!’"
+   ],
+   "culture": [
+    "夜市 buka malam hari. Jajanan biasanya berharga tetap, barang non-makanan (baju, mainan) kadang bisa ditawar.",
+    "Banyak lapak hanya menerima uang tunai (現金). Siapkan pecahan 50 dan 100.",
+    "Cobalah 臭豆腐 sekali. Aromanya kuat, tetapi banyak yang jadi suka."
+   ],
+   "practice": [
+    "Pesan satu jajanan dengan tingkat pedas pilihanmu, lalu tanyakan letak lapak lain."
+   ]
+  },
+  {
+   "id": "yuehui",
+   "icon": "☔",
+   "title": "Mengajak teman & ngobrol cuaca",
+   "zh": "約朋友出去玩",
+   "goal": "Mengajak teman jalan, menentukan hari dan jam, dan membicarakan cuaca.",
+   "intro": "Dua teman saling mengirim pesan suara di LINE.",
+   "dialogue": [
+    {
+     "who": "小美",
+     "who_id": "Teman",
+     "voice": "f",
+     "tw": "喂，阿明，你這個週末有空嗎？",
+     "cn": "喂，阿明，你这个周末有空吗？",
+     "py": "Wéi, Āmíng, nǐ zhège zhōumò yǒu kòng ma?",
+     "id": "Halo, A-Ming, akhir pekan ini kamu senggang?"
+    },
+    {
+     "who": "阿明",
+     "who_id": "Teman",
+     "voice": "m",
+     "tw": "星期六可以，星期天要上課。怎麼了？",
+     "cn": "星期六可以，星期天要上课。怎么了？",
+     "py": "Xīngqíliù kěyǐ, xīngqítiān yào shàngkè. Zěnme le?",
+     "id": "Sabtu bisa, Minggu ada kelas. Ada apa?"
+    },
+    {
+     "who": "小美",
+     "who_id": "Teman",
+     "voice": "f",
+     "tw": "我想去貓空喝茶，要不要一起去？",
+     "cn": "我想去猫空喝茶，要不要一起去？",
+     "py": "Wǒ xiǎng qù Māokōng hē chá, yào bu yào yìqǐ qù?",
+     "id": "Aku mau ke Maokong minum teh, mau ikut?"
+    },
+    {
+     "who": "阿明",
+     "who_id": "Teman",
+     "voice": "m",
+     "tw": "好啊！可是天氣怎麼樣？",
+     "cn": "好啊！可是天气怎么样？",
+     "py": "Hǎo a! Kěshì tiānqì zěnmeyàng?",
+     "id": "Boleh! Tapi bagaimana cuacanya?"
+    },
+    {
+     "who": "小美",
+     "who_id": "Teman",
+     "voice": "f",
+     "tw": "我看了天氣預報，星期六不會下雨。",
+     "cn": "我看了天气预报，星期六不会下雨。",
+     "py": "Wǒ kàn le tiānqì yùbào, xīngqíliù bú huì xià yǔ.",
+     "id": "Aku sudah lihat ramalan cuaca, Sabtu tidak akan hujan."
+    },
+    {
+     "who": "阿明",
+     "who_id": "Teman",
+     "voice": "m",
+     "tw": "太好了！那幾點見面？",
+     "cn": "太好了！那几点见面？",
+     "py": "Tài hǎo le! Nà jǐ diǎn jiànmiàn?",
+     "id": "Bagus! Jadi jam berapa ketemuan?"
+    },
+    {
+     "who": "小美",
+     "who_id": "Teman",
+     "voice": "f",
+     "tw": "早上十點，在捷運站見，好不好？",
+     "cn": "早上十点，在捷运站见，好不好？",
+     "py": "Zǎoshang shí diǎn, zài jiéyùn zhàn jiàn, hǎo bù hǎo?",
+     "id": "Jam 10 pagi, ketemu di stasiun MRT, bagaimana?"
+    },
+    {
+     "who": "阿明",
+     "who_id": "Teman",
+     "voice": "m",
+     "tw": "好喔，不見不散！",
+     "cn": "好喔，不见不散！",
+     "py": "Hǎo o, bú jiàn bú sàn!",
+     "id": "Oke, sampai ketemu! (janji pasti ditepati)"
+    }
+   ],
+   "phrases": [
+    {
+     "tw": "你這個週末有空嗎？",
+     "cn": "你这个周末有空吗？",
+     "py": "Nǐ zhège zhōumò yǒu kòng ma?",
+     "id": "Akhir pekan ini kamu senggang?",
+     "note": ""
+    },
+    {
+     "tw": "要不要一起去……？",
+     "cn": "要不要一起去……？",
+     "py": "Yào bu yào yìqǐ qù……?",
+     "id": "Mau pergi bareng ke ……?",
+     "note": "Ajakan yang santai dan sopan."
+    },
+    {
+     "tw": "好啊、好喔",
+     "cn": "好啊、好喔",
+     "py": "Hǎo a, hǎo o",
+     "id": "Boleh / oke",
+     "note": "‘好啊’ terdengar bersemangat, ‘好喔’ lebih lembut."
+    },
+    {
+     "tw": "天氣預報",
+     "cn": "天气预报",
+     "py": "Tiānqì yùbào",
+     "id": "Ramalan cuaca",
+     "note": "Orang Taiwan rutin mengeceknya."
+    },
+    {
+     "tw": "不見不散",
+     "cn": "不见不散",
+     "py": "Bú jiàn bú sàn",
+     "id": "Sampai ketemu (janji pasti ditepati)",
+     "note": "Penutup untuk janji bertemu."
+    },
+    {
+     "tw": "那幾點見面？",
+     "cn": "那几点见面？",
+     "py": "Nà jǐ diǎn jiànmiàn?",
+     "id": "Jadi jam berapa ketemuan?",
+     "note": ""
+    },
+    {
+     "tw": "貓空",
+     "cn": "猫空",
+     "py": "Māokōng",
+     "id": "Maokong, kawasan kebun teh di Taipei",
+     "note": "Terkenal dengan gondola dan kedai teh."
+    }
+   ],
+   "vs": [
+    {
+     "tw": "星期",
+     "tw_py": "xīngqí",
+     "cn": "星期",
+     "cn_py": "xīngqī",
+     "id": "hari dalam seminggu",
+     "note": "Hanzi sama. Taiwan membaca 期 dengan nada 2 (xīngqí)."
+    },
+    {
+     "tw": "星期六",
+     "tw_py": "xīngqíliù",
+     "cn": "周六",
+     "cn_py": "zhōuliù",
+     "id": "hari Sabtu",
+     "note": "Taiwan sering 星期六; daratan sering 周六.",
+     "tw_cn": "星期六"
+    },
+    {
+     "tw": "好喔",
+     "tw_py": "hǎo o",
+     "cn": "行 / 好嘞",
+     "cn_py": "xíng / hǎo lei",
+     "id": "oke",
+     "note": "嘞 lei adalah gaya bicara utara (Beijing).",
+     "tw_cn": "好喔"
+    }
+   ],
+   "sound": [
+    "星期 dibaca xīngqí (nada 2) di Taiwan. Dengarkan: 星期六 xīngqíliù, 星期天 xīngqítiān.",
+    "‘好啊’ dan ‘好喔’: ‘啊 a’ lebih bersemangat, ‘喔 o’ lebih lembut dan santai."
+   ],
+   "culture": [
+    "Taiwan lembap dan sering hujan, jadi cek ramalan cuaca dan bawa payung. Musim hujan (梅雨) sekitar Mei sampai Juni, topan (颱風) umumnya Juli sampai Oktober.",
+    "‘改天一起吃飯’ (lain kali makan bareng) kadang hanya basa-basi. Kalau serius, sebut hari dan jam seperti di dialog ini."
+   ],
+   "practice": [
+    "Ajak seorang teman: tanya apakah senggang, pilih hari, jam, dan tempat, lalu cek cuaca."
+   ]
+  }
+ ]
+}

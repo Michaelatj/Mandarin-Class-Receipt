@@ -33,6 +33,7 @@
   <div class="hk-cta-row">
     <a class="hk-games-cta" href="{{ url_for('hsk.flashcards', level=level) }}"><span>🃏</span><b>Flashcards</b><small>Open the flashcard page and practise all {{ total }} words.</small></a>
     <a class="hk-games-cta" href="{{ url_for('hsk.games', level=level) }}"><span>🎮</span><b>Games</b><small>Draw the lines · Fill the blank · Riddle · Memory · Speed · Ladder</small></a>
+    {% if speaking_count %}<a class="hk-games-cta" href="{{ url_for('hsk.speaking', level=level) }}"><span>🗣️</span><b>Speaking · Taiwan</b><small>{{ speaking_count }} real-life situations with a Taiwan accent: dialogues, audio, Taiwan vs Beijing words.</small></a>{% endif %}
   </div>
 
 

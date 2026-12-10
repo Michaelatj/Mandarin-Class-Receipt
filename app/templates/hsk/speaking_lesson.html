@@ -1,0 +1,124 @@
+{% extends "quiz/layout.html" %}
+{% block title %}{{ lesson.title }}{% endblock %}
+{% block qz_title %}{{ lesson.title }}{% endblock %}
+{% block qz_back %}Speaking · Taiwan{% endblock %}
+{% block qz_attrs %}data-page="hsk-speaking-lesson"{% endblock %}
+{% block head_extra %}
+{{ super() }}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/speaking.css') + '?v=1' }}">
+{% endblock %}
+
+{% macro line(t, cn, py, idn) -%}
+  <div class="sp-tw" lang="zh-TW">{{ t }}</div>
+  <div class="sp-cn" lang="zh-CN">{{ cn }}</div>
+  <div class="sp-py">{{ py }}</div>
+  {% if idn %}<div class="sp-id" data-no-i18n>{{ idn }}</div>{% endif %}
+{%- endmacro %}
+
+{% block qz_body %}
+<div class="sp-root" id="sp-root" data-script="tw">
+  <div class="qz-head"><div>
+    <h1 class="qz-h1" data-no-i18n>{{ lesson.icon }} {{ lesson.title }}</h1>
+    <p class="sp-zhtitle" lang="zh-TW">{{ lesson.zh }}</p>
+    <p class="qz-sub" data-no-i18n>{{ lesson.goal }}</p>
+  </div></div>
+
+  <div class="card sp-tools" id="sp-tools">
+    <div class="sp-seg" role="group" aria-label="Characters">
+      <button type="button" class="on" data-script="tw" lang="zh-TW">繁體</button>
+      <button type="button" data-script="cn" lang="zh-CN">简体</button>
+      <button type="button" data-script="both">繁+简</button>
+    </div>
+    <label class="sp-chk"><input type="checkbox" id="sp-py" checked> Pinyin</label>
+    <label class="sp-chk"><input type="checkbox" id="sp-mean" checked> Indonesia</label>
+    <label class="sp-chk"><input type="checkbox" id="sp-slow"> Pelan</label>
+    <button type="button" class="btn qz-btn-gold bsm" id="sp-play">▶ Putar semua</button>
+    <button type="button" class="btn bgh bsm" id="sp-practice" aria-pressed="false">🎤 Mode latihan</button>
+  </div>
+
+  <div class="card sp-scene"><b>Situasi.</b> <span data-no-i18n>{{ lesson.intro }}</span></div>
+
+  <section class="card">
+    <h2 class="sp-h2">💬 Dialog</h2>
+    <p class="sp-help" id="sp-help">Tekan 🔊 pada tiap baris. Di <b>Mode latihan</b> teks Mandarin disembunyikan: baca arti Indonesia-nya, ucapkan dalam Mandarin, lalu tekan baris itu untuk memeriksa.</p>
+    {% set ns = namespace(order=[]) %}
+    <div class="sp-dialogue" id="sp-dialogue">
+      {% for d in lesson.dialogue %}
+      {% if d.who not in ns.order %}{% set ns.order = ns.order + [d.who] %}{% endif %}
+      <div class="sp-line{{ ' r' if ns.order.index(d.who) % 2 else '' }}" data-say="{{ d.tw }}" data-voice="{{ 'tw-m' if d.voice == 'm' else 'tw-f' }}">
+        <div class="sp-who"><b lang="zh-TW">{{ d.who }}</b><small data-no-i18n>{{ d.who_id }}</small></div>
+        <div class="sp-bubble">
+          <button type="button" class="sp-spk" aria-label="Putar suara">🔊</button>
+          {{ line(d.tw, d.cn, d.py, d.id) }}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="sp-h2">⭐ Ungkapan penting</h2>
+    <div class="sp-phrases">
+      {% for p in lesson.phrases %}
+      <div class="sp-phrase" data-say="{{ p.tw }}" data-voice="tw-f">
+        <button type="button" class="sp-spk" aria-label="Putar suara">🔊</button>
+        {{ line(p.tw, p.cn, p.py, p.id) }}
+        {% if p.note %}<div class="sp-note" data-no-i18n>{{ p.note }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if lesson.vs %}
+  <section class="card">
+    <h2 class="sp-h2">🇹🇼 Taiwan vs Beijing</h2>
+    <p class="sp-help">Dengarkan kedua suaranya: 🔊 di kolom Taiwan memakai suara Taiwan, 🔊 di kolom Beijing memakai suara daratan.</p>
+    <div class="sp-vs">
+      {% for v in lesson.vs %}
+      <div class="sp-vsrow">
+        <div class="sp-vscol" data-say="{{ v.tw }}" data-voice="tw-f">
+          <span class="sp-tag">Taiwan</span>
+          <button type="button" class="sp-spk" aria-label="Putar suara Taiwan">🔊</button>
+          <div class="sp-tw" lang="zh-TW">{{ v.tw }}</div>
+          <div class="sp-cn" lang="zh-CN">{{ v.tw_cn or v.tw }}</div>
+          <div class="sp-py">{{ v.tw_py }}</div>
+        </div>
+        <div class="sp-vscol sp-vscol-cn" data-say="{{ v.cn }}" data-voice="cn">
+          <span class="sp-tag sp-tag-cn">Beijing</span>
+          <button type="button" class="sp-spk" aria-label="Putar suara Beijing">🔊</button>
+          <div class="sp-zhcn" lang="zh-CN">{{ v.cn }}</div>
+          <div class="sp-py">{{ v.cn_py }}</div>
+        </div>
+        <div class="sp-vsmean"><span class="sp-id" data-no-i18n>{{ v.id }}</span>{% if v.note %} <span class="sp-note" data-no-i18n>{{ v.note }}</span>{% endif %}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="card">
+    <h2 class="sp-h2">🎧 Dengarkan aksennya</h2>
+    <ul class="sp-list" data-no-i18n>{% for t in lesson.sound %}<li>{{ t }}</li>{% endfor %}</ul>
+  </section>
+
+  <section class="card">
+    <h2 class="sp-h2">🧭 Budaya & tips</h2>
+    <ul class="sp-list" data-no-i18n>{% for t in lesson.culture %}<li>{{ t }}</li>{% endfor %}</ul>
+  </section>
+
+  <section class="card sp-task">
+    <h2 class="sp-h2">🎤 Tugas bicara</h2>
+    <ul class="sp-list" data-no-i18n>{% for t in lesson.practice %}<li>{{ t }}</li>{% endfor %}</ul>
+  </section>
+
+  <div class="sp-nav">
+    {% if prev_l %}<a class="btn bgh bsm" href="{{ url_for('hsk.speaking_lesson', level=level, lesson_id=prev_l.id) }}">← {{ prev_l.title }}</a>{% else %}<span></span>{% endif %}
+    {% if next_l %}<a class="btn qz-btn-gold bsm" href="{{ url_for('hsk.speaking_lesson', level=level, lesson_id=next_l.id) }}">{{ next_l.title }} →</a>{% endif %}
+  </div>
+
+  <p class="sp-foot" data-no-i18n>Harga, aturan, dan nama tempat di dialog hanyalah contoh dan bisa berubah. Materi ini panduan belajar; untuk aksen dan pemakaian yang paling pas, tanyakan juga pada penutur asli Taiwan.</p>
+</div>
+{% endblock %}
+
+{% block page_scripts %}<script src="{{ url_for('static', filename='js/speaking.js') + '?v=1' }}"></script>{% endblock %}

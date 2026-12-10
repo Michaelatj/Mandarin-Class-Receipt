@@ -1,0 +1,920 @@
+{
+ "level": 1,
+ "intro": "Situasi paling dasar di Taiwan: berkenalan, sarapan, beli minuman, belanja di pasar, dan tukar kontak.",
+ "lessons": [
+  {
+   "id": "sapaan",
+   "icon": "👋",
+   "title": "Menyapa & berkenalan",
+   "zh": "打招呼與自我介紹",
+   "goal": "Menyapa, menyebut nama dan asal negara, lalu meminta lawan bicara berbicara lebih pelan.",
+   "intro": "Dua orang bertemu di acara tukar bahasa di Taipei. Satu orang Taiwan, satu orang Indonesia.",
+   "dialogue": [
+    {
+     "who": "阿明",
+     "who_id": "Orang Taiwan",
+     "voice": "m",
+     "tw": "嗨，你好！",
+     "cn": "嗨，你好！",
+     "py": "Hāi, nǐ hǎo!",
+     "id": "Hai, halo!"
+    },
+    {
+     "who": "Sari",
+     "who_id": "Orang Indonesia",
+     "voice": "f",
+     "tw": "你好！我叫Sari。你叫什麼名字？",
+     "cn": "你好！我叫Sari。你叫什么名字？",
+     "py": "Nǐ hǎo! Wǒ jiào Sari. Nǐ jiào shénme míngzi?",
+     "id": "Halo! Aku Sari. Siapa namamu?"
+    },
+    {
+     "who": "阿明",
+     "who_id": "Orang Taiwan",
+     "voice": "m",
+     "tw": "我叫阿明。你是哪國人？",
+     "cn": "我叫阿明。你是哪国人？",
+     "py": "Wǒ jiào Āmíng. Nǐ shì nǎ guó rén?",
+     "id": "Aku A-Ming. Kamu orang mana?"
+    },
+    {
+     "who": "Sari",
+     "who_id": "Orang Indonesia",
+     "voice": "f",
+     "tw": "我是印尼人。你呢？",
+     "cn": "我是印尼人。你呢？",
+     "py": "Wǒ shì Yìnní rén. Nǐ ne?",
+     "id": "Aku orang Indonesia. Kamu?"
+    },
+    {
+     "who": "阿明",
+     "who_id": "Orang Taiwan",
+     "voice": "m",
+     "tw": "我是台灣人。你住哪裡？",
+     "cn": "我是台湾人。你住哪里？",
+     "py": "Wǒ shì Táiwān rén. Nǐ zhù nǎlǐ?",
+     "id": "Aku orang Taiwan. Kamu tinggal di mana?"
+    },
+    {
+     "who": "Sari",
+     "who_id": "Orang Indonesia",
+     "voice": "f",
+     "tw": "我住台北。認識你很高興！",
+     "cn": "我住台北。认识你很高兴！",
+     "py": "Wǒ zhù Táiběi. Rènshi nǐ hěn gāoxìng!",
+     "id": "Aku tinggal di Taipei. Senang berkenalan denganmu!"
+    },
+    {
+     "who": "阿明",
+     "who_id": "Orang Taiwan",
+     "voice": "m",
+     "tw": "我也很高興認識你！你會說中文嗎？",
+     "cn": "我也很高兴认识你！你会说中文吗？",
+     "py": "Wǒ yě hěn gāoxìng rènshi nǐ! Nǐ huì shuō Zhōngwén ma?",
+     "id": "Aku juga senang berkenalan denganmu! Kamu bisa bahasa Mandarin?"
+    },
+    {
+     "who": "Sari",
+     "who_id": "Orang Indonesia",
+     "voice": "f",
+     "tw": "會一點點。請你說慢一點，好嗎？",
+     "cn": "会一点点。请你说慢一点，好吗？",
+     "py": "Huì yìdiǎndiǎn. Qǐng nǐ shuō màn yìdiǎn, hǎo ma?",
+     "id": "Bisa sedikit. Tolong bicara agak pelan, ya?"
+    },
+    {
+     "who": "阿明",
+     "who_id": "Orang Taiwan",
+     "voice": "m",
+     "tw": "沒問題！",
+     "cn": "没问题！",
+     "py": "Méi wèntí!",
+     "id": "Tidak masalah!"
+    },
+    {
+     "who": "Sari",
+     "who_id": "Orang Indonesia",
+     "voice": "f",
+     "tw": "謝謝！再見！",
+     "cn": "谢谢！再见！",
+     "py": "Xièxie! Zàijiàn!",
+     "id": "Terima kasih! Sampai jumpa!"
+    }
+   ],
+   "phrases": [
+    {
+     "tw": "嗨",
+     "cn": "嗨",
+     "py": "Hāi",
+     "id": "Hai (sapaan santai)",
+     "note": "Teman sebaya sering menyapa dengan 嗨 atau 哈囉 hālou."
+    },
+    {
+     "tw": "你吃飽了嗎？",
+     "cn": "你吃饱了吗？",
+     "py": "Nǐ chībǎo le ma?",
+     "id": "Sudah makan? (sapaan ramah)",
+     "note": "Bukan ajakan makan, hanya basa-basi hangat, terutama dari orang yang lebih tua. Jawab: 吃飽了 / 還沒。"
+    },
+    {
+     "tw": "請多指教",
+     "cn": "请多指教",
+     "py": "Qǐng duō zhǐjiào",
+     "id": "Mohon bimbingannya",
+     "note": "Sering ditambahkan setelah memperkenalkan diri, terutama di sekolah dan tempat kerja."
+    },
+    {
+     "tw": "我是印尼人",
+     "cn": "我是印尼人",
+     "py": "Wǒ shì Yìnní rén",
+     "id": "Aku orang Indonesia",
+     "note": "印尼 adalah sebutan umum untuk Indonesia di Taiwan."
+    },
+    {
+     "tw": "請說慢一點",
+     "cn": "请说慢一点",
+     "py": "Qǐng shuō màn yìdiǎn",
+     "id": "Tolong bicara lebih pelan",
+     "note": ""
+    },
+    {
+     "tw": "我聽不懂",
+     "cn": "我听不懂",
+     "py": "Wǒ tīng bù dǒng",
+     "id": "Aku tidak mengerti (yang kudengar)",
+     "note": "Jujur berkata ini sangat wajar, orang Taiwan akan mengulang dengan lebih pelan."
+    },
+    {
+     "tw": "再說一次，好嗎？",
+     "cn": "再说一次，好吗？",
+     "py": "Zài shuō yí cì, hǎo ma?",
+     "id": "Bisa diulang sekali lagi?",
+     "note": ""
+    }
+   ],
+   "vs": [
+    {
+     "tw": "一點",
+     "tw_py": "yìdiǎn",
+     "cn": "一点儿",
+     "cn_py": "yìdiǎnr",
+     "id": "sedikit",
+     "note": "Di Taiwan hampir tidak ada 儿 (erhua) di akhir kata.",
+     "tw_cn": "一点"
+    },
+    {
+     "tw": "哪裡",
+     "tw_py": "nǎlǐ",
+     "cn": "哪儿",
+     "cn_py": "nǎr",
+     "id": "di mana",
+     "note": "Taiwan: 哪裡 / 這裡 / 那裡. Beijing: 哪儿 / 这儿 / 那儿.",
+     "tw_cn": "哪里"
+    },
+    {
+     "tw": "吃飽沒",
+     "tw_py": "chībǎo méi",
+     "cn": "吃了吗",
+     "cn_py": "chī le ma",
+     "id": "sudah makan? (sapaan)",
+     "note": "Sapaan yang sama, ucapan berbeda.",
+     "tw_cn": "吃饱没"
+    }
+   ],
+   "sound": [
+    "Aksen Taiwan: zh, ch, sh sering terdengar lebih ringan, dekat ke z, c, s (是 shì terdengar seperti sì). Itu normal di Taiwan. Tetap latih zh/ch/sh dengan benar supaya jelas.",
+    "Tidak ada 儿 (er) di ujung kata: 一點, 哪裡, 這裡, bukan 一點兒, 哪兒, 這兒.",
+    "Nada netral sering diucapkan lebih jelas di Taiwan: 謝謝 sering terdengar xièxiè, bukan xièxie."
+   ],
+   "culture": [
+    "‘吃飽沒？’ adalah sapaan hangat. Cukup jawab 吃飽了 atau 還沒, lalu balas bertanya.",
+    "Teman akrab sering dipanggil dengan awalan 小 atau 阿 di depan nama (小美, 阿明)."
+   ],
+   "practice": [
+    "Perkenalkan dirimu: nama, negara asal, tinggal di mana.",
+    "Minta lawan bicara mengulang dengan pelan memakai 請說慢一點。"
+   ]
+  },
+  {
+   "id": "zaocan",
+   "icon": "🥞",
+   "title": "Sarapan di warung pagi",
+   "zh": "早餐店",
+   "goal": "Memesan sarapan, menyebut makan di sini atau dibungkus, dan membayar.",
+   "intro": "Pagi hari di 早餐店, kedai sarapan khas Taiwan yang murah dan cepat.",
+   "dialogue": [
+    {
+     "who": "老闆娘",
+     "who_id": "Pemilik warung",
+     "voice": "f",
+     "tw": "早安！要吃什麼？",
+     "cn": "早安！要吃什么？",
+     "py": "Zǎo'ān! Yào chī shénme?",
+     "id": "Selamat pagi! Mau makan apa?"
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "我要一個蛋餅，一杯豆漿。",
+     "cn": "我要一个蛋饼，一杯豆浆。",
+     "py": "Wǒ yào yí ge dànbǐng, yì bēi dòujiāng.",
+     "id": "Aku mau satu dan bing (dadar gulung telur) dan segelas susu kedelai."
+    },
+    {
+     "who": "老闆娘",
+     "who_id": "Pemilik warung",
+     "voice": "f",
+     "tw": "豆漿要熱的還是冰的？",
+     "cn": "豆浆要热的还是冰的？",
+     "py": "Dòujiāng yào rè de háishi bīng de?",
+     "id": "Susu kedelainya yang panas atau dingin?"
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "熱的。多少錢？",
+     "cn": "热的。多少钱？",
+     "py": "Rè de. Duōshao qián?",
+     "id": "Yang panas. Berapa harganya?"
+    },
+    {
+     "who": "老闆娘",
+     "who_id": "Pemilik warung",
+     "voice": "f",
+     "tw": "蛋餅三十塊，豆漿二十塊，一共五十塊。",
+     "cn": "蛋饼三十块，豆浆二十块，一共五十块。",
+     "py": "Dànbǐng sānshí kuài, dòujiāng èrshí kuài, yígòng wǔshí kuài.",
+     "id": "Dan bing 30, susu kedelai 20, totalnya 50."
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "給你一百塊。",
+     "cn": "给你一百块。",
+     "py": "Gěi nǐ yì bǎi kuài.",
+     "id": "Ini 100."
+    },
+    {
+     "who": "老闆娘",
+     "who_id": "Pemilik warung",
+     "voice": "f",
+     "tw": "找你五十塊。內用還是外帶？",
+     "cn": "找你五十块。内用还是外带？",
+     "py": "Zhǎo nǐ wǔshí kuài. Nèiyòng háishi wàidài?",
+     "id": "Kembaliannya 50. Makan di sini atau dibungkus?"
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "外帶，謝謝！",
+     "cn": "外带，谢谢！",
+     "py": "Wàidài, xièxie!",
+     "id": "Dibungkus, terima kasih!"
+    },
+    {
+     "who": "老闆娘",
+     "who_id": "Pemilik warung",
+     "voice": "f",
+     "tw": "好的，慢走喔！",
+     "cn": "好的，慢走喔！",
+     "py": "Hǎo de, màn zǒu o!",
+     "id": "Baik, hati-hati di jalan ya!"
+    }
+   ],
+   "phrases": [
+    {
+     "tw": "早安",
+     "cn": "早安",
+     "py": "Zǎo'ān",
+     "id": "Selamat pagi",
+     "note": "Sapaan pagi yang sangat umum di Taiwan."
+    },
+    {
+     "tw": "內用還是外帶？",
+     "cn": "内用还是外带？",
+     "py": "Nèiyòng háishi wàidài?",
+     "id": "Makan di sini atau dibungkus?",
+     "note": "Akan kamu dengar di hampir semua tempat makan."
+    },
+    {
+     "tw": "熱的還是冰的？",
+     "cn": "热的还是冰的？",
+     "py": "Rè de háishi bīng de?",
+     "id": "Panas atau dingin?",
+     "note": ""
+    },
+    {
+     "tw": "一共多少錢？",
+     "cn": "一共多少钱？",
+     "py": "Yígòng duōshao qián?",
+     "id": "Totalnya berapa?",
+     "note": ""
+    },
+    {
+     "tw": "慢走喔",
+     "cn": "慢走喔",
+     "py": "Màn zǒu o",
+     "id": "Hati-hati di jalan ya (diucapkan penjual saat kamu pergi)",
+     "note": "Jawab dengan 謝謝 atau 再見。 ‘喔 o’ melembutkan kalimat."
+    },
+    {
+     "tw": "蛋餅、豆漿、飯糰、蘿蔔糕",
+     "cn": "蛋饼、豆浆、饭团、萝卜糕",
+     "py": "Dànbǐng, dòujiāng, fàntuán, luóbogāo",
+     "id": "Dadar gulung telur, susu kedelai, nasi kepal, kue lobak",
+     "note": "Menu sarapan yang paling umum."
+    }
+   ],
+   "vs": [
+    {
+     "tw": "早安",
+     "tw_py": "zǎo'ān",
+     "cn": "早上好",
+     "cn_py": "zǎoshang hǎo",
+     "id": "selamat pagi",
+     "note": "Taiwan lebih sering memakai 早安 yang singkat."
+    },
+    {
+     "tw": "內用",
+     "tw_py": "nèiyòng",
+     "cn": "堂食",
+     "cn_py": "tángshí",
+     "id": "makan di tempat",
+     "note": "Di daratan, makan di tempat disebut 堂食.",
+     "tw_cn": "内用"
+    },
+    {
+     "tw": "外帶",
+     "tw_py": "wàidài",
+     "cn": "打包",
+     "cn_py": "dǎbāo",
+     "id": "bungkus / bawa pulang",
+     "note": "Daratan sering memakai 打包 atau 带走.",
+     "tw_cn": "外带"
+    }
+   ],
+   "sound": [
+    "Perubahan nada 一: 一個 yí ge (sebelum nada 4), 一杯 yì bēi (sebelum nada 1, 2, 3). Aturannya sama dengan di daratan.",
+    "Saat bicara uang NT$, orang Taiwan bilang 塊 kuài (三十塊). Tulisan di label memakai 元.",
+    "‘喔 o’ di ujung kalimat melembutkan nada: 慢走喔！"
+   ],
+   "culture": [
+    "Sarapan di 早餐店 murah dan cepat: sebut pesanan, bayar, lalu ambil. Banyak yang buka sejak subuh.",
+    "Pemilik laki-laki dipanggil 老闆 (lǎobǎn), perempuan 老闆娘 (lǎobǎnniáng). Itu sapaan ramah."
+   ],
+   "practice": [
+    "Pesan sarapan: dua menu dan satu minuman, tanya harga, lalu pilih dibungkus atau makan di sini."
+   ]
+  },
+  {
+   "id": "naicha",
+   "icon": "🧋",
+   "title": "Pesan bubble tea",
+   "zh": "買手搖飲",
+   "goal": "Memesan minuman dengan ukuran, kadar gula, dan es versimu sendiri.",
+   "intro": "Di kedai 手搖飲 (minuman kocok) di dekat stasiun.",
+   "dialogue": [
+    {
+     "who": "店員",
+     "who_id": "Pegawai kedai",
+     "voice": "f",
+     "tw": "歡迎光臨！請問要喝什麼？",
+     "cn": "欢迎光临！请问要喝什么？",
+     "py": "Huānyíng guānglín! Qǐngwèn yào hē shénme?",
+     "id": "Selamat datang! Mau minum apa?"
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "我要一杯珍珠奶茶。",
+     "cn": "我要一杯珍珠奶茶。",
+     "py": "Wǒ yào yì bēi zhēnzhū nǎichá.",
+     "id": "Aku mau satu teh susu mutiara (boba)."
+    },
+    {
+     "who": "店員",
+     "who_id": "Pegawai kedai",
+     "voice": "f",
+     "tw": "要大杯還是中杯？",
+     "cn": "要大杯还是中杯？",
+     "py": "Yào dà bēi háishi zhōng bēi?",
+     "id": "Mau ukuran besar atau sedang?"
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "大杯。",
+     "cn": "大杯。",
+     "py": "Dà bēi.",
+     "id": "Besar."
+    },
+    {
+     "who": "店員",
+     "who_id": "Pegawai kedai",
+     "voice": "f",
+     "tw": "甜度和冰塊呢？",
+     "cn": "甜度和冰块呢？",
+     "py": "Tiándù hé bīngkuài ne?",
+     "id": "Kadar gula dan esnya?"
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "半糖，少冰。",
+     "cn": "半糖，少冰。",
+     "py": "Bàntáng, shǎo bīng.",
+     "id": "Gula setengah, es sedikit."
+    },
+    {
+     "who": "店員",
+     "who_id": "Pegawai kedai",
+     "voice": "f",
+     "tw": "好的，一共六十塊。請等一下。",
+     "cn": "好的，一共六十块。请等一下。",
+     "py": "Hǎo de, yígòng liùshí kuài. Qǐng děng yíxià.",
+     "id": "Baik, totalnya 60. Tunggu sebentar ya."
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "好，謝謝！",
+     "cn": "好，谢谢！",
+     "py": "Hǎo, xièxie!",
+     "id": "Oke, terima kasih!"
+    },
+    {
+     "who": "店員",
+     "who_id": "Pegawai kedai",
+     "voice": "f",
+     "tw": "先生，你的珍珠奶茶好了，請慢用！",
+     "cn": "先生，你的珍珠奶茶好了，请慢用！",
+     "py": "Xiānsheng, nǐ de zhēnzhū nǎichá hǎo le, qǐng màn yòng!",
+     "id": "Pak, teh susu mutiaranya sudah jadi, silakan dinikmati!"
+    }
+   ],
+   "phrases": [
+    {
+     "tw": "歡迎光臨",
+     "cn": "欢迎光临",
+     "py": "Huānyíng guānglín",
+     "id": "Selamat datang",
+     "note": "Diucapkan pegawai begitu kamu masuk. Tidak perlu dijawab, cukup tersenyum atau mengangguk."
+    },
+    {
+     "tw": "珍珠奶茶",
+     "cn": "珍珠奶茶",
+     "py": "Zhēnzhū nǎichá",
+     "id": "Teh susu mutiara (boba)",
+     "note": "Minuman paling terkenal dari Taiwan."
+    },
+    {
+     "tw": "甜度、冰塊",
+     "cn": "甜度、冰块",
+     "py": "Tiándù, bīngkuài",
+     "id": "Kadar gula, es",
+     "note": ""
+    },
+    {
+     "tw": "全糖、少糖、半糖、微糖、無糖",
+     "cn": "全糖、少糖、半糖、微糖、无糖",
+     "py": "Quántáng, shǎotáng, bàntáng, wéitáng, wútáng",
+     "id": "Gula normal, sedikit, setengah, sangat sedikit, tanpa gula",
+     "note": "Urutan dari paling manis ke tidak manis."
+    },
+    {
+     "tw": "正常冰、少冰、微冰、去冰",
+     "cn": "正常冰、少冰、微冰、去冰",
+     "py": "Zhèngcháng bīng, shǎo bīng, wéi bīng, qù bīng",
+     "id": "Es normal, sedikit, sangat sedikit, tanpa es",
+     "note": ""
+    },
+    {
+     "tw": "大杯、中杯",
+     "cn": "大杯、中杯",
+     "py": "Dà bēi, zhōng bēi",
+     "id": "Gelas besar, gelas sedang",
+     "note": ""
+    },
+    {
+     "tw": "我要一杯……",
+     "cn": "我要一杯……",
+     "py": "Wǒ yào yì bēi……",
+     "id": "Aku mau segelas ……",
+     "note": "Isi dengan nama minuman."
+    },
+    {
+     "tw": "一共六十塊",
+     "cn": "一共六十块",
+     "py": "Yígòng liùshí kuài",
+     "id": "Totalnya enam puluh",
+     "note": ""
+    },
+    {
+     "tw": "請等一下",
+     "cn": "请等一下",
+     "py": "Qǐng děng yíxià",
+     "id": "Tunggu sebentar ya",
+     "note": ""
+    },
+    {
+     "tw": "請慢用",
+     "cn": "请慢用",
+     "py": "Qǐng màn yòng",
+     "id": "Silakan dinikmati",
+     "note": "Diucapkan saat menyerahkan minuman."
+    }
+   ],
+   "vs": [
+    {
+     "tw": "手搖飲",
+     "tw_py": "shǒuyáoyǐn",
+     "cn": "奶茶 / 茶饮",
+     "cn_py": "nǎichá / cháyǐn",
+     "id": "minuman kocok (teh susu, boba, dll.)",
+     "note": "Di Taiwan 手搖飲 menyebut semua minuman yang dikocok di kedai. Di daratan lebih sering 奶茶 atau 茶饮.",
+     "tw_cn": "手摇饮"
+    },
+    {
+     "tw": "微糖",
+     "tw_py": "wéitáng",
+     "cn": "微糖",
+     "cn_py": "wēitáng",
+     "id": "gula sangat sedikit",
+     "note": "Tulisannya sama. Beda di bunyi: Taiwan membaca 微 sebagai wéi."
+    }
+   ],
+   "sound": [
+    "微 dibaca wéi (nada 2) di Taiwan: 微糖 wéitáng, 微笑 wéixiào. Di daratan: wēi.",
+    "Kata sambung 和 secara lisan sering dibaca hàn di Taiwan (甜度和冰塊 → tiándù hàn bīngkuài). Tulisannya tetap 和.",
+    "Dengarkan 珍珠 zhēnzhū: banyak penutur Taiwan mengucap ‘zh’ agak lembut, terdengar dekat zēnzū."
+   ],
+   "culture": [
+    "Pesanan minuman di Taiwan punya empat pilihan: ukuran, gula, es, dan topping. Sebutkan urutannya: 大杯、半糖、少冰。",
+    "Bayar dulu, lalu tunggu namamu atau nomormu dipanggil.",
+    "Gelas ditutup mesin penyegel plastik. Tusuk dengan sedotan besar untuk bobanya."
+   ],
+   "practice": [
+    "Pesan satu minuman dengan ukuran, gula, dan es versimu. Lalu ganti pesananmu menjadi tanpa gula dan tanpa es."
+   ]
+  },
+  {
+   "id": "shichang",
+   "icon": "🍎",
+   "title": "Tanya harga & menawar di pasar",
+   "zh": "市場買水果",
+   "goal": "Menanyakan harga, menawar dengan sopan, dan menolak kantong plastik.",
+   "intro": "Di lapak buah di pasar tradisional (傳統市場).",
+   "dialogue": [
+    {
+     "who": "客人",
+     "who_id": "Pembeli",
+     "voice": "f",
+     "tw": "老闆，這個蘋果怎麼賣？",
+     "cn": "老板，这个苹果怎么卖？",
+     "py": "Lǎobǎn, zhège píngguǒ zěnme mài?",
+     "id": "Pak, apel ini dijual berapa?"
+    },
+    {
+     "who": "老闆",
+     "who_id": "Penjual",
+     "voice": "m",
+     "tw": "三個一百塊。",
+     "cn": "三个一百块。",
+     "py": "Sān ge yì bǎi kuài.",
+     "id": "Tiga buah seratus."
+    },
+    {
+     "who": "客人",
+     "who_id": "Pembeli",
+     "voice": "f",
+     "tw": "有一點貴耶。可以便宜一點嗎？",
+     "cn": "有一点贵耶。可以便宜一点吗？",
+     "py": "Yǒu yìdiǎn guì ye. Kěyǐ piányi yìdiǎn ma?",
+     "id": "Agak mahal ya. Bisa lebih murah sedikit?"
+    },
+    {
+     "who": "老闆",
+     "who_id": "Penjual",
+     "voice": "m",
+     "tw": "好啦，算你便宜，三個九十。",
+     "cn": "好啦，算你便宜，三个九十。",
+     "py": "Hǎo la, suàn nǐ piányi, sān ge jiǔshí.",
+     "id": "Oke deh, kukasih murah, tiga buah sembilan puluh."
+    },
+    {
+     "who": "客人",
+     "who_id": "Pembeli",
+     "voice": "f",
+     "tw": "好，我要六個。",
+     "cn": "好，我要六个。",
+     "py": "Hǎo, wǒ yào liù ge.",
+     "id": "Oke, aku ambil enam."
+    },
+    {
+     "who": "老闆",
+     "who_id": "Penjual",
+     "voice": "m",
+     "tw": "一百八。要袋子嗎？",
+     "cn": "一百八。要袋子吗？",
+     "py": "Yì bǎi bā. Yào dàizi ma?",
+     "id": "Seratus delapan puluh. Mau kantong?"
+    },
+    {
+     "who": "客人",
+     "who_id": "Pembeli",
+     "voice": "f",
+     "tw": "不用，我有自己的袋子。",
+     "cn": "不用，我有自己的袋子。",
+     "py": "Bú yòng, wǒ yǒu zìjǐ de dàizi.",
+     "id": "Tidak usah, aku bawa kantong sendiri."
+    },
+    {
+     "who": "老闆",
+     "who_id": "Penjual",
+     "voice": "m",
+     "tw": "好，謝謝！明天再來喔！",
+     "cn": "好，谢谢！明天再来喔！",
+     "py": "Hǎo, xièxie! Míngtiān zài lái o!",
+     "id": "Oke, terima kasih! Datang lagi besok ya!"
+    }
+   ],
+   "phrases": [
+    {
+     "tw": "老闆",
+     "cn": "老板",
+     "py": "Lǎobǎn",
+     "id": "Pak / Bu (sapaan untuk pemilik toko)",
+     "note": "Orang Taiwan memanggil penjual ‘老闆’. Itu sopan dan akrab."
+    },
+    {
+     "tw": "這個怎麼賣？",
+     "cn": "这个怎么卖？",
+     "py": "Zhège zěnme mài?",
+     "id": "Ini dijual berapa?",
+     "note": "Cara bertanya harga yang sangat Taiwan, selain 多少錢？"
+    },
+    {
+     "tw": "三個一百塊",
+     "cn": "三个一百块",
+     "py": "Sān ge yì bǎi kuài",
+     "id": "Tiga buah seratus",
+     "note": "Harga paket: jumlah dulu, lalu harganya."
+    },
+    {
+     "tw": "可以便宜一點嗎？",
+     "cn": "可以便宜一点吗？",
+     "py": "Kěyǐ piányi yìdiǎn ma?",
+     "id": "Bisa lebih murah sedikit?",
+     "note": "Ucapkan sambil tersenyum, sekali saja."
+    },
+    {
+     "tw": "算你便宜",
+     "cn": "算你便宜",
+     "py": "Suàn nǐ piányi",
+     "id": "Kukasih harga murah untukmu",
+     "note": "Ucapan penjual saat setuju menurunkan harga."
+    },
+    {
+     "tw": "好貴耶",
+     "cn": "好贵耶",
+     "py": "Hǎo guì ye",
+     "id": "Mahal banget ya",
+     "note": "‘耶 ye’ menekankan perasaan."
+    },
+    {
+     "tw": "好啦",
+     "cn": "好啦",
+     "py": "Hǎo la",
+     "id": "Oke deh",
+     "note": "‘啦 la’ membuat nada santai."
+    },
+    {
+     "tw": "不用，我有自己的袋子",
+     "cn": "不用，我有自己的袋子",
+     "py": "Bú yòng, wǒ yǒu zìjǐ de dàizi",
+     "id": "Tidak usah, aku bawa kantong sendiri",
+     "note": ""
+    },
+    {
+     "tw": "明天再來喔",
+     "cn": "明天再来喔",
+     "py": "Míngtiān zài lái o",
+     "id": "Datang lagi besok ya",
+     "note": "Ucapan penjual yang ramah."
+    }
+   ],
+   "vs": [
+    {
+     "tw": "鳳梨",
+     "tw_py": "fènglí",
+     "cn": "菠萝",
+     "cn_py": "bōluó",
+     "id": "nanas",
+     "note": "",
+     "tw_cn": "凤梨"
+    },
+    {
+     "tw": "番茄",
+     "tw_py": "fānqié",
+     "cn": "西红柿",
+     "cn_py": "xīhóngshì",
+     "id": "tomat",
+     "note": "Daratan sering 西红柿; Taiwan 番茄."
+    },
+    {
+     "tw": "馬鈴薯",
+     "tw_py": "mǎlíngshǔ",
+     "cn": "土豆",
+     "cn_py": "tǔdòu",
+     "id": "kentang",
+     "note": "",
+     "tw_cn": "马铃薯"
+    },
+    {
+     "tw": "塑膠袋",
+     "tw_py": "sùjiāodài",
+     "cn": "塑料袋",
+     "cn_py": "sùliàodài",
+     "id": "kantong plastik",
+     "note": "",
+     "tw_cn": "塑胶袋"
+    }
+   ],
+   "sound": [
+    "Partikel di ujung kalimat: 啦 la (santai, ‘deh’), 耶 ye (menekankan perasaan: 好貴耶), 喔 o (lembut, ‘ya’). Dipakai terus oleh orang Taiwan.",
+    "Angka: 一百八 = 180 (十 dilesapkan). Satuan 個 ge diucapkan ringan."
+   ],
+   "culture": [
+    "Di pasar tradisional menawar dengan sopan itu biasa. Di supermarket dan toko resmi harga tetap.",
+    "Penjual sering memanggil pembeli ‘美女’ atau ‘帥哥’. Itu cara ramah, balas dengan senyum.",
+    "Kantong plastik dikurangi di Taiwan, jadi membawa tas sendiri justru dihargai."
+   ],
+   "practice": [
+    "Tanyakan harga dua jenis buah, tawar satu kali, lalu bayar dan tolak kantong."
+   ]
+  },
+  {
+   "id": "line",
+   "icon": "💬",
+   "title": "Tukar LINE & nomor HP",
+   "zh": "交換LINE與手機號碼",
+   "goal": "Menanyakan LINE, menyebutkan nomor HP per angka, dan membuat janji sederhana.",
+   "intro": "Dua teman baru bertukar kontak setelah acara.",
+   "dialogue": [
+    {
+     "who": "阿明",
+     "who_id": "Teman Taiwan",
+     "voice": "m",
+     "tw": "你有LINE嗎？",
+     "cn": "你有LINE吗？",
+     "py": "Nǐ yǒu LINE ma?",
+     "id": "Kamu punya LINE?"
+    },
+    {
+     "who": "Sari",
+     "who_id": "Kamu",
+     "voice": "f",
+     "tw": "有！你的LINE是什麼？",
+     "cn": "有！你的LINE是什么？",
+     "py": "Yǒu! Nǐ de LINE shì shénme?",
+     "id": "Punya! LINE-mu apa?"
+    },
+    {
+     "who": "阿明",
+     "who_id": "Teman Taiwan",
+     "voice": "m",
+     "tw": "我的手機號碼是零九一二，三四五，六七八。",
+     "cn": "我的手机号码是零九一二，三四五，六七八。",
+     "py": "Wǒ de shǒujī hàomǎ shì líng jiǔ yī èr, sān sì wǔ, liù qī bā.",
+     "id": "Nomor HP-ku 0912-345-678."
+    },
+    {
+     "who": "Sari",
+     "who_id": "Kamu",
+     "voice": "f",
+     "tw": "再說一次，好嗎？請說慢一點。",
+     "cn": "再说一次，好吗？请说慢一点。",
+     "py": "Zài shuō yí cì, hǎo ma? Qǐng shuō màn yìdiǎn.",
+     "id": "Bisa diulang? Tolong pelan-pelan."
+    },
+    {
+     "who": "阿明",
+     "who_id": "Teman Taiwan",
+     "voice": "m",
+     "tw": "零九一二，三四五，六七八。",
+     "cn": "零九一二，三四五，六七八。",
+     "py": "Líng jiǔ yī èr, sān sì wǔ, liù qī bā.",
+     "id": "0912, 345, 678."
+    },
+    {
+     "who": "Sari",
+     "who_id": "Kamu",
+     "voice": "f",
+     "tw": "好，我加你的LINE。",
+     "cn": "好，我加你的LINE。",
+     "py": "Hǎo, wǒ jiā nǐ de LINE.",
+     "id": "Oke, aku tambahkan LINE-mu."
+    },
+    {
+     "who": "阿明",
+     "who_id": "Teman Taiwan",
+     "voice": "m",
+     "tw": "我看到了！明天一起吃飯，好嗎？",
+     "cn": "我看到了！明天一起吃饭，好吗？",
+     "py": "Wǒ kàndào le! Míngtiān yìqǐ chīfàn, hǎo ma?",
+     "id": "Sudah kelihatan! Besok makan bareng, mau?"
+    },
+    {
+     "who": "Sari",
+     "who_id": "Kamu",
+     "voice": "f",
+     "tw": "好啊！明天見！",
+     "cn": "好啊！明天见！",
+     "py": "Hǎo a! Míngtiān jiàn!",
+     "id": "Boleh! Sampai besok!"
+    }
+   ],
+   "phrases": [
+    {
+     "tw": "你有LINE嗎？",
+     "cn": "你有LINE吗？",
+     "py": "Nǐ yǒu LINE ma?",
+     "id": "Kamu punya LINE?",
+     "note": "Cara paling umum untuk bertukar kontak di Taiwan."
+    },
+    {
+     "tw": "我加你的LINE",
+     "cn": "我加你的LINE",
+     "py": "Wǒ jiā nǐ de LINE",
+     "id": "Aku tambahkan LINE-mu",
+     "note": ""
+    },
+    {
+     "tw": "手機號碼",
+     "cn": "手机号码",
+     "py": "Shǒujī hàomǎ",
+     "id": "Nomor HP",
+     "note": ""
+    },
+    {
+     "tw": "再說一次，請說慢一點",
+     "cn": "再说一次，请说慢一点",
+     "py": "Zài shuō yí cì, qǐng shuō màn yìdiǎn",
+     "id": "Sekali lagi, tolong pelan-pelan",
+     "note": ""
+    },
+    {
+     "tw": "好啊",
+     "cn": "好啊",
+     "py": "Hǎo a",
+     "id": "Boleh / oke",
+     "note": "‘好啊’ terdengar bersemangat, ‘好喔’ lebih lembut."
+    },
+    {
+     "tw": "明天見",
+     "cn": "明天见",
+     "py": "Míngtiān jiàn",
+     "id": "Sampai besok",
+     "note": ""
+    }
+   ],
+   "vs": [
+    {
+     "tw": "LINE",
+     "tw_py": "LINE",
+     "cn": "微信",
+     "cn_py": "wēixìn",
+     "id": "aplikasi chat",
+     "note": "Taiwan memakai LINE. Daratan memakai WeChat (微信)."
+    },
+    {
+     "tw": "一",
+     "tw_py": "yī",
+     "cn": "幺",
+     "cn_py": "yāo",
+     "id": "angka 1 saat menyebut nomor",
+     "note": "Di Taiwan angka 1 umumnya dibaca yī. Di daratan sering yāo, supaya tidak tertukar dengan 七 (qī)."
+    }
+   ],
+   "sound": [
+    "Nomor HP Taiwan diawali 09 (líng jiǔ …) dan dibaca per angka. Hati-hati: yī (1) dan qī (7) mirip.",
+    "Dalam nomor gunakan 二 èr, bukan 兩 liǎng."
+   ],
+   "culture": [
+    "LINE adalah aplikasi utama di Taiwan: untuk teman, grup kelas, kerja, bahkan toko dan pembayaran (LINE Pay).",
+    "Bertukar LINE itu biasa. Pindai QR code supaya tidak salah ketik."
+   ],
+   "practice": [
+    "Bertukar kontak: tanya LINE, sebutkan nomor HP-mu per angka, dan minta diulang dengan pelan."
+   ]
+  }
+ ]
+}

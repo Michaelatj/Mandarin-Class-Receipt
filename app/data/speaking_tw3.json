@@ -1,0 +1,996 @@
+{
+ "level": 3,
+ "intro": "Urusan yang lebih nyata: ke dokter, restoran, hotel, beli SIM, dan traktir teman.",
+ "lessons": [
+  {
+   "id": "yisheng",
+   "icon": "🩺",
+   "title": "Periksa ke dokter",
+   "zh": "看醫生",
+   "goal": "Menjelaskan keluhan, menyebut kartu asuransi, dan memahami aturan minum obat.",
+   "intro": "Di klinik (診所) dekat rumah, saat demam dan batuk.",
+   "dialogue": [
+    {
+     "who": "護理師",
+     "who_id": "Perawat",
+     "voice": "f",
+     "tw": "你好，請問你哪裡不舒服？",
+     "cn": "你好，请问你哪里不舒服？",
+     "py": "Nǐ hǎo, qǐngwèn nǐ nǎlǐ bù shūfu?",
+     "id": "Halo, bagian mana yang tidak enak badan?"
+    },
+    {
+     "who": "病人",
+     "who_id": "Pasien",
+     "voice": "m",
+     "tw": "我從昨天開始發燒，還有一點咳嗽。",
+     "cn": "我从昨天开始发烧，还有一点咳嗽。",
+     "py": "Wǒ cóng zuótiān kāishǐ fāshāo, hái yǒu yìdiǎn késou.",
+     "id": "Sejak kemarin aku demam, dan agak batuk."
+    },
+    {
+     "who": "護理師",
+     "who_id": "Perawat",
+     "voice": "f",
+     "tw": "請把健保卡給我。你有掛號嗎？",
+     "cn": "请把健保卡给我。你有挂号吗？",
+     "py": "Qǐng bǎ jiànbǎokǎ gěi wǒ. Nǐ yǒu guàhào ma?",
+     "id": "Tolong berikan kartu asuransi kesehatan (健保卡). Sudah mendaftar?"
+    },
+    {
+     "who": "病人",
+     "who_id": "Pasien",
+     "voice": "m",
+     "tw": "我有居留證，可是還沒有健保卡。",
+     "cn": "我有居留证，可是还没有健保卡。",
+     "py": "Wǒ yǒu jūliúzhèng, kěshì hái méiyǒu jiànbǎokǎ.",
+     "id": "Aku punya kartu izin tinggal, tapi belum punya kartu asuransi kesehatan."
+    },
+    {
+     "who": "護理師",
+     "who_id": "Perawat",
+     "voice": "f",
+     "tw": "那要自費喔，費用會比較高。",
+     "cn": "那要自费喔，费用会比较高。",
+     "py": "Nà yào zìfèi o, fèiyòng huì bǐjiào gāo.",
+     "id": "Kalau begitu bayar sendiri ya, biayanya lebih tinggi."
+    },
+    {
+     "who": "醫生",
+     "who_id": "Dokter",
+     "voice": "f",
+     "tw": "我來看看。請張開嘴巴，說「啊」。",
+     "cn": "我来看看。请张开嘴巴，说「啊」。",
+     "py": "Wǒ lái kànkan. Qǐng zhāngkāi zuǐba, shuō “a”.",
+     "id": "Coba kuperiksa. Tolong buka mulut dan bilang “aaa”."
+    },
+    {
+     "who": "醫生",
+     "who_id": "Dokter",
+     "voice": "f",
+     "tw": "你是感冒，喉嚨有點發炎。我開藥給你。",
+     "cn": "你是感冒，喉咙有点发炎。我开药给你。",
+     "py": "Nǐ shì gǎnmào, hóulóng yǒudiǎn fāyán. Wǒ kāi yào gěi nǐ.",
+     "id": "Kamu flu, tenggorokanmu agak meradang. Kuresepkan obat."
+    },
+    {
+     "who": "醫生",
+     "who_id": "Dokter",
+     "voice": "f",
+     "tw": "一天三次，飯後吃，記得多喝水、多休息。",
+     "cn": "一天三次，饭后吃，记得多喝水、多休息。",
+     "py": "Yì tiān sān cì, fàn hòu chī, jìde duō hē shuǐ, duō xiūxi.",
+     "id": "Tiga kali sehari, diminum sesudah makan. Ingat banyak minum air dan istirahat."
+    },
+    {
+     "who": "病人",
+     "who_id": "Pasien",
+     "voice": "m",
+     "tw": "好的，謝謝醫生。",
+     "cn": "好的，谢谢医生。",
+     "py": "Hǎo de, xièxie yīshēng.",
+     "id": "Baik, terima kasih, Dokter."
+    },
+    {
+     "who": "醫生",
+     "who_id": "Dokter",
+     "voice": "f",
+     "tw": "不客氣，早點好起來喔！",
+     "cn": "不客气，早点好起来喔！",
+     "py": "Bú kèqi, zǎodiǎn hǎo qǐlái o!",
+     "id": "Sama-sama, semoga cepat sembuh!"
+    }
+   ],
+   "phrases": [
+    {
+     "tw": "哪裡不舒服？",
+     "cn": "哪里不舒服？",
+     "py": "Nǎlǐ bù shūfu?",
+     "id": "Bagian mana yang tidak enak?",
+     "note": "Pertanyaan pertama di klinik."
+    },
+    {
+     "tw": "我發燒、咳嗽、肚子痛",
+     "cn": "我发烧、咳嗽、肚子痛",
+     "py": "Wǒ fāshāo, késou, dùzi tòng",
+     "id": "Aku demam, batuk, sakit perut",
+     "note": "Taiwan lebih sering memakai 痛 tòng daripada 疼 téng."
+    },
+    {
+     "tw": "健保卡",
+     "cn": "健保卡",
+     "py": "Jiànbǎokǎ",
+     "id": "Kartu asuransi kesehatan nasional",
+     "note": "Dibawa setiap kali berobat."
+    },
+    {
+     "tw": "居留證",
+     "cn": "居留证",
+     "py": "Jūliúzhèng",
+     "id": "Kartu izin tinggal (ARC)",
+     "note": "Dokumen identitas orang asing yang tinggal di Taiwan."
+    },
+    {
+     "tw": "掛號",
+     "cn": "挂号",
+     "py": "Guàhào",
+     "id": "Mendaftar berobat",
+     "note": "Di meja pendaftaran atau lewat aplikasi."
+    },
+    {
+     "tw": "自費",
+     "cn": "自费",
+     "py": "Zìfèi",
+     "id": "Bayar sendiri (tanpa asuransi)",
+     "note": ""
+    },
+    {
+     "tw": "請張開嘴巴",
+     "cn": "请张开嘴巴",
+     "py": "Qǐng zhāngkāi zuǐba",
+     "id": "Tolong buka mulut",
+     "note": "Dokter memeriksa tenggorokan."
+    },
+    {
+     "tw": "喉嚨痛、發炎",
+     "cn": "喉咙痛、发炎",
+     "py": "Hóulóng tòng, fāyán",
+     "id": "Sakit tenggorokan, meradang",
+     "note": ""
+    },
+    {
+     "tw": "飯後吃",
+     "cn": "饭后吃",
+     "py": "Fàn hòu chī",
+     "id": "Diminum sesudah makan",
+     "note": "Aturan minum obat: 一天三次 = tiga kali sehari."
+    },
+    {
+     "tw": "多喝水、多休息",
+     "cn": "多喝水、多休息",
+     "py": "Duō hē shuǐ, duō xiūxi",
+     "id": "Banyak minum air dan istirahat",
+     "note": "Nasihat dokter yang paling umum."
+    }
+   ],
+   "vs": [
+    {
+     "tw": "痛",
+     "tw_py": "tòng",
+     "cn": "疼",
+     "cn_py": "téng",
+     "id": "sakit / nyeri",
+     "note": "Taiwan: 痛. Daratan: 疼. Di Taiwan 疼 juga berarti ‘menyayangi’ (疼愛)."
+    },
+    {
+     "tw": "藥局",
+     "tw_py": "yàojú",
+     "cn": "药店",
+     "cn_py": "yàodiàn",
+     "id": "apotek",
+     "note": "",
+     "tw_cn": "药局"
+    },
+    {
+     "tw": "醫生",
+     "tw_py": "yīshēng",
+     "cn": "大夫",
+     "cn_py": "dàifu",
+     "id": "dokter",
+     "note": "Di utara daratan (Beijing) dokter sering dipanggil 大夫. Taiwan: 醫生 atau 醫師.",
+     "tw_cn": "医生"
+    }
+   ],
+   "sound": [
+    "痛 tòng dipakai hampir untuk semua keluhan: 頭痛, 肚子痛, 喉嚨痛. 疼 téng di Taiwan lebih sering berarti menyayangi (疼愛).",
+    "Dengarkan kata keluhan seperti 發燒 dan 咳嗽. Dokter biasanya mengulangnya saat menjelaskan."
+   ],
+   "culture": [
+    "Taiwan punya asuransi kesehatan nasional (健保). Dengan 健保卡 biaya berobat sangat murah. Orang asing berizin tinggal umumnya ikut setelah masa tunggu tertentu. Sebelum itu bayar sendiri (自費).",
+    "診所 (klinik) dan 藥局 (apotek) ada di mana-mana. Resep dari klinik bisa ditebus di apotek terdekat.",
+    "Saat batuk atau pilek, memakai masker adalah etika umum di Taiwan."
+   ],
+   "practice": [
+    "Peran: jadi pasien. Jelaskan dua keluhanmu, sebutkan sudah berapa hari, lalu tanyakan cara minum obat."
+   ]
+  },
+  {
+   "id": "canting",
+   "icon": "🍜",
+   "title": "Reservasi & bayar di restoran",
+   "zh": "訂位與買單",
+   "goal": "Memesan tempat lewat telepon, menyebut nama dan nomor, lalu membayar dan membungkus sisa makanan.",
+   "intro": "Telepon ke restoran, lalu makan malam dan membayar.",
+   "dialogue": [
+    {
+     "who": "店員",
+     "who_id": "Pegawai restoran",
+     "voice": "f",
+     "tw": "您好，這裡是小林餐廳，請問有什麼可以幫您？",
+     "cn": "您好，这里是小林餐厅，请问有什么可以帮您？",
+     "py": "Nín hǎo, zhèlǐ shì Xiǎolín Cāntīng, qǐngwèn yǒu shénme kěyǐ bāng nín?",
+     "id": "Selamat siang, ini Restoran Xiaolin. Ada yang bisa kami bantu?"
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "我想訂位，這個星期六晚上六點半，三個人。",
+     "cn": "我想订位，这个星期六晚上六点半，三个人。",
+     "py": "Wǒ xiǎng dìngwèi, zhège xīngqíliù wǎnshang liù diǎn bàn, sān ge rén.",
+     "id": "Aku mau reservasi, Sabtu ini jam setengah tujuh malam, tiga orang."
+    },
+    {
+     "who": "店員",
+     "who_id": "Pegawai restoran",
+     "voice": "f",
+     "tw": "好的，請問怎麼稱呼？",
+     "cn": "好的，请问怎么称呼？",
+     "py": "Hǎo de, qǐngwèn zěnme chēnghu?",
+     "id": "Baik, atas nama siapa?"
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "我姓王。電話是零九一二，三四五，六七八。",
+     "cn": "我姓王。电话是零九一二，三四五，六七八。",
+     "py": "Wǒ xìng Wáng. Diànhuà shì líng jiǔ yī èr, sān sì wǔ, liù qī bā.",
+     "id": "Nama keluarga saya Wang. Teleponnya 0912-345-678."
+    },
+    {
+     "who": "店員",
+     "who_id": "Pegawai restoran",
+     "voice": "f",
+     "tw": "好的，王先生，星期六晚上六點半，三位。已經幫您訂好了。",
+     "cn": "好的，王先生，星期六晚上六点半，三位。已经帮您订好了。",
+     "py": "Hǎo de, Wáng xiānsheng, xīngqíliù wǎnshang liù diǎn bàn, sān wèi. Yǐjīng bāng nín dìng hǎo le.",
+     "id": "Baik, Pak Wang, Sabtu jam 6.30 malam, tiga orang. Sudah kami reservasikan."
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "謝謝！請問有靠窗的位子嗎？",
+     "cn": "谢谢！请问有靠窗的位子吗？",
+     "py": "Xièxie! Qǐngwèn yǒu kào chuāng de wèizi ma?",
+     "id": "Terima kasih! Ada tempat duduk di dekat jendela?"
+    },
+    {
+     "who": "店員",
+     "who_id": "Pegawai restoran",
+     "voice": "f",
+     "tw": "我幫您安排看看。",
+     "cn": "我帮您安排看看。",
+     "py": "Wǒ bāng nín ānpái kànkan.",
+     "id": "Akan kami usahakan."
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "老闆，麻煩買單。",
+     "cn": "老板，麻烦买单。",
+     "py": "Lǎobǎn, máfan mǎidān.",
+     "id": "Pak, tolong bill-nya."
+    },
+    {
+     "who": "店員",
+     "who_id": "Pegawai restoran",
+     "voice": "f",
+     "tw": "一共九百五十元，服務費已經包含了。",
+     "cn": "一共九百五十元，服务费已经包含了。",
+     "py": "Yígòng jiǔ bǎi wǔshí yuán, fúwùfèi yǐjīng bāohán le.",
+     "id": "Totalnya 950, biaya layanan sudah termasuk."
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "剩下的菜可以打包嗎？",
+     "cn": "剩下的菜可以打包吗？",
+     "py": "Shèngxià de cài kěyǐ dǎbāo ma?",
+     "id": "Sisa makanannya boleh dibungkus?"
+    },
+    {
+     "who": "店員",
+     "who_id": "Pegawai restoran",
+     "voice": "f",
+     "tw": "當然可以，請稍等。",
+     "cn": "当然可以，请稍等。",
+     "py": "Dāngrán kěyǐ, qǐng shāoděng.",
+     "id": "Tentu boleh, mohon tunggu sebentar."
+    }
+   ],
+   "phrases": [
+    {
+     "tw": "我想訂位",
+     "cn": "我想订位",
+     "py": "Wǒ xiǎng dìngwèi",
+     "id": "Aku mau reservasi",
+     "note": "Sebut hari, jam, dan jumlah orang."
+    },
+    {
+     "tw": "幾位？",
+     "cn": "几位？",
+     "py": "Jǐ wèi?",
+     "id": "Berapa orang?",
+     "note": "Pertanyaan pertama saat masuk restoran. 位 wèi adalah satuan sopan untuk orang."
+    },
+    {
+     "tw": "請問怎麼稱呼？",
+     "cn": "请问怎么称呼？",
+     "py": "Qǐngwèn zěnme chēnghu?",
+     "id": "Boleh tahu namanya?",
+     "note": "Jawab: 我姓…… (nama keluarga) atau namamu."
+    },
+    {
+     "tw": "有靠窗的位子嗎？",
+     "cn": "有靠窗的位子吗？",
+     "py": "Yǒu kào chuāng de wèizi ma?",
+     "id": "Ada tempat di dekat jendela?",
+     "note": ""
+    },
+    {
+     "tw": "麻煩買單",
+     "cn": "麻烦买单",
+     "py": "Máfan mǎidān",
+     "id": "Tolong bill-nya",
+     "note": "麻煩 máfan = mohon bantuan, sangat sopan dan sangat Taiwan."
+    },
+    {
+     "tw": "服務費",
+     "cn": "服务费",
+     "py": "Fúwùfèi",
+     "id": "Biaya layanan",
+     "note": "Sering sekitar 10% di restoran menengah ke atas."
+    },
+    {
+     "tw": "餐廳",
+     "cn": "餐厅",
+     "py": "Cāntīng",
+     "id": "Restoran",
+     "note": ""
+    },
+    {
+     "tw": "已經包含",
+     "cn": "已经包含",
+     "py": "Yǐjīng bāohán",
+     "id": "Sudah termasuk",
+     "note": ""
+    },
+    {
+     "tw": "剩下的菜",
+     "cn": "剩下的菜",
+     "py": "Shèngxià de cài",
+     "id": "Sisa makanan",
+     "note": ""
+    },
+    {
+     "tw": "請稍等",
+     "cn": "请稍等",
+     "py": "Qǐng shāoděng",
+     "id": "Mohon tunggu sebentar",
+     "note": "Sopan, sering terdengar dari pegawai."
+    },
+    {
+     "tw": "可以打包嗎？",
+     "cn": "可以打包吗？",
+     "py": "Kěyǐ dǎbāo ma?",
+     "id": "Boleh dibungkus?",
+     "note": "Untuk sisa makanan."
+    }
+   ],
+   "vs": [
+    {
+     "tw": "服務生",
+     "tw_py": "fúwùshēng",
+     "cn": "服务员",
+     "cn_py": "fúwùyuán",
+     "id": "pelayan",
+     "note": "",
+     "tw_cn": "服务生"
+    },
+    {
+     "tw": "外送",
+     "tw_py": "wàisòng",
+     "cn": "外卖",
+     "cn_py": "wàimài",
+     "id": "pesan antar",
+     "note": "Aplikasi antar makanan di Taiwan memakai 外送."
+    }
+   ],
+   "sound": [
+    "您 nín dipakai di layanan formal (telepon restoran, bank). Dalam percakapan sehari-hari orang Taiwan lebih sering memakai 你 ditambah 請 atau 麻煩 dengan nada lembut.",
+    "Waktu: 六點半 liù diǎn bàn = jam 6.30."
+   ],
+   "culture": [
+    "Banyak restoran menengah ke atas menambah biaya layanan sekitar 10% (服務費). Di Taiwan tidak ada budaya tip.",
+    "Di tempat makan kecil kamu sering membayar di kasir setelah makan, bukan di meja. Di restoran yang lebih besar, panggil dan ucapkan ‘麻煩買單’.",
+    "Hidangan dimakan bersama. Pesan kira-kira satu hidangan per orang, ditambah sup atau nasi."
+   ],
+   "practice": [
+    "Peran: telepon restoran untuk reservasi tiga orang, sebutkan nama, nomor telepon, dan minta tempat di dekat jendela."
+   ]
+  },
+  {
+   "id": "luguan",
+   "icon": "🏨",
+   "title": "Check-in di hotel atau homestay",
+   "zh": "旅館入住",
+   "goal": "Check-in, menanyakan sarapan, jam check-out, dan password WiFi.",
+   "intro": "Di meja resepsionis, sore hari setelah perjalanan jauh.",
+   "dialogue": [
+    {
+     "who": "櫃檯",
+     "who_id": "Resepsionis",
+     "voice": "f",
+     "tw": "歡迎光臨！請問有訂房嗎？",
+     "cn": "欢迎光临！请问有订房吗？",
+     "py": "Huānyíng guānglín! Qǐngwèn yǒu dìngfáng ma?",
+     "id": "Selamat datang! Sudah reservasi kamar?"
+    },
+    {
+     "who": "旅客",
+     "who_id": "Tamu",
+     "voice": "m",
+     "tw": "有，我叫Budi，訂了兩個晚上。",
+     "cn": "有，我叫Budi，订了两个晚上。",
+     "py": "Yǒu, wǒ jiào Budi, dìng le liǎng ge wǎnshang.",
+     "id": "Sudah, aku Budi, memesan dua malam."
+    },
+    {
+     "who": "櫃檯",
+     "who_id": "Resepsionis",
+     "voice": "f",
+     "tw": "請給我你的護照。",
+     "cn": "请给我你的护照。",
+     "py": "Qǐng gěi wǒ nǐ de hùzhào.",
+     "id": "Tolong berikan paspormu."
+    },
+    {
+     "who": "旅客",
+     "who_id": "Tamu",
+     "voice": "m",
+     "tw": "在這裡。請問早餐有包含嗎？",
+     "cn": "在这里。请问早餐有包含吗？",
+     "py": "Zài zhèlǐ. Qǐngwèn zǎocān yǒu bāohán ma?",
+     "id": "Ini. Apakah sarapan sudah termasuk?"
+    },
+    {
+     "who": "櫃檯",
+     "who_id": "Resepsionis",
+     "voice": "f",
+     "tw": "有，早餐在一樓，早上七點到十點。",
+     "cn": "有，早餐在一楼，早上七点到十点。",
+     "py": "Yǒu, zǎocān zài yī lóu, zǎoshang qī diǎn dào shí diǎn.",
+     "id": "Ya, sarapan di lantai satu, jam 7 sampai 10 pagi."
+    },
+    {
+     "who": "旅客",
+     "who_id": "Tamu",
+     "voice": "m",
+     "tw": "好的。請問退房是幾點？",
+     "cn": "好的。请问退房是几点？",
+     "py": "Hǎo de. Qǐngwèn tuìfáng shì jǐ diǎn?",
+     "id": "Baik. Check-out jam berapa?"
+    },
+    {
+     "who": "櫃檯",
+     "who_id": "Resepsionis",
+     "voice": "f",
+     "tw": "中午十二點以前。這是你的房卡，房間在五樓，五零三號。",
+     "cn": "中午十二点以前。这是你的房卡，房间在五楼，五零三号。",
+     "py": "Zhōngwǔ shí'èr diǎn yǐqián. Zhè shì nǐ de fángkǎ, fángjiān zài wǔ lóu, wǔ líng sān hào.",
+     "id": "Sebelum jam 12 siang. Ini kartu kamarmu, kamarnya di lantai 5, nomor 503."
+    },
+    {
+     "who": "旅客",
+     "who_id": "Tamu",
+     "voice": "m",
+     "tw": "請問有WiFi嗎？密碼是什麼？",
+     "cn": "请问有WiFi吗？密码是什么？",
+     "py": "Qǐngwèn yǒu WiFi ma? Mìmǎ shì shénme?",
+     "id": "Apakah ada WiFi? Sandinya apa?"
+    },
+    {
+     "who": "櫃檯",
+     "who_id": "Resepsionis",
+     "voice": "f",
+     "tw": "有，密碼在房卡後面。祝你住得愉快！",
+     "cn": "有，密码在房卡后面。祝你住得愉快！",
+     "py": "Yǒu, mìmǎ zài fángkǎ hòumiàn. Zhù nǐ zhù de yúkuài!",
+     "id": "Ada, sandinya di belakang kartu kamar. Selamat menginap!"
+    }
+   ],
+   "phrases": [
+    {
+     "tw": "我有訂房",
+     "cn": "我有订房",
+     "py": "Wǒ yǒu dìngfáng",
+     "id": "Aku sudah reservasi",
+     "note": ""
+    },
+    {
+     "tw": "護照",
+     "cn": "护照",
+     "py": "Hùzhào",
+     "id": "Paspor",
+     "note": "Diminta saat check-in."
+    },
+    {
+     "tw": "早餐有包含嗎？",
+     "cn": "早餐有包含吗？",
+     "py": "Zǎocān yǒu bāohán ma?",
+     "id": "Apakah sarapan sudah termasuk?",
+     "note": ""
+    },
+    {
+     "tw": "退房時間",
+     "cn": "退房时间",
+     "py": "Tuìfáng shíjiān",
+     "id": "Jam check-out",
+     "note": ""
+    },
+    {
+     "tw": "房卡",
+     "cn": "房卡",
+     "py": "Fángkǎ",
+     "id": "Kartu kamar",
+     "note": ""
+    },
+    {
+     "tw": "WiFi密碼",
+     "cn": "WiFi密码",
+     "py": "WiFi mìmǎ",
+     "id": "Password WiFi",
+     "note": ""
+    },
+    {
+     "tw": "可以寄放行李嗎？",
+     "cn": "可以寄放行李吗？",
+     "py": "Kěyǐ jìfàng xíngli ma?",
+     "id": "Boleh menitipkan koper?",
+     "note": "Berguna jika kamu tiba sebelum jam check-in."
+    },
+    {
+     "tw": "祝你住得愉快",
+     "cn": "祝你住得愉快",
+     "py": "Zhù nǐ zhù de yúkuài",
+     "id": "Selamat menginap",
+     "note": ""
+    }
+   ],
+   "vs": [
+    {
+     "tw": "櫃檯",
+     "tw_py": "guìtái",
+     "cn": "前台",
+     "cn_py": "qiántái",
+     "id": "meja resepsionis",
+     "note": "",
+     "tw_cn": "柜台"
+    },
+    {
+     "tw": "網路",
+     "tw_py": "wǎnglù",
+     "cn": "网络",
+     "cn_py": "wǎngluò",
+     "id": "internet / jaringan",
+     "note": "Hanzi 路 (Taiwan) dan 络 (daratan) berbeda, bunyinya juga.",
+     "tw_cn": "网路"
+    }
+   ],
+   "sound": [
+    "網路 dibaca wǎnglù di Taiwan. Di daratan: 网络 wǎngluò.",
+    "Nomor kamar dibaca per angka: 五零三 wǔ líng sān."
+   ],
+   "culture": [
+    "民宿 (homestay) populer dan ramah. Pemilik sering merekomendasikan tempat makan dan transportasi.",
+    "Check-in biasanya sore hari. Jika tiba lebih awal, titip koper dulu (寄放行李).",
+    "Di banyak penginapan dan rumah, sepatu dilepas di pintu (脫鞋 tuōxié)."
+   ],
+   "practice": [
+    "Check-in: sebut namamu dan lama menginap, tanyakan sarapan, jam check-out, dan password WiFi."
+   ]
+  },
+  {
+   "id": "shouji",
+   "icon": "📱",
+   "title": "Beli SIM & urusan HP",
+   "zh": "手機與網路",
+   "goal": "Membeli SIM prabayar, bertanya fungsi paket, dan meminjam power bank.",
+   "intro": "Di toko operator seluler, hari pertama di Taiwan.",
+   "dialogue": [
+    {
+     "who": "店員",
+     "who_id": "Pegawai toko",
+     "voice": "f",
+     "tw": "你好，需要什麼服務？",
+     "cn": "你好，需要什么服务？",
+     "py": "Nǐ hǎo, xūyào shénme fúwù?",
+     "id": "Halo, butuh layanan apa?"
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "我想買一張預付卡，可以上網的。",
+     "cn": "我想买一张预付卡，可以上网的。",
+     "py": "Wǒ xiǎng mǎi yì zhāng yùfùkǎ, kěyǐ shàngwǎng de.",
+     "id": "Aku mau beli satu kartu prabayar yang bisa internet."
+    },
+    {
+     "who": "店員",
+     "who_id": "Pegawai toko",
+     "voice": "f",
+     "tw": "要幾天的？有三天、七天、三十天。",
+     "cn": "要几天的？有三天、七天、三十天。",
+     "py": "Yào jǐ tiān de? Yǒu sān tiān, qī tiān, sānshí tiān.",
+     "id": "Mau berapa hari? Ada 3 hari, 7 hari, dan 30 hari."
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "我要七天的。可以打電話嗎？",
+     "cn": "我要七天的。可以打电话吗？",
+     "py": "Wǒ yào qī tiān de. Kěyǐ dǎ diànhuà ma?",
+     "id": "Aku mau yang 7 hari. Bisa untuk telepon?"
+    },
+    {
+     "who": "店員",
+     "who_id": "Pegawai toko",
+     "voice": "f",
+     "tw": "只能上網，不能打電話。不過你可以用LINE打電話。",
+     "cn": "只能上网，不能打电话。不过你可以用LINE打电话。",
+     "py": "Zhǐ néng shàngwǎng, bù néng dǎ diànhuà. Búguò nǐ kěyǐ yòng LINE dǎ diànhuà.",
+     "id": "Hanya internet, tidak bisa telepon biasa. Tapi kamu bisa telepon lewat LINE."
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "好。需要護照嗎？",
+     "cn": "好。需要护照吗？",
+     "py": "Hǎo. Xūyào hùzhào ma?",
+     "id": "Oke. Perlu paspor?"
+    },
+    {
+     "who": "店員",
+     "who_id": "Pegawai toko",
+     "voice": "f",
+     "tw": "要，請給我護照。我幫你設定好了，手機請重新開機。",
+     "cn": "要，请给我护照。我帮你设定好了，手机请重新开机。",
+     "py": "Yào, qǐng gěi wǒ hùzhào. Wǒ bāng nǐ shèdìng hǎo le, shǒujī qǐng chóngxīn kāijī.",
+     "id": "Perlu, tolong berikan paspor. Sudah kuatur, tolong HP-nya di-restart."
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "m",
+     "tw": "另外，請問有行動電源嗎？我的手機快沒電了。",
+     "cn": "另外，请问有行动电源吗？我的手机快没电了。",
+     "py": "Lìngwài, qǐngwèn yǒu xíngdòng diànyuán ma? Wǒ de shǒujī kuài méi diàn le.",
+     "id": "Satu lagi, ada power bank? Baterai HP-ku hampir habis."
+    },
+    {
+     "who": "店員",
+     "who_id": "Pegawai toko",
+     "voice": "f",
+     "tw": "有，可以租，也可以在這裡充電。",
+     "cn": "有，可以租，也可以在这里充电。",
+     "py": "Yǒu, kěyǐ zū, yě kěyǐ zài zhèlǐ chōngdiàn.",
+     "id": "Ada, bisa disewa, atau mengisi daya di sini."
+    }
+   ],
+   "phrases": [
+    {
+     "tw": "預付卡",
+     "cn": "预付卡",
+     "py": "Yùfùkǎ",
+     "id": "Kartu SIM prabayar",
+     "note": "Turis bisa membelinya dengan paspor."
+    },
+    {
+     "tw": "上網",
+     "cn": "上网",
+     "py": "Shàngwǎng",
+     "id": "Pakai internet",
+     "note": "Paket turis sering hanya data."
+    },
+    {
+     "tw": "我要儲值",
+     "cn": "我要储值",
+     "py": "Wǒ yào chǔzhí",
+     "id": "Aku mau isi pulsa / saldo",
+     "note": ""
+    },
+    {
+     "tw": "設定",
+     "cn": "设定",
+     "py": "Shèdìng",
+     "id": "Mengatur (pengaturan)",
+     "note": "Pegawai akan mengatur SIM-mu."
+    },
+    {
+     "tw": "另外",
+     "cn": "另外",
+     "py": "Lìngwài",
+     "id": "Selain itu / satu lagi",
+     "note": "Kata sambung sopan untuk menambah permintaan."
+    },
+    {
+     "tw": "手機快沒電了",
+     "cn": "手机快没电了",
+     "py": "Shǒujī kuài méi diàn le",
+     "id": "Baterai HP hampir habis",
+     "note": "快……了 = hampir ……"
+    },
+    {
+     "tw": "行動電源",
+     "cn": "行动电源",
+     "py": "Xíngdòng diànyuán",
+     "id": "Power bank",
+     "note": ""
+    },
+    {
+     "tw": "重新開機",
+     "cn": "重新开机",
+     "py": "Chóngxīn kāijī",
+     "id": "Nyalakan ulang (restart)",
+     "note": "Diminta setelah SIM dipasang."
+    },
+    {
+     "tw": "可以借我充電嗎？",
+     "cn": "可以借我充电吗？",
+     "py": "Kěyǐ jiè wǒ chōngdiàn ma?",
+     "id": "Boleh pinjam untuk mengisi daya?",
+     "note": "Tanyakan dengan sopan di toko atau kafe."
+    }
+   ],
+   "vs": [
+    {
+     "tw": "行動電源",
+     "tw_py": "xíngdòng diànyuán",
+     "cn": "充电宝",
+     "cn_py": "chōngdiànbǎo",
+     "id": "power bank",
+     "note": "",
+     "tw_cn": "行动电源"
+    },
+    {
+     "tw": "儲值",
+     "tw_py": "chǔzhí",
+     "cn": "充值",
+     "cn_py": "chōngzhí",
+     "id": "isi saldo",
+     "note": "",
+     "tw_cn": "储值"
+    },
+    {
+     "tw": "訊息",
+     "tw_py": "xùnxí",
+     "cn": "信息",
+     "cn_py": "xìnxī",
+     "id": "pesan / informasi",
+     "note": "",
+     "tw_cn": "讯息"
+    },
+    {
+     "tw": "影片",
+     "tw_py": "yǐngpiàn",
+     "cn": "视频",
+     "cn_py": "shìpín",
+     "id": "video",
+     "note": ""
+    }
+   ],
+   "sound": [
+    "訊息 dibaca xùnxí di Taiwan (daratan: xìnxī). Beberapa kata teknologi punya bacaan khas Taiwan.",
+    "手機沒電了 = baterai habis; 快……了 = hampir ……."
+   ],
+   "culture": [
+    "Turis bisa membeli SIM prabayar di bandara atau toko operator dengan paspor. eSIM juga umum.",
+    "Banyak kafe, restoran, dan minimarket menyediakan WiFi. Tanyakan ‘WiFi密碼是什麼？’",
+    "Orang Taiwan biasanya senang membantu. Kalau perlu mengisi daya, tanyakan dengan sopan."
+   ],
+   "practice": [
+    "Di toko operator: beli SIM 7 hari, tanyakan apakah bisa telepon, dan minta power bank."
+   ]
+  },
+  {
+   "id": "qingke",
+   "icon": "🧾",
+   "title": "Traktir & bayar bersama",
+   "zh": "請客與付錢",
+   "goal": "Mentraktir atau menolak ditraktir dengan sopan, lalu membayar dengan dompet digital.",
+   "intro": "Dua teman selesai makan dan menuju kasir.",
+   "dialogue": [
+    {
+     "who": "小美",
+     "who_id": "Teman",
+     "voice": "f",
+     "tw": "今天我請客！",
+     "cn": "今天我请客！",
+     "py": "Jīntiān wǒ qǐngkè!",
+     "id": "Hari ini aku yang traktir!"
+    },
+    {
+     "who": "阿明",
+     "who_id": "Teman",
+     "voice": "m",
+     "tw": "不行不行，我們各付各的吧。",
+     "cn": "不行不行，我们各付各的吧。",
+     "py": "Bù xíng bù xíng, wǒmen gè fù gè de ba.",
+     "id": "Jangan jangan, bayar masing-masing saja."
+    },
+    {
+     "who": "小美",
+     "who_id": "Teman",
+     "voice": "f",
+     "tw": "你上次幫了我很多忙，這次讓我請。",
+     "cn": "你上次帮了我很多忙，这次让我请。",
+     "py": "Nǐ shàngcì bāng le wǒ hěn duō máng, zhècì ràng wǒ qǐng.",
+     "id": "Kemarin kamu banyak membantuku, kali ini biar aku yang traktir."
+    },
+    {
+     "who": "阿明",
+     "who_id": "Teman",
+     "voice": "m",
+     "tw": "那好吧，謝謝你！下次換我請。",
+     "cn": "那好吧，谢谢你！下次换我请。",
+     "py": "Nà hǎo ba, xièxie nǐ! Xiàcì huàn wǒ qǐng.",
+     "id": "Baiklah, terima kasih! Lain kali giliranku."
+    },
+    {
+     "who": "小美",
+     "who_id": "Teman",
+     "voice": "f",
+     "tw": "老闆，麻煩買單。",
+     "cn": "老板，麻烦买单。",
+     "py": "Lǎobǎn, máfan mǎidān.",
+     "id": "Pak, tolong bill-nya."
+    },
+    {
+     "who": "店員",
+     "who_id": "Kasir",
+     "voice": "m",
+     "tw": "一共四百八十元。",
+     "cn": "一共四百八十元。",
+     "py": "Yígòng sì bǎi bāshí yuán.",
+     "id": "Totalnya 480."
+    },
+    {
+     "who": "小美",
+     "who_id": "Teman",
+     "voice": "f",
+     "tw": "我用LINE Pay，可以嗎？",
+     "cn": "我用LINE Pay，可以吗？",
+     "py": "Wǒ yòng LINE Pay, kěyǐ ma?",
+     "id": "Aku bayar pakai LINE Pay, boleh?"
+    },
+    {
+     "who": "店員",
+     "who_id": "Kasir",
+     "voice": "m",
+     "tw": "可以，請掃這裡。",
+     "cn": "可以，请扫这里。",
+     "py": "Kěyǐ, qǐng sǎo zhèlǐ.",
+     "id": "Boleh, silakan scan di sini."
+    },
+    {
+     "who": "阿明",
+     "who_id": "Teman",
+     "voice": "m",
+     "tw": "謝謝你請客！",
+     "cn": "谢谢你请客！",
+     "py": "Xièxie nǐ qǐngkè!",
+     "id": "Terima kasih sudah mentraktir!"
+    },
+    {
+     "who": "小美",
+     "who_id": "Teman",
+     "voice": "f",
+     "tw": "不會啦，下次換你喔！",
+     "cn": "不会啦，下次换你喔！",
+     "py": "Bú huì la, xiàcì huàn nǐ o!",
+     "id": "Sama-sama, lain kali giliranmu ya!"
+    }
+   ],
+   "phrases": [
+    {
+     "tw": "我請客",
+     "cn": "我请客",
+     "py": "Wǒ qǐngkè",
+     "id": "Aku yang traktir",
+     "note": ""
+    },
+    {
+     "tw": "這次讓我請",
+     "cn": "这次让我请",
+     "py": "Zhècì ràng wǒ qǐng",
+     "id": "Kali ini biar aku yang traktir",
+     "note": ""
+    },
+    {
+     "tw": "各付各的",
+     "cn": "各付各的",
+     "py": "Gè fù gè de",
+     "id": "Bayar masing-masing",
+     "note": "Cara sopan membagi tagihan."
+    },
+    {
+     "tw": "下次換我請",
+     "cn": "下次换我请",
+     "py": "Xiàcì huàn wǒ qǐng",
+     "id": "Lain kali giliranku",
+     "note": "Janji balas traktir yang sangat umum."
+    },
+    {
+     "tw": "讓你破費了",
+     "cn": "让你破费了",
+     "py": "Ràng nǐ pòfèi le",
+     "id": "Maaf, jadi merepotkan (mengeluarkan uang)",
+     "note": "Ungkapan sopan setelah ditraktir."
+    },
+    {
+     "tw": "我用LINE Pay",
+     "cn": "我用LINE Pay",
+     "py": "Wǒ yòng LINE Pay",
+     "id": "Aku bayar pakai LINE Pay",
+     "note": "Dompet digital yang banyak dipakai di Taiwan."
+    },
+    {
+     "tw": "不會啦",
+     "cn": "不会啦",
+     "py": "Bú huì la",
+     "id": "Sama-sama, nggak apa-apa kok",
+     "note": "‘啦’ membuat nadanya santai."
+    }
+   ],
+   "vs": [
+    {
+     "tw": "行動支付",
+     "tw_py": "xíngdòng zhīfù",
+     "cn": "移动支付",
+     "cn_py": "yídòng zhīfù",
+     "id": "pembayaran lewat HP",
+     "note": "",
+     "tw_cn": "行动支付"
+    }
+   ],
+   "sound": [
+    "‘不會啦 bú huì la’: ‘啦’ membuat nada santai. Artinya ‘nggak apa-apa kok’.",
+    "‘下次換你喔’: ‘喔 o’ jatuh ringan, nada akrab antarteman."
+   ],
+   "culture": [
+    "Bergantian mentraktir (輪流請客) itu hal biasa antarteman. Berebut membayar di kasir adalah tanda sopan, bukan pertengkaran.",
+    "Pembayaran lewat tunai, kartu, 悠遊卡, dan dompet digital seperti LINE Pay sama-sama umum."
+   ],
+   "practice": [
+    "Peran: kamu ingin mentraktir tapi temanmu menolak. Tawarkan dua alasan, lalu bayar dengan dompet digital."
+   ]
+  }
+ ]
+}
