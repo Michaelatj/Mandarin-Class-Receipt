@@ -178,8 +178,15 @@ def lobby():
     allowed = _allowed_levels(user)
     cards = [{"level": lv, "name": LEVELS[lv]["name"], "zh": LEVELS[lv]["zh"], "intro": LEVELS[lv]["intro"],
               "open": lv in allowed, "words": len(_entries(lv))} for lv in sorted(LEVELS)]
+    shared = 0                                    # slide decks the teacher shared with this student
+    if user.role == "student":
+        try:
+            from ..services.slides_share import shared_decks
+            shared = len(shared_decks(user))
+        except Exception:
+            db.session.rollback()
     resp = make_response(render_template("hsk/lobby.html", home=_home(user), cards=cards,
-                                         any_open=bool(allowed)))
+                                         any_open=bool(allowed), slides_shared=shared))
     resp.headers["Cache-Control"] = "no-store"
     return resp
 

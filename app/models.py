@@ -446,3 +446,27 @@ class GameSetGames(db.Model):
 
     set_id = db.Column(db.Integer, primary_key=True)          # not a foreign key, same as GameSetPlay
     games  = db.Column(db.JSON, nullable=False, default=list)
+
+
+class SlideShare(db.Model):
+    """How a slide deck is shared with students: who may open it and what they may see. One row per deck.
+    Students open it on their own (/slides/<id>/view); the data they get is filtered on the server according to
+    these switches, so hidden pinyin, meanings and answers are never sent to their browser."""
+    __tablename__ = "slide_share"
+
+    deck_id       = db.Column(db.Integer, primary_key=True)          # not a foreign key, same style as the game tables
+    assign_all    = db.Column(db.Boolean, default=False)
+    show_pinyin   = db.Column(db.Boolean, default=True)
+    show_meaning  = db.Column(db.Boolean, default=True)
+    show_answers  = db.Column(db.Boolean, default=False)            # answers stay hidden until the teacher opens them
+    updated_at    = db.Column(db.DateTime, default=datetime.utcnow)
+
+
+class SlideShareStudent(db.Model):
+    """A student a slide deck was shared with (used when the deck is not shared with everyone)."""
+    __tablename__ = "slide_share_student"
+    __table_args__ = (db.UniqueConstraint("deck_id", "student_id", name="uq_slide_share_student"),)
+
+    id         = db.Column(db.Integer, primary_key=True)
+    deck_id    = db.Column(db.Integer, nullable=False, index=True)
+    student_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False, index=True)

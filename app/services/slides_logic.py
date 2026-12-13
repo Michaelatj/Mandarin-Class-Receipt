@@ -268,3 +268,104 @@ def summary(slides):
     for s in slides or []:
         counts[s.get("type")] = counts.get(s.get("type"), 0) + 1
     return counts
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# What a student gets. The teacher can switch pinyin, Indonesian meanings and answers off. This is done HERE, on the
+# server, by removing the data, so a student cannot read it by opening the browser's developer tools.
+# ---------------------------------------------------------------------------------------------------------------
+import copy
+import random
+
+
+def _scramble(items, rnd):
+    """A shuffled copy that is never in the original order."""
+    items = list(items)
+    if len(items) < 2:
+        return items
+    for _ in range(12):
+        out = items[:]
+        rnd.shuffle(out)
+        if out != items:
+            return out
+    return items[1:] + items[:1]
+
+
+def _drop(items, *keys):
+    for it in items:
+        for k in keys:
+            it.pop(k, None)
+
+
+def for_student(slides, pinyin=True, meaning=True, answers=False, seed=0):
+    """Return a copy of the slides with everything the teacher switched off removed."""
+    out = []
+    for n, s in enumerate(copy.deepcopy(slides or [])):
+        kind = s.get("type")
+        rnd = random.Random(f"{seed}-{n}")
+        if not pinyin:
+            s.pop("titlePinyin", None)
+
+        if kind == "title":
+            if not pinyin:
+                s.pop("pinyin", None)
+
+        elif kind == "vocab":
+            if not pinyin: _drop(s.get("items", []), "pinyin")
+            if not meaning: _drop(s.get("items", []), "id")
+
+        elif kind in ("material", "pattern"):
+            groups = [p.get("examples", []) for p in s.get("points", [])] if kind == "material" else [s.get("examples", [])]
+            for g in groups:
+                if not pinyin: _drop(g, "pinyin")
+                if not meaning: _drop(g, "id")
+
+        elif kind == "conversation":
+            if not pinyin: _drop(s.get("lines", []), "pinyin")
+            if not meaning: _drop(s.get("lines", []), "id")
+
+        elif kind == "story":
+            if not pinyin: _drop(s.get("paragraphs", []), "pinyin")
+            if not meaning: _drop(s.get("paragraphs", []), "id")
+
+        elif kind == "question":
+            if not pinyin:
+                # decks made before pinyin had its own field wrote it inside the text: "饭馆 (fànguǎn)"
+                s["question"] = split_pinyin(s.get("question", ""))[0]
+                s["options"] = [split_pinyin(o)[0] for o in s.get("options", [])]
+                s["answers"] = [split_pinyin(a)[0] for a in s.get("answers", [])]
+                s.pop("questionPinyin", None); s.pop("optionsPinyin", None)
+            if not meaning:
+                s.pop("questionMeaning", None); s.pop("optionsMeaning", None)
+            if not answers:
+                s.pop("answers", None); s.pop("explanation", None)
+
+        elif kind == "fill":
+            if not answers:
+                _drop(s.get("items", []), "answer", "pinyin", "id")        # the full sentence's pinyin/meaning give it away
+            else:
+                if not pinyin: _drop(s.get("items", []), "pinyin")
+                if not meaning: _drop(s.get("items", []), "id")
+
+        elif kind == "reorder":
+            for i, it in enumerate(s.get("items", [])):
+                if not answers:
+                    it["chunks"] = _scramble(it.get("chunks", []), random.Random(f"{seed}-{n}-{i}"))
+                    it["scrambled"] = True                                   # the page must not shuffle again
+                    for k in ("zh", "pinyin", "id"):
+                        it.pop(k, None)
+                else:
+                    if not pinyin: it.pop("pinyin", None)
+                    if not meaning: it.pop("id", None)
+
+        elif kind == "match":
+            pairs = s.get("pairs", [])
+            if not answers:
+                right = [p.get("id", "") for p in pairs]
+                s["left"] = [{"zh": p.get("zh", ""), **({"pinyin": p["pinyin"]} if pinyin and p.get("pinyin") else {})} for p in pairs]
+                s["right"] = _scramble(right, rnd)
+                s.pop("pairs", None)                                         # no list that pairs a word with its meaning
+            elif not pinyin:
+                _drop(pairs, "pinyin")
+        out.append(s)
+    return out

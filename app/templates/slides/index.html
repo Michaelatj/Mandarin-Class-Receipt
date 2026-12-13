@@ -1,48 +1,92 @@
 {% extends "quiz/layout.html" %}
 {% block title %}Slides{% endblock %}
 {% block qz_title %}Slides{% endblock %}
-{% block head_extra %}{{ super() }}<link rel="stylesheet" href="{{ url_for('static', filename='css/slides.css') + '?v=1' }}">{% endblock %}
+{% block head_extra %}{{ super() }}<link rel="stylesheet" href="{{ url_for('static', filename='css/slides.css') + '?v=2' }}">{% endblock %}
 {% block qz_attrs %}data-page="slides-index"{% endblock %}
 
 {% block qz_body %}
 <div class="qz-head">
   <div>
     <h1 class="qz-h1">Slides</h1>
-    <p class="qz-sub">Make lesson slides with a chatbot, then present them on screen share. Only you control them, students just watch.</p>
+    {% if teacher %}
+    <p class="qz-sub">Make lesson slides with a chatbot. Present them on screen share, or share them with students so they can practice on their own.</p>
+    {% else %}
+    <p class="qz-sub">Slides your teacher shared with you. Open them anytime and practice at your own pace.</p>
+    {% endif %}
   </div>
-  <a class="btn qz-btn-gold qz-btn-sm" href="{{ url_for('slides.new') }}">New slides</a>
+  {% if teacher %}<a class="btn qz-btn-gold qz-btn-sm" href="{{ url_for('slides.new') }}">New slides</a>{% endif %}
 </div>
 
 <div class="card">
   {% if decks %}
     {% for d in decks %}
     {% set c = summary(d.slides) %}
-    <div class="qz-item" data-deck="{{ d.id }}">
-      <div class="qz-item-main">
-        <div class="qz-item-title" data-no-i18n>{{ d.title }}</div>
-        {% if d.description %}<div class="qz-item-desc" data-no-i18n>{{ d.description }}</div>{% endif %}
-        <div class="qz-meta">
-          <span>{{ d.slides|length }} slide{{ '' if d.slides|length == 1 else 's' }}</span>
-          {% if c.get('conversation') %}<span>💬 {{ c.get('conversation') }}</span>{% endif %}
-          {% if c.get('material') or c.get('vocab') or c.get('pattern') %}<span>📚 {{ (c.get('material', 0) + c.get('vocab', 0) + c.get('pattern', 0)) }}</span>{% endif %}
-          {% if c.get('story') or c.get('question') %}<span>📖 {{ (c.get('story', 0) + c.get('question', 0)) }}</span>{% endif %}
-          {% if c.get('fill') or c.get('reorder') or c.get('match') %}<span>✏️ {{ (c.get('fill', 0) + c.get('reorder', 0) + c.get('match', 0)) }}</span>{% endif %}
+    <div class="sl-deck" data-deck="{{ d.id }}">
+      <div class="qz-item">
+        <div class="qz-item-main">
+          <div class="qz-item-title" data-no-i18n>{{ d.title }}</div>
+          {% if d.description %}<div class="qz-item-desc" data-no-i18n>{{ d.description }}</div>{% endif %}
+          <div class="qz-meta">
+            <span>{{ d.slides|length }} slide{{ '' if d.slides|length == 1 else 's' }}</span>
+            {% if c.get('conversation') %}<span>💬 {{ c.get('conversation') }}</span>{% endif %}
+            {% if c.get('material') or c.get('vocab') or c.get('pattern') %}<span>📚 {{ (c.get('material', 0) + c.get('vocab', 0) + c.get('pattern', 0)) }}</span>{% endif %}
+            {% if c.get('story') or c.get('question') %}<span>📖 {{ (c.get('story', 0) + c.get('question', 0)) }}</span>{% endif %}
+            {% if c.get('fill') or c.get('reorder') or c.get('match') %}<span>✏️ {{ (c.get('fill', 0) + c.get('reorder', 0) + c.get('match', 0)) }}</span>{% endif %}
+            {% if teacher %}
+              {% set sh = shares.get(d.id) %}
+              {% set n = picked.get(d.id, [])|length %}
+              {% if sh and sh.assign_all %}<span class="sl-chip">🔗 shared with all students</span>
+              {% elif sh and n %}<span class="sl-chip">🔗 shared with {{ n }} student{{ '' if n == 1 else 's' }}</span>{% endif %}
+            {% endif %}
+          </div>
+        </div>
+        <div class="qz-item-actions">
+          {% if teacher %}
+            <a class="btn qz-btn-gold qz-btn-sm" href="{{ url_for('slides.present', deck_id=d.id) }}">Present</a>
+            <button type="button" class="btn bgh qz-btn-sm sl-share-btn">Share</button>
+            <button type="button" class="btn bgh qz-btn-sm sl-del" data-url="{{ url_for('slides.api_delete', deck_id=d.id) }}">Delete</button>
+          {% else %}
+            <a class="btn qz-btn-gold qz-btn-sm" href="{{ url_for('slides.view', deck_id=d.id) }}">Open</a>
+          {% endif %}
         </div>
       </div>
-      <div class="qz-item-actions">
-        <a class="btn qz-btn-gold qz-btn-sm" href="{{ url_for('slides.present', deck_id=d.id) }}">Present</a>
-        <button type="button" class="btn bgh qz-btn-sm sl-del" data-url="{{ url_for('slides.api_delete', deck_id=d.id) }}">Delete</button>
+
+      {% if teacher %}
+      {% set sh = shares.get(d.id) %}
+      {% set ids = picked.get(d.id, []) %}
+      <div class="sl-share" hidden data-url="{{ url_for('slides.api_share', deck_id=d.id) }}">
+        <label class="qz-student" style="margin-bottom:8px"><input type="checkbox" class="sl-all" {% if sh and sh.assign_all %}checked{% endif %}><span>All students</span></label>
+        <div class="sl-pick" {% if sh and sh.assign_all %}hidden{% endif %}>
+          {% if students %}
+          <div class="qz-students">
+            {% for st in students %}<label class="qz-student"><input type="checkbox" class="sl-stu" value="{{ st.id }}" {% if st.id in ids %}checked{% endif %}><span data-no-i18n>{{ st.name() }}</span></label>{% endfor %}
+          </div>
+          {% else %}<p class="qz-hint-text">No students have registered yet.</p>{% endif %}
+        </div>
+
+        <div class="sl-opts">
+          <b>What students can see</b>
+          <label class="qz-student"><input type="checkbox" class="sl-opt-py" {% if not sh or sh.show_pinyin %}checked{% endif %}><span>Pinyin</span></label>
+          <label class="qz-student"><input type="checkbox" class="sl-opt-mean" {% if not sh or sh.show_meaning %}checked{% endif %}><span>Indonesian meanings (Arti)</span></label>
+          <label class="qz-student"><input type="checkbox" class="sl-opt-ans" {% if sh and sh.show_answers %}checked{% endif %}><span>Answers (questions, fill the blank, reorder, matching)</span></label>
+          <p class="qz-hint-text">Anything you switch off is removed before the slides reach the student, so it cannot be found by looking at the page. You can open the answers later: students who already have the slides get a notification.</p>
+        </div>
+        <div class="qz-actions-row">
+          <button type="button" class="btn qz-btn-gold qz-btn-sm sl-share-save">Save and notify new students</button>
+          <a class="btn bgh qz-btn-sm" href="{{ url_for('slides.view', deck_id=d.id) }}">👁 Preview as student</a>
+        </div>
       </div>
+      {% endif %}
     </div>
     {% endfor %}
   {% else %}
     <div class="empty-state">
       <div class="empty-icon">🎞️</div>
       <div class="empty-title">No slides yet</div>
-      <div class="empty-sub">Create your first slides from a chatbot's reply.</div>
+      <div class="empty-sub">{% if teacher %}Create your first slides from a chatbot's reply.{% else %}When your teacher shares slides with you, they show up here.{% endif %}</div>
     </div>
   {% endif %}
 </div>
 {% endblock %}
 
-{% block page_scripts %}<script src="{{ url_for('static', filename='js/slides-teacher.js') + '?v=2' }}"></script>{% endblock %}
+{% block page_scripts %}<script src="{{ url_for('static', filename='js/slides-teacher.js') + '?v=3' }}"></script>{% endblock %}

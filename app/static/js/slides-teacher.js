@@ -182,7 +182,7 @@ TEACHING MATERIAL:
         btn.disabled = true;
         try {
           const res = await post(btn.dataset.url);
-          if (res.ok) { btn.closest('.qz-item').remove(); showToast('Deleted'); if (!document.querySelector('.qz-item')) location.reload(); return; }
+          if (res.ok) { btn.closest('.sl-deck').remove(); showToast('Deleted'); if (!document.querySelector('.sl-deck')) location.reload(); return; }
           showToast(res.data.msg || 'Something went wrong', 'err');
         } catch (e) {
           showToast('Network error. Please try again.', 'err');
@@ -192,6 +192,38 @@ TEACHING MATERIAL:
     });
   }
 
+  /* ------------------------------------------------------------------
+     Slides list: share with students
+     ------------------------------------------------------------------ */
+  function initShare() {
+    document.querySelectorAll('.sl-share-btn').forEach((btn) => {
+      btn.addEventListener('click', () => { const p = btn.closest('.sl-deck').querySelector('.sl-share'); p.hidden = !p.hidden; });
+    });
+    document.querySelectorAll('.sl-share').forEach((panel) => {
+      panel.querySelector('.sl-all').addEventListener('change', (e) => { panel.querySelector('.sl-pick').hidden = e.target.checked; });
+      panel.querySelector('.sl-share-save').addEventListener('click', async (e) => {
+        const btn = e.currentTarget; btn.disabled = true;
+        const body = {
+          assign_all: panel.querySelector('.sl-all').checked,
+          student_ids: [...panel.querySelectorAll('.sl-stu:checked')].map((i) => +i.value),
+          show_pinyin: panel.querySelector('.sl-opt-py').checked,
+          show_meaning: panel.querySelector('.sl-opt-mean').checked,
+          show_answers: panel.querySelector('.sl-opt-ans').checked,
+        };
+        try {
+          const res = await post(panel.dataset.url, body);
+          if (res.ok) {
+            showToast(res.data.told ? 'Saved. ' + res.data.told + ' student' + (res.data.told === 1 ? '' : 's') + ' notified' : 'Saved');
+            setTimeout(() => location.reload(), 900);
+            return;
+          }
+          showToast(res.data.msg || 'Something went wrong', 'err');
+        } catch (err) { showToast('Network error. Please try again.', 'err'); }
+        btn.disabled = false;
+      });
+    });
+  }
+
   if (page === 'slides-new') initNew();
-  if (page === 'slides-index') initIndex();
+  if (page === 'slides-index') { initIndex(); initShare(); }
 })();

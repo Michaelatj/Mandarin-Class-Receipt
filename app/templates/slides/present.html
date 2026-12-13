@@ -27,8 +27,8 @@
   <button type="button" class="hud-btn" id="b-prev" title="Previous (←)">◀</button>
   <button type="button" class="hud-btn" id="b-next" title="Next (→ or Space)">▶</button>
   <button type="button" class="hud-btn" id="b-all" title="Show everything on this slide (A)">Show all</button>
-  <button type="button" class="hud-btn" id="b-py" title="Pinyin on/off (P)">Pinyin</button>
-  <button type="button" class="hud-btn" id="b-mean" title="Indonesian meaning on/off (M)">Arti</button>
+  {% if not student or cfg.pinyin %}<button type="button" class="hud-btn" id="b-py" title="Pinyin on/off (P)">Pinyin</button>{% endif %}
+  {% if not student or cfg.mean %}<button type="button" class="hud-btn" id="b-mean" title="Indonesian meaning on/off (M)">Arti</button>{% endif %}
   <button type="button" class="hud-btn" id="b-sound" title="Read aloud (S)">🔊</button>
   <button type="button" class="hud-btn" id="b-ov" title="All slides (O)">☰</button>
   <button type="button" class="hud-btn" id="b-theme" title="Light / dark (T)">🌓</button>
@@ -58,8 +58,9 @@
   </div>
 </section>
 
-<script id="deck-data" type="application/json">{{ deck.slides|tojson }}</script>
+<script id="deck-config" type="application/json">{{ cfg|tojson }}</script>
+<script id="deck-data" type="application/json">{{ slides|tojson }}</script>
 <script src="{{ url_for('static', filename='js/audio-kit.js') }}?v=5"></script>
-<script src="{{ url_for('static', filename='js/slides-present.js') + '?v=3' }}"></script>
+<script src="{{ url_for('static', filename='js/slides-present.js') + '?v=4' }}"></script>
 </body>
 </html>

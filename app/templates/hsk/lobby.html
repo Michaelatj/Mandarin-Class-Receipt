@@ -34,6 +34,12 @@
   </div>
   {% endif %}
   {% endfor %}
+  {% if slides_shared %}<a class="card hk-course" href="{{ url_for('slides.index') }}">
+    <span class="hk-course-badge">🎞️ Slides</span>
+    <span class="hk-course-zh" lang="zh">课件</span>
+    <span class="hk-course-intro">Slides your teacher shared with you. Practice at your own pace.</span>
+    <span class="hk-course-foot"><span>{{ slides_shared }} deck{{ '' if slides_shared == 1 else 's' }}</span><span class="hk-course-go">Open</span></span>
+  </a>{% endif %}
 </div>
 {% if not any_open %}
 <p class="qz-hint-text hk-foot">Nothing is unlocked for your account yet.</p>
