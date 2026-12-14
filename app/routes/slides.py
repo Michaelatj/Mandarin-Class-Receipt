@@ -1,8 +1,11 @@
 """
-routes/slides.py - slide decks the teacher presents on screen share.
+routes/slides.py - slide decks.
 
-The teacher pastes the JSON a chatbot made from her lesson, then opens the presenter and drives it with the
-keyboard. Students only watch the shared screen, so there is no student page and nothing to sync.
+The teacher pastes the JSON a chatbot made from her lesson and can
+  - present it on screen share (/slides/<id>/present, only she controls it), and
+  - share it with students (/slides/<id>/view). A student opens it on her own phone or laptop. What she sees depends on
+    three switches of the teacher: pinyin, Indonesian meanings and answers. The data is filtered on the SERVER
+    (services/slides_logic.for_student), so a switched-off answer is never sent to the student's browser.
 """
 import logging
 from functools import wraps
@@ -11,8 +14,9 @@ from flask import (Blueprint, render_template, redirect, url_for, request,
                    session, jsonify, abort)
 
 from .. import db
-from ..models import User, SlideDeck
+from ..models import User, SlideDeck, SlideShare, SlideShareStudent
 from ..services import slides_logic as sl
+from ..services import slides_share as share
 
 logger = logging.getLogger(__name__)
 slides_bp = Blueprint("slides", __name__)
@@ -26,18 +30,19 @@ def _shell_user():
     return {"shell_user": db.session.get(User, uid) if uid else None}
 
 
-def teacher_only(fn):
-    @wraps(fn)
-    def wrapper(*args, **kwargs):
-        uid = session.get("user_id")
-        user = db.session.get(User, uid) if uid else None
-        api = request.path.startswith("/slides/api/")
-        if not user:
-            return (jsonify(ok=False, msg="Please log in again."), 401) if api else redirect(url_for("auth.login"))
-        if user.role != "teacher":
-            return (jsonify(ok=False, msg="You are not allowed to do that."), 403) if api else redirect(url_for("student.dashboard"))
-        return fn(user, *args, **kwargs)
-    return wrapper
+def guard(api=False, teacher=False):
+    def decorator(fn):
+        @wraps(fn)
+        def wrapper(*args, **kwargs):
+            uid = session.get("user_id")
+            user = db.session.get(User, uid) if uid else None
+            if not user:
+                return (jsonify(ok=False, msg="Please log in again."), 401) if api else redirect(url_for("auth.login"))
+            if teacher and user.role != "teacher":
+                return (jsonify(ok=False, msg="You are not allowed to do that."), 403) if api else redirect(url_for("slides.index"))
+            return fn(user, *args, **kwargs)
+        return wrapper
+    return decorator
 
 
 def _own_deck(user, deck_id):
@@ -45,22 +50,33 @@ def _own_deck(user, deck_id):
     return deck if deck and deck.teacher_id == user.id else None
 
 
+def _students():
+    return User.query.filter(User.role == "student", User.managed_by.is_(None)).order_by(User.id).all()
+
+
 @slides_bp.route("/slides")
-@teacher_only
+@guard()
 def index(user):
+    if user.role != "teacher":                                     # a student sees the decks shared with her
+        return render_template("slides/index.html", home=url_for("student.dashboard"), active_nav="slides",
+                               teacher=False, decks=share.shared_decks(user), summary=sl.summary)
     decks = SlideDeck.query.filter_by(teacher_id=user.id).order_by(SlideDeck.created_at.desc()).all()
-    return render_template("slides/index.html", home=url_for("teacher.dashboard"), active_nav="slides",
-                           decks=decks, summary=sl.summary)
+    shares = {s.deck_id: s for s in SlideShare.query.filter(SlideShare.deck_id.in_([d.id for d in decks] or [-1])).all()}
+    picked = {}
+    for r in SlideShareStudent.query.filter(SlideShareStudent.deck_id.in_(list(shares) or [-1])).all():
+        picked.setdefault(r.deck_id, set()).add(r.student_id)
+    return render_template("slides/index.html", home=url_for("teacher.dashboard"), active_nav="slides", teacher=True,
+                           decks=decks, summary=sl.summary, shares=shares, picked=picked, students=_students())
 
 
 @slides_bp.route("/slides/new")
-@teacher_only
+@guard(teacher=True)
 def new(user):
     return render_template("slides/new.html", home=url_for("slides.index"), active_nav="slides")
 
 
 @slides_bp.route("/slides/api/create", methods=["POST"])
-@teacher_only
+@guard(api=True, teacher=True)
 def api_create(user):
     if (request.content_length or 0) > MAX_PAYLOAD_BYTES:
         return jsonify(ok=False, msg="That deck is too large."), 413
@@ -76,21 +92,93 @@ def api_create(user):
 
 
 @slides_bp.route("/slides/<int:deck_id>/present")
-@teacher_only
+@guard(teacher=True)
 def present(user, deck_id):
     deck = _own_deck(user, deck_id)
     if not deck:
         abort(404)
-    resp = render_template("slides/present.html", deck=deck, back=url_for("slides.index"))
+    resp = render_template("slides/present.html", deck=deck, slides=deck.slides, student=False,
+                           cfg={"student": False, "pinyin": True, "mean": True}, back=url_for("slides.index"))
     return resp, 200, {"Cache-Control": "no-store"}
 
 
+@slides_bp.route("/slides/<int:deck_id>/view")
+@guard()
+def view(user, deck_id):
+    """What a student sees. The teacher can open it too, to check exactly what her students get."""
+    deck = db.session.get(SlideDeck, deck_id)
+    if not deck or not share.can_view(user, deck):
+        abort(404)
+    sh = share.settings(deck.id)
+    pinyin = True if sh is None else bool(sh.show_pinyin)
+    meaning = True if sh is None else bool(sh.show_meaning)
+    answers = False if sh is None else bool(sh.show_answers)
+    slides = sl.for_student(deck.slides, pinyin=pinyin, meaning=meaning, answers=answers, seed=deck.id)
+    resp = render_template("slides/present.html", deck=deck, slides=slides, student=True,
+                           cfg={"student": True, "pinyin": pinyin, "mean": meaning}, back=url_for("slides.index"))
+    return resp, 200, {"Cache-Control": "no-store"}
+
+
+@slides_bp.route("/slides/api/<int:deck_id>/share", methods=["POST"])
+@guard(api=True, teacher=True)
+def api_share(user, deck_id):
+    """Who gets the deck, and what they may see. New students are notified; students who already had it are told
+    when the answers are opened."""
+    deck = _own_deck(user, deck_id)
+    if not deck:
+        return jsonify(ok=False, msg="Deck not found."), 404
+    data = request.get_json(silent=True) or {}
+    from ..services.notify import notify
+
+    before = share.student_ids_with_access(deck.id)
+    row = share.settings(deck.id)
+    answers_were_open = bool(row and row.show_answers)
+    if not row:
+        row = SlideShare(deck_id=deck.id, assign_all=False, show_pinyin=True, show_meaning=True, show_answers=False)
+        db.session.add(row)
+    for key, col in (("show_pinyin", "show_pinyin"), ("show_meaning", "show_meaning"), ("show_answers", "show_answers")):
+        if key in data:
+            setattr(row, col, bool(data[key]))
+    if "assign_all" in data:
+        row.assign_all = bool(data["assign_all"])
+    if "student_ids" in data:
+        raw = data["student_ids"] if isinstance(data["student_ids"], list) else []
+        wanted = {int(x) for x in raw if str(x).isdigit()}
+        valid = {u.id for u in User.query.filter(User.id.in_(wanted or [-1]), User.role == "student",
+                                                 User.managed_by.is_(None)).all()}
+        existing = {r.student_id: r for r in SlideShareStudent.query.filter_by(deck_id=deck.id).all()}
+        for sid, r in existing.items():
+            if sid not in valid:
+                db.session.delete(r)
+        for sid in valid - set(existing):
+            db.session.add(SlideShareStudent(deck_id=deck.id, student_id=sid))
+    db.session.flush()
+
+    after = share.student_ids_with_access(deck.id)
+    fresh = after - before
+    open_now = (not answers_were_open) and bool(row.show_answers)
+    told = 0
+    url = url_for("slides.view", deck_id=deck.id)
+    if fresh:
+        notify(fresh, "slides", "New slides: " + deck.title, "Open them anytime and practice at your own pace.", url)
+        told += len(fresh)
+    if open_now and (after - fresh):
+        notify(after - fresh, "slides", "Answers are open: " + deck.title, "You can now see the answers in these slides.", url)
+        told += len(after - fresh)
+    from datetime import datetime
+    row.updated_at = datetime.utcnow()
+    db.session.commit()
+    return jsonify(ok=True, told=told, shared=len(after))
+
+
 @slides_bp.route("/slides/api/<int:deck_id>/delete", methods=["POST"])
-@teacher_only
+@guard(api=True, teacher=True)
 def api_delete(user, deck_id):
     deck = _own_deck(user, deck_id)
     if not deck:
         return jsonify(ok=False, msg="Deck not found."), 404
+    SlideShareStudent.query.filter_by(deck_id=deck.id).delete(synchronize_session=False)
+    SlideShare.query.filter_by(deck_id=deck.id).delete(synchronize_session=False)
     db.session.delete(deck)
     db.session.commit()
     return jsonify(ok=True)

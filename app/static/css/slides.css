@@ -1,3 +1,10 @@
 /* slides.css - the list and "new slides" pages. Looks come from quiz.css; the presenter has slides-present.css. */
 .qz-item-actions .sl-del:hover { color: var(--red); border-color: var(--red); }
 #sl-prompt { min-height: 220px; }
+
+/* sharing slides with students */
+.sl-deck + .sl-deck { border-top: 1px solid var(--border); }
+.sl-chip { background: var(--gold-soft); color: var(--gold); border-radius: 99px; padding: 1px 9px; font-weight: 600; }
+.sl-share { margin: 0 0 14px; padding: 14px; background: var(--surface2); border-radius: 12px; }
+.sl-opts { margin-top: 12px; display: grid; gap: 6px; }
+.sl-opts > b { font-size: 1.05rem; }

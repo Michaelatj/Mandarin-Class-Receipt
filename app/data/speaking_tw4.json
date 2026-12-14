@@ -1,0 +1,1027 @@
+{
+ "level": 4,
+ "intro": "Hidup di Taiwan: menyewa kamar, retur barang, ngobrol dan slang, wawancara kerja, dan kereta cepat.",
+ "lessons": [
+  {
+   "id": "zufang",
+   "icon": "🏠",
+   "title": "Menyewa kamar atau apartemen",
+   "zh": "租房子",
+   "goal": "Menanyakan jenis kamar, sewa, deposit, dan aturan rumah sebelum menandatangani kontrak.",
+   "intro": "Melihat kamar sewa di Taipei bersama pemilik (房東).",
+   "dialogue": [
+    {
+     "who": "房東",
+     "who_id": "Pemilik",
+     "voice": "f",
+     "tw": "你好，你是來看房子的嗎？",
+     "cn": "你好，你是来看房子的吗？",
+     "py": "Nǐ hǎo, nǐ shì lái kàn fángzi de ma?",
+     "id": "Halo, kamu datang untuk melihat rumah?"
+    },
+    {
+     "who": "房客",
+     "who_id": "Calon penyewa",
+     "voice": "m",
+     "tw": "對，我在網路上看到你的廣告。請問是套房還是雅房？",
+     "cn": "对，我在网路上看到你的广告。请问是套房还是雅房？",
+     "py": "Duì, wǒ zài wǎnglù shàng kàndào nǐ de guǎnggào. Qǐngwèn shì tàofáng háishi yǎfáng?",
+     "id": "Ya, aku lihat iklanmu di internet. Ini 套房 atau 雅房?"
+    },
+    {
+     "who": "房東",
+     "who_id": "Pemilik",
+     "voice": "f",
+     "tw": "是套房，有獨立的衛浴。雅房才是共用衛浴。",
+     "cn": "是套房，有独立的卫浴。雅房才是共用卫浴。",
+     "py": "Shì tàofáng, yǒu dúlì de wèiyù. Yǎfáng cái shì gòngyòng wèiyù.",
+     "id": "Ini 套房, kamar mandinya sendiri. Kalau 雅房, kamar mandi dipakai bersama."
+    },
+    {
+     "who": "房客",
+     "who_id": "Calon penyewa",
+     "voice": "m",
+     "tw": "房租一個月多少？包含水電費嗎？",
+     "cn": "房租一个月多少？包含水电费吗？",
+     "py": "Fángzū yí ge yuè duōshao? Bāohán shuǐdiànfèi ma?",
+     "id": "Sewanya sebulan berapa? Sudah termasuk listrik dan air?"
+    },
+    {
+     "who": "房東",
+     "who_id": "Pemilik",
+     "voice": "f",
+     "tw": "一個月一萬兩千，水電費另外算，管理費包含在房租裡。",
+     "cn": "一个月一万两千，水电费另外算，管理费包含在房租里。",
+     "py": "Yí ge yuè yí wàn liǎng qiān, shuǐdiànfèi lìngwài suàn, guǎnlǐfèi bāohán zài fángzū lǐ.",
+     "id": "Sebulan 12.000, listrik dan air dihitung terpisah, biaya pengelolaan sudah termasuk sewa."
+    },
+    {
+     "who": "房客",
+     "who_id": "Calon penyewa",
+     "voice": "m",
+     "tw": "押金要多少？",
+     "cn": "押金要多少？",
+     "py": "Yājīn yào duōshao?",
+     "id": "Depositnya berapa?"
+    },
+    {
+     "who": "房東",
+     "who_id": "Pemilik",
+     "voice": "f",
+     "tw": "兩個月的房租，退租的時候會還給你。",
+     "cn": "两个月的房租，退租的时候会还给你。",
+     "py": "Liǎng ge yuè de fángzū, tuìzū de shíhou huì huán gěi nǐ.",
+     "id": "Dua bulan sewa, dikembalikan saat kamu pindah."
+    },
+    {
+     "who": "房客",
+     "who_id": "Calon penyewa",
+     "voice": "m",
+     "tw": "可以養寵物嗎？可以開伙嗎？",
+     "cn": "可以养宠物吗？可以开伙吗？",
+     "py": "Kěyǐ yǎng chǒngwù ma? Kěyǐ kāihuǒ ma?",
+     "id": "Boleh memelihara hewan? Boleh memasak sendiri?"
+    },
+    {
+     "who": "房東",
+     "who_id": "Pemilik",
+     "voice": "f",
+     "tw": "寵物不行，開伙可以，但是請注意安全。簽約之前，我再帶你看一次。",
+     "cn": "宠物不行，开伙可以，但是请注意安全。签约之前，我再带你看一次。",
+     "py": "Chǒngwù bù xíng, kāihuǒ kěyǐ, dànshì qǐng zhùyì ānquán. Qiānyuē zhīqián, wǒ zài dài nǐ kàn yí cì.",
+     "id": "Hewan tidak boleh, masak boleh, tapi hati-hati soal keselamatan. Sebelum tanda tangan kontrak, aku ajak kamu melihat sekali lagi."
+    }
+   ],
+   "phrases": [
+    {
+     "tw": "獨立衛浴、共用衛浴",
+     "cn": "独立卫浴、共用卫浴",
+     "py": "Dúlì wèiyù, gòngyòng wèiyù",
+     "id": "Kamar mandi sendiri, kamar mandi bersama",
+     "note": ""
+    },
+    {
+     "tw": "寵物",
+     "cn": "宠物",
+     "py": "Chǒngwù",
+     "id": "Hewan peliharaan",
+     "note": "Banyak kamar sewa melarang hewan."
+    },
+    {
+     "tw": "套房、雅房",
+     "cn": "套房、雅房",
+     "py": "Tàofáng, yǎfáng",
+     "id": "Kamar dengan kamar mandi sendiri, kamar dengan kamar mandi bersama",
+     "note": "Dua jenis kamar sewa yang paling umum di Taiwan."
+    },
+    {
+     "tw": "房租、押金",
+     "cn": "房租、押金",
+     "py": "Fángzū, yājīn",
+     "id": "Uang sewa, uang jaminan (deposit)",
+     "note": ""
+    },
+    {
+     "tw": "水電費",
+     "cn": "水电费",
+     "py": "Shuǐdiànfèi",
+     "id": "Biaya air dan listrik",
+     "note": "Sering dihitung terpisah dari sewa."
+    },
+    {
+     "tw": "管理費",
+     "cn": "管理费",
+     "py": "Guǎnlǐfèi",
+     "id": "Biaya pengelolaan gedung",
+     "note": "Untuk kebersihan, satpam, dan lift."
+    },
+    {
+     "tw": "可以開伙嗎？",
+     "cn": "可以开伙吗？",
+     "py": "Kěyǐ kāihuǒ ma?",
+     "id": "Boleh memasak sendiri?",
+     "note": "開伙 kāihuǒ = memasak di rumah. Sangat penting ditanyakan."
+    },
+    {
+     "tw": "簽約、租約",
+     "cn": "签约、租约",
+     "py": "Qiānyuē, zūyuē",
+     "id": "Tanda tangan kontrak, kontrak sewa",
+     "note": "Baca isi 租約 dengan teliti."
+    },
+    {
+     "tw": "退租",
+     "cn": "退租",
+     "py": "Tuìzū",
+     "id": "Berhenti menyewa / pindah keluar",
+     "note": ""
+    }
+   ],
+   "vs": [
+    {
+     "tw": "租約",
+     "tw_py": "zūyuē",
+     "cn": "租赁合同",
+     "cn_py": "zūlìn hétong",
+     "id": "kontrak sewa",
+     "note": "",
+     "tw_cn": "租约"
+    },
+    {
+     "tw": "管理費",
+     "tw_py": "guǎnlǐfèi",
+     "cn": "物业费",
+     "cn_py": "wùyèfèi",
+     "id": "biaya pengelolaan",
+     "note": "",
+     "tw_cn": "管理费"
+    },
+    {
+     "tw": "開伙",
+     "tw_py": "kāihuǒ",
+     "cn": "做饭",
+     "cn_py": "zuòfàn",
+     "id": "memasak sendiri",
+     "note": "",
+     "tw_cn": "开伙"
+    }
+   ],
+   "sound": [
+    "垃圾 sering dibaca lèsè di Taiwan (daratan: lājī).",
+    "Angka besar: 一萬兩千 = 12.000. 萬 wàn adalah ‘puluh ribu’: 一萬 = 10.000. Untuk 2.000 dibaca 兩千 liǎngqiān."
+   ],
+   "culture": [
+    "Jenis sewa: 雅房 (kamar, kamar mandi bersama), 套房 (kamar dengan kamar mandi sendiri), dan 整層住家 (satu apartemen utuh).",
+    "Umumnya sewa dibayar bulanan, deposit sekitar dua bulan, dan kontrak satu tahun.",
+    "Truk sampah (垃圾車) datang pada malam hari sambil memutar musik klasik. Penghuni membawa sampah langsung ke truk dan memilah daur ulang."
+   ],
+   "practice": [
+    "Peran: calon penyewa. Tanyakan jenis kamar, sewa, deposit, biaya listrik dan air, serta apakah boleh memasak."
+   ]
+  },
+  {
+   "id": "tuihuo",
+   "icon": "🛍️",
+   "title": "Retur & tukar barang",
+   "zh": "退換貨",
+   "goal": "Menyampaikan keluhan dengan halus, menunjukkan struk, dan memilih tukar atau uang kembali.",
+   "intro": "Di toko pakaian, tiga hari setelah membeli baju.",
+   "dialogue": [
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "f",
+     "tw": "不好意思，我想退這件衣服。",
+     "cn": "不好意思，我想退这件衣服。",
+     "py": "Bù hǎoyìsi, wǒ xiǎng tuì zhè jiàn yīfu.",
+     "id": "Permisi, aku mau mengembalikan baju ini."
+    },
+    {
+     "who": "店員",
+     "who_id": "Pegawai toko",
+     "voice": "m",
+     "tw": "請問是什麼原因呢？",
+     "cn": "请问是什么原因呢？",
+     "py": "Qǐngwèn shì shénme yuányīn ne?",
+     "id": "Boleh tahu alasannya?"
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "f",
+     "tw": "尺寸太小了，我穿不下。而且這裡有一點瑕疵。",
+     "cn": "尺寸太小了，我穿不下。而且这里有一点瑕疵。",
+     "py": "Chǐcùn tài xiǎo le, wǒ chuān bú xià. Érqiě zhèlǐ yǒu yìdiǎn xiácī.",
+     "id": "Ukurannya terlalu kecil, tidak muat. Dan di sini ada sedikit cacat."
+    },
+    {
+     "who": "店員",
+     "who_id": "Pegawai toko",
+     "voice": "m",
+     "tw": "真的很抱歉。請問你有發票嗎？",
+     "cn": "真的很抱歉。请问你有发票吗？",
+     "py": "Zhēn de hěn bàoqiàn. Qǐngwèn nǐ yǒu fāpiào ma?",
+     "id": "Sungguh mohon maaf. Apakah kamu punya struk?"
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "f",
+     "tw": "有，在這裡。我三天前買的。",
+     "cn": "有，在这里。我三天前买的。",
+     "py": "Yǒu, zài zhèlǐ. Wǒ sān tiān qián mǎi de.",
+     "id": "Ada, ini. Aku beli tiga hari lalu."
+    },
+    {
+     "who": "店員",
+     "who_id": "Pegawai toko",
+     "voice": "m",
+     "tw": "沒問題。你想換一件，還是退款？",
+     "cn": "没问题。你想换一件，还是退款？",
+     "py": "Méi wèntí. Nǐ xiǎng huàn yí jiàn, háishi tuìkuǎn?",
+     "id": "Tidak masalah. Mau tukar, atau uangnya dikembalikan?"
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "f",
+     "tw": "我想換大一號的，如果沒有，再退款。",
+     "cn": "我想换大一号的，如果没有，再退款。",
+     "py": "Wǒ xiǎng huàn dà yí hào de, rúguǒ méiyǒu, zài tuìkuǎn.",
+     "id": "Aku mau tukar satu ukuran lebih besar; kalau tidak ada, baru uangnya dikembalikan."
+    },
+    {
+     "who": "店員",
+     "who_id": "Pegawai toko",
+     "voice": "m",
+     "tw": "我幫你確認庫存。請稍等一下。",
+     "cn": "我帮你确认库存。请稍等一下。",
+     "py": "Wǒ bāng nǐ quèrèn kùcún. Qǐng shāoděng yíxià.",
+     "id": "Kucek stoknya dulu. Mohon tunggu sebentar."
+    },
+    {
+     "who": "客人",
+     "who_id": "Pelanggan",
+     "voice": "f",
+     "tw": "好的，麻煩你了。",
+     "cn": "好的，麻烦你了。",
+     "py": "Hǎo de, máfan nǐ le.",
+     "id": "Baik, maaf merepotkan."
+    }
+   ],
+   "phrases": [
+    {
+     "tw": "我想退貨、換貨",
+     "cn": "我想退货、换货",
+     "py": "Wǒ xiǎng tuìhuò, huànhuò",
+     "id": "Aku mau mengembalikan / menukar barang",
+     "note": ""
+    },
+    {
+     "tw": "有瑕疵",
+     "cn": "有瑕疵",
+     "py": "Yǒu xiácī",
+     "id": "Ada cacat",
+     "note": "瑕疵 xiácī = cacat kecil pada barang."
+    },
+    {
+     "tw": "退款",
+     "cn": "退款",
+     "py": "Tuìkuǎn",
+     "id": "Uang kembali",
+     "note": ""
+    },
+    {
+     "tw": "尺寸",
+     "cn": "尺寸",
+     "py": "Chǐcùn",
+     "id": "Ukuran",
+     "note": ""
+    },
+    {
+     "tw": "庫存",
+     "cn": "库存",
+     "py": "Kùcún",
+     "id": "Stok barang",
+     "note": ""
+    },
+    {
+     "tw": "請稍等",
+     "cn": "请稍等",
+     "py": "Qǐng shāoděng",
+     "id": "Mohon tunggu sebentar",
+     "note": ""
+    },
+    {
+     "tw": "麻煩你了",
+     "cn": "麻烦你了",
+     "py": "Máfan nǐ le",
+     "id": "Maaf merepotkan",
+     "note": "Penutup sopan setelah meminta bantuan."
+    },
+    {
+     "tw": "我想反應一下……",
+     "cn": "我想反应一下……",
+     "py": "Wǒ xiǎng fǎnyìng yíxià……",
+     "id": "Aku mau menyampaikan ……",
+     "note": "Pembuka halus untuk keluhan."
+    },
+    {
+     "tw": "超商取貨",
+     "cn": "超商取货",
+     "py": "Chāoshāng qǔhuò",
+     "id": "Ambil paket di minimarket",
+     "note": "Paket belanja online bisa diambil di 7-ELEVEN atau 全家."
+    }
+   ],
+   "vs": [
+    {
+     "tw": "反應",
+     "tw_py": "fǎnyìng",
+     "cn": "反映",
+     "cn_py": "fǎnyìng",
+     "id": "melaporkan / menyampaikan",
+     "note": "Bunyi sama, hanzi berbeda. Taiwan sering menulis 反應 untuk ‘menyampaikan keluhan’.",
+     "tw_cn": "反应"
+    },
+    {
+     "tw": "宅配",
+     "tw_py": "zháipèi",
+     "cn": "快递",
+     "cn_py": "kuàidì",
+     "id": "kurir antar ke rumah",
+     "note": "",
+     "tw_cn": "宅配"
+    }
+   ],
+   "sound": [
+    "Keluhan halus ala Taiwan: mulai dengan ‘不好意思’, lalu ‘可能……’ atau ‘是不是……’, akhiri dengan ‘麻煩你了’. Nada tidak tinggi.",
+    "Pola ‘穿不下’ (tidak muat): kata kerja + 不下. Mirip: 吃不下 (tidak sanggup makan lagi)."
+   ],
+   "culture": [
+    "Orang Taiwan cenderung menyampaikan keluhan dengan halus. Marah di depan umum dianggap kurang sopan.",
+    "Belanja online: paket bisa diambil di minimarket (超商取貨). Umumnya ada masa sekitar 7 hari untuk mengembalikan barang online (鑑賞期).",
+    "Simpan struk (發票) dan kemasan asli."
+   ],
+   "practice": [
+    "Peran: kembalikan satu barang. Sebutkan alasan, tunjukkan struk, lalu pilih tukar atau uang kembali."
+   ]
+  },
+  {
+   "id": "liaotian",
+   "icon": "🗨️",
+   "title": "Ngobrol santai & slang Taiwan",
+   "zh": "日常聊天與口頭禪",
+   "goal": "Mengerti dan memakai ungkapan sehari-hari yang bikin ngobrolmu terdengar Taiwan.",
+   "intro": "Dua teman mengobrol santai di kafe. Semua ungkapan di sini akrab, jangan dipakai ke atasan atau orang yang baru dikenal.",
+   "dialogue": [
+    {
+     "who": "小美",
+     "who_id": "Teman",
+     "voice": "f",
+     "tw": "欸，你昨天去看電影了嗎？",
+     "cn": "欸，你昨天去看电影了吗？",
+     "py": "Ēi, nǐ zuótiān qù kàn diànyǐng le ma?",
+     "id": "Eh, kemarin kamu nonton film?"
+    },
+    {
+     "who": "阿明",
+     "who_id": "Teman",
+     "voice": "m",
+     "tw": "對啊，超好看的！那個結局真的好扯。",
+     "cn": "对啊，超好看的！那个结局真的好扯。",
+     "py": "Duì a, chāo hǎokàn de! Nàge jiéjú zhēn de hǎo chě.",
+     "id": "Iya, bagus banget! Akhir ceritanya gila banget."
+    },
+    {
+     "who": "小美",
+     "who_id": "Teman",
+     "voice": "f",
+     "tw": "真的假的？我本來想去看，可是最近太累了。",
+     "cn": "真的假的？我本来想去看，可是最近太累了。",
+     "py": "Zhēn de jiǎ de? Wǒ běnlái xiǎng qù kàn, kěshì zuìjìn tài lèi le.",
+     "id": "Serius? Aku tadinya mau nonton, tapi akhir-akhir ini capek banget."
+    },
+    {
+     "who": "阿明",
+     "who_id": "Teman",
+     "voice": "m",
+     "tw": "你最近太忙了啦，要多休息。",
+     "cn": "你最近太忙了啦，要多休息。",
+     "py": "Nǐ zuìjìn tài máng le la, yào duō xiūxi.",
+     "id": "Kamu terlalu sibuk belakangan ini, harus lebih banyak istirahat."
+    },
+    {
+     "who": "小美",
+     "who_id": "Teman",
+     "voice": "f",
+     "tw": "對啊，我老闆有夠機車，一直叫我加班。",
+     "cn": "对啊，我老板有够机车，一直叫我加班。",
+     "py": "Duì a, wǒ lǎobǎn yǒugòu jīchē, yìzhí jiào wǒ jiābān.",
+     "id": "Iya, bosku nyebelin banget, terus-terusan menyuruhku lembur."
+    },
+    {
+     "who": "阿明",
+     "who_id": "Teman",
+     "voice": "m",
+     "tw": "哇，辛苦了！然後呢？",
+     "cn": "哇，辛苦了！然后呢？",
+     "py": "Wā, xīnkǔ le! Ránhòu ne?",
+     "id": "Wah, kerja kerasmu! Terus?"
+    },
+    {
+     "who": "小美",
+     "who_id": "Teman",
+     "voice": "f",
+     "tw": "然後我就請假了啦。星期五我們去吃火鍋吧？",
+     "cn": "然后我就请假了啦。星期五我们去吃火锅吧？",
+     "py": "Ránhòu wǒ jiù qǐngjià le la. Xīngqíwǔ wǒmen qù chī huǒguō ba?",
+     "id": "Terus aku ambil cuti. Jumat kita makan hot pot, yuk?"
+    },
+    {
+     "who": "阿明",
+     "who_id": "Teman",
+     "voice": "m",
+     "tw": "好啊，沒問題！我超期待的。",
+     "cn": "好啊，没问题！我超期待的。",
+     "py": "Hǎo a, méi wèntí! Wǒ chāo qīdài de.",
+     "id": "Boleh, siap! Aku nggak sabar banget."
+    }
+   ],
+   "phrases": [
+    {
+     "tw": "哇",
+     "cn": "哇",
+     "py": "Wā",
+     "id": "Wah",
+     "note": "Seruan kagum atau kaget."
+    },
+    {
+     "tw": "火鍋",
+     "cn": "火锅",
+     "py": "Huǒguō",
+     "id": "Hot pot",
+     "note": "Makanan favorit untuk berkumpul."
+    },
+    {
+     "tw": "欸",
+     "cn": "欸",
+     "py": "Ēi",
+     "id": "Eh / hei",
+     "note": "Memanggil perhatian teman dengan santai."
+    },
+    {
+     "tw": "真的假的？",
+     "cn": "真的假的？",
+     "py": "Zhēn de jiǎ de?",
+     "id": "Serius? / Masa sih?",
+     "note": "Nada naik, penuh rasa ingin tahu."
+    },
+    {
+     "tw": "超好看",
+     "cn": "超好看",
+     "py": "Chāo hǎokàn",
+     "id": "Bagus banget",
+     "note": "超 + kata sifat = ‘banget’. Contoh: 超好吃, 超累."
+    },
+    {
+     "tw": "有夠機車",
+     "cn": "有够机车",
+     "py": "Yǒugòu jīchē",
+     "id": "Nyebelin banget",
+     "note": "有夠 = ‘parah / banget’. 機車 di sini berarti menyebalkan. Hanya untuk teman akrab."
+    },
+    {
+     "tw": "好扯",
+     "cn": "好扯",
+     "py": "Hǎo chě",
+     "id": "Gila / keterlaluan",
+     "note": "Untuk hal yang tidak masuk akal atau mengejutkan."
+    },
+    {
+     "tw": "傻眼",
+     "cn": "傻眼",
+     "py": "Shǎyǎn",
+     "id": "Speechless / melongo",
+     "note": "Dipakai saat terkejut sampai tidak bisa berkata-kata."
+    },
+    {
+     "tw": "辛苦了",
+     "cn": "辛苦了",
+     "py": "Xīnkǔ le",
+     "id": "Terima kasih atas kerja kerasmu",
+     "note": "Dipakai luas untuk menghargai usaha orang: rekan, pelayan, teman."
+    },
+    {
+     "tw": "然後",
+     "cn": "然后",
+     "py": "Ránhòu",
+     "id": "Terus / lalu",
+     "note": "Orang Taiwan sering memakainya sebagai penyambung saat bercerita."
+    },
+    {
+     "tw": "蠻好的",
+     "cn": "蛮好的",
+     "py": "Mán hǎo de",
+     "id": "Lumayan bagus",
+     "note": "蠻 mán = ‘cukup / lumayan’."
+    },
+    {
+     "tw": "不會吧",
+     "cn": "不会吧",
+     "py": "Bú huì ba",
+     "id": "Masa sih?",
+     "note": ""
+    }
+   ],
+   "vs": [
+    {
+     "tw": "蠻",
+     "tw_py": "mán",
+     "cn": "挺",
+     "cn_py": "tǐng",
+     "id": "cukup / lumayan",
+     "note": "Taiwan: 蠻好的. Daratan: 挺好的.",
+     "tw_cn": "蛮"
+    },
+    {
+     "tw": "很讚",
+     "tw_py": "hěn zàn",
+     "cn": "很棒",
+     "cn_py": "hěn bàng",
+     "id": "bagus sekali",
+     "note": "",
+     "tw_cn": "很赞"
+    },
+    {
+     "tw": "傻眼",
+     "tw_py": "shǎyǎn",
+     "cn": "无语",
+     "cn_py": "wúyǔ",
+     "id": "speechless",
+     "note": "",
+     "tw_cn": "傻眼"
+    },
+    {
+     "tw": "機車",
+     "tw_py": "jīchē",
+     "cn": "烦人",
+     "cn_py": "fánrén",
+     "id": "menyebalkan (slang)",
+     "note": "Dalam arti slang. Arti asli 機車 = sepeda motor.",
+     "tw_cn": "机车"
+    }
+   ],
+   "sound": [
+    "Partikel akhir kalimat: 啦 la, 喔 o, 耶 ye, 啊 a, 欸 ēi. Inilah bagian paling khas dari ‘nada Taiwan’: lembut dan naik-turun ringan.",
+    "Intonasi naik pada 真的假的？ dan 然後呢？ menunjukkan rasa ingin tahu.",
+    "Saat ragu, orang Taiwan sering berkata ‘那個……’ yang terdengar nèige, seperti ‘anu……’"
+   ],
+   "culture": [
+    "Banyak slang Taiwan berasal dari bahasa Taiwan (Hokkien), misalnya 有夠 dan 機車. Dipakai antarteman akrab, bukan di situasi formal atau kepada atasan.",
+    "‘辛苦了’ dipakai luas untuk menghargai kerja keras orang lain, termasuk pelayan dan teman.",
+    "Pakailah secukupnya. Slang yang terlalu banyak terdengar tidak natural."
+   ],
+   "practice": [
+    "Ceritakan satu hal seru atau menyebalkan hari ini dengan ‘超’, ‘有夠’, dan ‘真的假的？’, lalu balas temanmu dengan ‘辛苦了’."
+   ]
+  },
+  {
+   "id": "mianshi",
+   "icon": "💼",
+   "title": "Wawancara kerja",
+   "zh": "面試",
+   "goal": "Memperkenalkan diri, menjelaskan kemampuan bahasa, dan menanyakan jam kerja dengan sopan.",
+   "intro": "Wawancara kerja di perusahaan pariwisata. Gaya bicara resmi: pakai nada rata dan sopan.",
+   "dialogue": [
+    {
+     "who": "面試官",
+     "who_id": "Pewawancara",
+     "voice": "f",
+     "tw": "你好，請坐。先請你簡單自我介紹一下。",
+     "cn": "你好，请坐。先请你简单自我介绍一下。",
+     "py": "Nǐ hǎo, qǐng zuò. Xiān qǐng nǐ jiǎndān zìwǒ jièshào yíxià.",
+     "id": "Halo, silakan duduk. Mulai dengan perkenalan singkat dirimu."
+    },
+    {
+     "who": "應徵者",
+     "who_id": "Pelamar",
+     "voice": "m",
+     "tw": "好的。我叫Budi，來自印尼，在台灣讀了兩年中文。",
+     "cn": "好的。我叫Budi，来自印尼，在台湾读了两年中文。",
+     "py": "Hǎo de. Wǒ jiào Budi, láizì Yìnní, zài Táiwān dú le liǎng nián Zhōngwén.",
+     "id": "Baik. Saya Budi, dari Indonesia, sudah dua tahun belajar bahasa Mandarin di Taiwan."
+    },
+    {
+     "who": "面試官",
+     "who_id": "Pewawancara",
+     "voice": "f",
+     "tw": "你為什麼想來我們公司工作？",
+     "cn": "你为什么想来我们公司工作？",
+     "py": "Nǐ wèishénme xiǎng lái wǒmen gōngsī gōngzuò?",
+     "id": "Kenapa kamu ingin bekerja di perusahaan kami?"
+    },
+    {
+     "who": "應徵者",
+     "who_id": "Pelamar",
+     "voice": "m",
+     "tw": "因為貴公司有很多國際客人，我會說印尼語、英語和中文，可以幫上忙。",
+     "cn": "因为贵公司有很多国际客人，我会说印尼语、英语和中文，可以帮上忙。",
+     "py": "Yīnwèi guì gōngsī yǒu hěn duō guójì kèrén, wǒ huì shuō Yìnníyǔ, Yīngyǔ hé Zhōngwén, kěyǐ bāng shàng máng.",
+     "id": "Karena perusahaan Anda punya banyak klien internasional. Saya bisa bahasa Indonesia, Inggris, dan Mandarin sehingga bisa membantu."
+    },
+    {
+     "who": "面試官",
+     "who_id": "Pewawancara",
+     "voice": "f",
+     "tw": "你有工作經驗嗎？",
+     "cn": "你有工作经验吗？",
+     "py": "Nǐ yǒu gōngzuò jīngyàn ma?",
+     "id": "Apakah kamu punya pengalaman kerja?"
+    },
+    {
+     "who": "應徵者",
+     "who_id": "Pelamar",
+     "voice": "m",
+     "tw": "有，我在飯店做過兩年櫃檯。",
+     "cn": "有，我在饭店做过两年柜台。",
+     "py": "Yǒu, wǒ zài fàndiàn zuò guo liǎng nián guìtái.",
+     "id": "Ada, saya pernah dua tahun jadi resepsionis di hotel."
+    },
+    {
+     "who": "面試官",
+     "who_id": "Pewawancara",
+     "voice": "f",
+     "tw": "薪水方面，你有什麼期望？",
+     "cn": "薪水方面，你有什么期望？",
+     "py": "Xīnshuǐ fāngmiàn, nǐ yǒu shénme qīwàng?",
+     "id": "Soal gaji, apa harapanmu?"
+    },
+    {
+     "who": "應徵者",
+     "who_id": "Pelamar",
+     "voice": "m",
+     "tw": "我希望可以依照公司的規定。另外，請問需要加班嗎？",
+     "cn": "我希望可以依照公司的规定。另外，请问需要加班吗？",
+     "py": "Wǒ xīwàng kěyǐ yīzhào gōngsī de guīdìng. Lìngwài, qǐngwèn xūyào jiābān ma?",
+     "id": "Saya berharap sesuai ketentuan perusahaan. Satu lagi, apakah perlu lembur?"
+    },
+    {
+     "who": "面試官",
+     "who_id": "Pewawancara",
+     "voice": "f",
+     "tw": "偶爾會。我們會通知你面試結果，謝謝你今天過來。",
+     "cn": "偶尔会。我们会通知你面试结果，谢谢你今天过来。",
+     "py": "Ǒu'ěr huì. Wǒmen huì tōngzhī nǐ miànshì jiéguǒ, xièxie nǐ jīntiān guòlái.",
+     "id": "Kadang-kadang. Kami akan memberi tahu hasil wawancara. Terima kasih sudah datang."
+    },
+    {
+     "who": "應徵者",
+     "who_id": "Pelamar",
+     "voice": "m",
+     "tw": "謝謝，請多指教。",
+     "cn": "谢谢，请多指教。",
+     "py": "Xièxie, qǐng duō zhǐjiào.",
+     "id": "Terima kasih, mohon bimbingannya."
+    }
+   ],
+   "phrases": [
+    {
+     "tw": "英語",
+     "cn": "英语",
+     "py": "Yīngyǔ",
+     "id": "Bahasa Inggris",
+     "note": ""
+    },
+    {
+     "tw": "依照規定",
+     "cn": "依照规定",
+     "py": "Yīzhào guīdìng",
+     "id": "Sesuai ketentuan",
+     "note": ""
+    },
+    {
+     "tw": "自我介紹",
+     "cn": "自我介绍",
+     "py": "Zìwǒ jièshào",
+     "id": "Perkenalan diri",
+     "note": "Pertanyaan pertama di hampir semua wawancara."
+    },
+    {
+     "tw": "履歷",
+     "cn": "履历",
+     "py": "Lǚlì",
+     "id": "Daftar riwayat hidup (CV)",
+     "note": "Bawa beberapa lembar cetak."
+    },
+    {
+     "tw": "貴公司",
+     "cn": "贵公司",
+     "py": "Guì gōngsī",
+     "id": "Perusahaan Anda (hormat)",
+     "note": "貴 + kata benda = ‘milik Anda’ dengan hormat."
+    },
+    {
+     "tw": "工作經驗",
+     "cn": "工作经验",
+     "py": "Gōngzuò jīngyàn",
+     "id": "Pengalaman kerja",
+     "note": ""
+    },
+    {
+     "tw": "薪水",
+     "cn": "薪水",
+     "py": "Xīnshuǐ",
+     "id": "Gaji",
+     "note": ""
+    },
+    {
+     "tw": "加班",
+     "cn": "加班",
+     "py": "Jiābān",
+     "id": "Lembur",
+     "note": "Pertanyaan yang wajar diajukan pelamar."
+    },
+    {
+     "tw": "請假",
+     "cn": "请假",
+     "py": "Qǐngjià",
+     "id": "Mengajukan cuti / izin",
+     "note": ""
+    },
+    {
+     "tw": "請多指教",
+     "cn": "请多指教",
+     "py": "Qǐng duō zhǐjiào",
+     "id": "Mohon bimbingannya",
+     "note": "Penutup dan pembuka yang umum."
+    }
+   ],
+   "vs": [
+    {
+     "tw": "履歷",
+     "tw_py": "lǚlì",
+     "cn": "简历",
+     "cn_py": "jiǎnlì",
+     "id": "CV / riwayat hidup",
+     "note": "",
+     "tw_cn": "履历"
+    },
+    {
+     "tw": "薪水",
+     "tw_py": "xīnshuǐ",
+     "cn": "工资",
+     "cn_py": "gōngzī",
+     "id": "gaji",
+     "note": "",
+     "tw_cn": "薪水"
+    },
+    {
+     "tw": "工讀生",
+     "tw_py": "gōngdúshēng",
+     "cn": "兼职学生",
+     "cn_py": "jiānzhí xuésheng",
+     "id": "mahasiswa kerja paruh waktu",
+     "note": "",
+     "tw_cn": "工读生"
+    }
+   ],
+   "sound": [
+    "Di wawancara, kurangi partikel santai seperti 啦, 喔, 耶. Pakai nada rata dan jelas.",
+    "Sebut kata sambung 和 dengan hé yang jelas dalam situasi formal. Bentuk hàn terdengar terlalu santai."
+   ],
+   "culture": [
+    "Orang asing membutuhkan izin kerja yang sesuai. Perusahaan biasanya menanyakan status izin tinggal dan izin kerja.",
+    "Datang sekitar sepuluh menit lebih awal dan berpakaian rapi. Kartu nama (名片) diberikan dan diterima dengan dua tangan.",
+    "Banyak perusahaan memberi bonus akhir tahun (年終獎金) menjelang Tahun Baru Imlek."
+   ],
+   "practice": [
+    "Peran: wawancara kerja. Perkenalkan diri, jelaskan kemampuan bahasamu, lalu tanyakan jam kerja dan lembur."
+   ]
+  },
+  {
+   "id": "gaotie",
+   "icon": "🚄",
+   "title": "Naik kereta cepat (高鐵)",
+   "zh": "搭高鐵",
+   "goal": "Membeli tiket, memilih kursi bernomor atau bebas, dan menemukan peron.",
+   "intro": "Di loket stasiun kereta cepat Taiwan (高鐵) di Taipei.",
+   "dialogue": [
+    {
+     "who": "旅客",
+     "who_id": "Penumpang",
+     "voice": "f",
+     "tw": "你好，我要買兩張到台南的高鐵票。",
+     "cn": "你好，我要买两张到台南的高铁票。",
+     "py": "Nǐ hǎo, wǒ yào mǎi liǎng zhāng dào Táinán de gāotiě piào.",
+     "id": "Halo, aku mau beli dua tiket kereta cepat ke Tainan."
+    },
+    {
+     "who": "售票員",
+     "who_id": "Petugas loket",
+     "voice": "m",
+     "tw": "請問要對號座還是自由座？",
+     "cn": "请问要对号座还是自由座？",
+     "py": "Qǐngwèn yào duìhàozuò háishi zìyóuzuò?",
+     "id": "Mau kursi bernomor atau kursi bebas?"
+    },
+    {
+     "who": "旅客",
+     "who_id": "Penumpang",
+     "voice": "f",
+     "tw": "對號座。請問下一班是幾點？",
+     "cn": "对号座。请问下一班是几点？",
+     "py": "Duìhàozuò. Qǐngwèn xià yì bān shì jǐ diǎn?",
+     "id": "Kursi bernomor. Kereta berikutnya jam berapa?"
+    },
+    {
+     "who": "售票員",
+     "who_id": "Petugas loket",
+     "voice": "m",
+     "tw": "十點二十分，到台南差不多兩個小時。",
+     "cn": "十点二十分，到台南差不多两个小时。",
+     "py": "Shí diǎn èrshí fēn, dào Táinán chàbuduō liǎng ge xiǎoshí.",
+     "id": "Jam 10.20, sampai Tainan sekitar dua jam."
+    },
+    {
+     "who": "旅客",
+     "who_id": "Penumpang",
+     "voice": "f",
+     "tw": "好。月台在哪裡？",
+     "cn": "好。月台在哪里？",
+     "py": "Hǎo. Yuètái zài nǎlǐ?",
+     "id": "Oke. Peronnya di mana?"
+    },
+    {
+     "who": "售票員",
+     "who_id": "Petugas loket",
+     "voice": "m",
+     "tw": "搭手扶梯下去，找南下的月台。請提早到，列車會準時發車。",
+     "cn": "搭手扶梯下去，找南下的月台。请提早到，列车会准时发车。",
+     "py": "Dā shǒufútī xiàqù, zhǎo nánxià de yuètái. Qǐng tízǎo dào, lièchē huì zhǔnshí fāchē.",
+     "id": "Turun dengan eskalator, cari peron arah selatan. Mohon datang lebih awal, kereta berangkat tepat waktu."
+    },
+    {
+     "who": "旅客",
+     "who_id": "Penumpang",
+     "voice": "f",
+     "tw": "不好意思，這個位子好像是我的。",
+     "cn": "不好意思，这个位子好像是我的。",
+     "py": "Bù hǎoyìsi, zhège wèizi hǎoxiàng shì wǒ de.",
+     "id": "Permisi, sepertinya ini kursiku."
+    },
+    {
+     "who": "乘客",
+     "who_id": "Penumpang lain",
+     "voice": "m",
+     "tw": "啊，對不起！我看錯車廂了。",
+     "cn": "啊，对不起！我看错车厢了。",
+     "py": "A, duìbuqǐ! Wǒ kàncuò chēxiāng le.",
+     "id": "Ah, maaf! Aku salah lihat gerbong."
+    },
+    {
+     "who": "旅客",
+     "who_id": "Penumpang",
+     "voice": "f",
+     "tw": "沒關係，謝謝你。",
+     "cn": "没关系，谢谢你。",
+     "py": "Méi guānxi, xièxie nǐ.",
+     "id": "Tidak apa-apa, terima kasih."
+    }
+   ],
+   "phrases": [
+    {
+     "tw": "對號座、自由座",
+     "cn": "对号座、自由座",
+     "py": "Duìhàozuò, zìyóuzuò",
+     "id": "Kursi bernomor, kursi bebas",
+     "note": "自由座 lebih murah tapi tidak ada kursi pasti."
+    },
+    {
+     "tw": "單程、來回",
+     "cn": "单程、来回",
+     "py": "Dānchéng, láihuí",
+     "id": "Sekali jalan, pulang-pergi",
+     "note": ""
+    },
+    {
+     "tw": "下一班",
+     "cn": "下一班",
+     "py": "Xià yì bān",
+     "id": "Kereta berikutnya",
+     "note": ""
+    },
+    {
+     "tw": "月台",
+     "cn": "月台",
+     "py": "Yuètái",
+     "id": "Peron",
+     "note": ""
+    },
+    {
+     "tw": "車廂",
+     "cn": "车厢",
+     "py": "Chēxiāng",
+     "id": "Gerbong",
+     "note": "Nomor gerbong tertera di tiket."
+    },
+    {
+     "tw": "準時發車",
+     "cn": "准时发车",
+     "py": "Zhǔnshí fāchē",
+     "id": "Berangkat tepat waktu",
+     "note": ""
+    },
+    {
+     "tw": "誤點",
+     "cn": "误点",
+     "py": "Wùdiǎn",
+     "id": "Terlambat (untuk kereta)",
+     "note": ""
+    },
+    {
+     "tw": "轉乘",
+     "cn": "转乘",
+     "py": "Zhuǎnchéng",
+     "id": "Pindah (ganti) kereta atau moda",
+     "note": ""
+    },
+    {
+     "tw": "南下、北上",
+     "cn": "南下、北上",
+     "py": "Nánxià, běishàng",
+     "id": "Ke selatan, ke utara",
+     "note": "Di Taiwan, arah ke selatan disebut ‘turun’ dan ke utara ‘naik’."
+    },
+    {
+     "tw": "手扶梯",
+     "cn": "手扶梯",
+     "py": "Shǒufútī",
+     "id": "Eskalator",
+     "note": ""
+    }
+   ],
+   "vs": [
+    {
+     "tw": "月台",
+     "tw_py": "yuètái",
+     "cn": "站台",
+     "cn_py": "zhàntái",
+     "id": "peron",
+     "note": "",
+     "tw_cn": "月台"
+    },
+    {
+     "tw": "誤點",
+     "tw_py": "wùdiǎn",
+     "cn": "晚点",
+     "cn_py": "wǎndiǎn",
+     "id": "terlambat",
+     "note": "",
+     "tw_cn": "误点"
+    },
+    {
+     "tw": "轉乘",
+     "tw_py": "zhuǎnchéng",
+     "cn": "换乘",
+     "cn_py": "huànchéng",
+     "id": "ganti kereta",
+     "note": "",
+     "tw_cn": "转乘"
+    }
+   ],
+   "sound": [
+    "Pengumuman di kereta cepat memakai Mandarin, bahasa Taiwan, Hakka, dan Inggris. Bagus untuk melatih telinga.",
+    "Dengarkan ‘南下’ (ke selatan) dan ‘北上’ (ke utara) di pengumuman peron."
+   ],
+   "culture": [
+    "Tiket bisa dibeli lewat aplikasi, mesin di stasiun, atau loket. 自由座 lebih murah tetapi tidak ada kursi pasti. 對號座 punya nomor kursi.",
+    "Kereta cepat sangat tepat waktu. Datang lebih awal dan perhatikan nomor gerbong (車廂) di peron.",
+    "Di kereta: bicara pelan, telepon sebaiknya di area sambungan antar gerbong, dan hindari makanan berbau tajam."
+   ],
+   "practice": [
+    "Di loket: beli tiket pulang-pergi, pilih kursi bernomor, tanyakan jam berikutnya dan di mana peronnya."
+   ]
+  }
+ ]
+}

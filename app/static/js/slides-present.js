@@ -7,6 +7,9 @@
   try { slides = JSON.parse(document.getElementById('deck-data').textContent) || []; } catch (e) { slides = []; }
 
   const $ = (id) => document.getElementById(id);
+  let cfg = {};
+  try { cfg = JSON.parse(($('deck-config') || {}).textContent) || {}; } catch (e) { cfg = {}; }
+  const canPy = cfg.pinyin !== false, canMean = cfg.mean !== false;   // false = the teacher switched it off for students
   const stage = $('stage'), slideEl = $('slide'), hud = $('hud'), body = document.body;
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
@@ -165,7 +168,7 @@
       const opts = h('div', 'opts');
       s.options.forEach((o, i) => {
         const part = splitPinyin(o, (s.optionsPinyin || [])[i]);       // old decks: pinyin written inside the option
-        const d = h('div', 'opt' + (s.answers.includes(o) ? ' right' : ''));
+        const d = h('div', 'opt' + ((s.answers || []).includes(o) ? ' right' : ''));
         d.appendChild(h('b', '', letter(i)));
         const body = h('span', 'opt-body');
         body.appendChild(h('span', 'opt-zh', part.zh));
@@ -176,7 +179,7 @@
         opts.appendChild(d);
       });
       r.appendChild(opts);
-      r.appendChild(h('div', 'explain fx', s.explanation));   // the answer step: highlights the right option, shows why
+      if ((s.answers || []).length) r.appendChild(h('div', 'explain fx', s.explanation || ''));   // the answer step: highlights the right option, shows why
       return r;
     },
 
@@ -207,11 +210,13 @@
         const at = it.zh.indexOf('＿＿');
         const zh = h('div', 'zh');
         zh.appendChild(document.createTextNode(it.zh.slice(0, at)));
-        const slot = h('span', 'slot'), blank = h('span', 'blank', '＿＿'), ans = h('span', 'ans fxs', it.answer);
+        const hasAnswer = !!it.answer;           // students may not have it
+        const slot = h('span', 'slot'), blank = h('span', 'blank', '＿＿'), ans = h('span', 'ans fxs', it.answer || '');
         slot.append(blank, ans);                 // both sit in the same place, so nothing jumps when the answer comes
         zh.appendChild(slot);
         zh.appendChild(document.createTextNode(it.zh.slice(at + 2)));
         body.appendChild(zh);
+        if (!hasAnswer) { row.appendChild(body); list.appendChild(row); return; }
         const rev = h('div', 'reveal fx');
         if (it.pinyin) rev.appendChild(h('div', 'py', it.pinyin));
         if (it.id) rev.appendChild(h('div', 'mean', it.id));
@@ -234,8 +239,9 @@
         row.appendChild(h('span', 'num', String(i + 1)));
         const body = h('div', 'qbody');
         const chips = h('div', 'chips');
-        shuffled(it.chunks, i).forEach(([c]) => chips.appendChild(h('span', 'chip', c)));
+        (it.scrambled ? it.chunks.map((c) => [c]) : shuffled(it.chunks, i)).forEach(([c]) => chips.appendChild(h('span', 'chip', c)));
         body.appendChild(chips);
+        if (!it.zh) { row.appendChild(body); list.appendChild(row); return; }     // students without the answer
         const rev = h('div', 'reveal fx');
         rev.appendChild(zhBlock({ zh: it.zh, pinyin: it.pinyin }));
         if (it.id) rev.appendChild(h('div', 'mean', it.id));
@@ -252,6 +258,24 @@
       r.appendChild(head(s, s.instruction));
       const grid = h('div', 'matchgrid');
       const left = h('div', 'mcol'), right = h('div', 'mcol');
+      if (s.right) {                            // already separated by the server
+        s.left.forEach((p, i) => {
+          const it = h('div', 'mitem');
+          it.appendChild(h('span', 'num', String(i + 1)));
+          const z = zhBlock(p); z.classList.add('mgrow');
+          it.appendChild(z);
+          left.appendChild(it);
+        });
+        s.right.forEach((m, k) => {
+          const it = h('div', 'mitem mright');
+          it.appendChild(h('b', 'letter', letter(k)));
+          it.appendChild(h('span', '', m));
+          right.appendChild(it);
+        });
+        grid.append(left, right);
+        r.appendChild(grid);
+        return r;
+      }
       const rightEls = [], place = [];
       shuffled(s.pairs, 3).forEach(([p, orig], k) => {
         const it = h('div', 'mitem mright');
@@ -341,13 +365,14 @@
   /* ---------- toggles ---------- */
   function setFlag(cls, btn, on) {
     body.classList.toggle(cls, !on);
-    $(btn).classList.toggle('on', on);
+    if ($(btn)) $(btn).classList.toggle('on', on);
     fit();
   }
-  let pyOn = store.get('slidesPinyin', '1') === '1';
-  let meanOn = store.get('slidesMean', '1') === '1';
-  function togglePy() { pyOn = !pyOn; store.set('slidesPinyin', pyOn ? '1' : '0'); setFlag('no-py', 'b-py', pyOn); }
+  let pyOn = canPy && store.get('slidesPinyin', '1') === '1';
+  let meanOn = canMean && store.get('slidesMean', '1') === '1';
+  function togglePy() { if (!canPy) return; pyOn = !pyOn; store.set('slidesPinyin', pyOn ? '1' : '0'); setFlag('no-py', 'b-py', pyOn); }
   function toggleMean() {
+    if (!canMean) return;
     meanOn = !meanOn; store.set('slidesMean', meanOn ? '1' : '0'); setFlag('no-mean', 'b-mean', meanOn);
     if (step > 0 && step < steps.length && skippable(step - 1)) { step++; paint(); }   // do not leave an empty bubble on screen
   }
@@ -407,7 +432,7 @@
     (e.clientX < window.innerWidth * 0.28) ? prev() : next();
   });
   $('blank').addEventListener('click', toggleBlank);
-  const wire = (id, fn) => $(id).addEventListener('click', (e) => { fn(); e.currentTarget.blur(); });
+  const wire = (id, fn) => $(id) && $(id).addEventListener('click', (e) => { fn(); e.currentTarget.blur(); });
   wire('b-prev', prev); wire('b-next', next); wire('b-all', showAll); wire('b-py', togglePy); wire('b-mean', toggleMean);
   wire('b-sound', toggleSound); wire('b-ov', openOverview); wire('b-theme', toggleTheme); wire('b-fs', toggleFs);
   wire('b-help', () => { ov.hidden = true; help.hidden = !help.hidden; });

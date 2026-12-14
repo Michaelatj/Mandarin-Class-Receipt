@@ -141,6 +141,11 @@ def _allowed_levels(user):
     return {a.level for a in BonusAccess.query.filter_by(student_id=user.id).all()} & set(LEVELS)
 
 
+def _speaking():
+    from ..services import speaking
+    return speaking
+
+
 def guard(json_response=False):
     def decorator(fn):
         @wraps(fn)
@@ -173,8 +178,15 @@ def lobby():
     allowed = _allowed_levels(user)
     cards = [{"level": lv, "name": LEVELS[lv]["name"], "zh": LEVELS[lv]["zh"], "intro": LEVELS[lv]["intro"],
               "open": lv in allowed, "words": len(_entries(lv))} for lv in sorted(LEVELS)]
+    shared = 0                                    # slide decks the teacher shared with this student
+    if user.role == "student":
+        try:
+            from ..services.slides_share import shared_decks
+            shared = len(shared_decks(user))
+        except Exception:
+            db.session.rollback()
     resp = make_response(render_template("hsk/lobby.html", home=_home(user), cards=cards,
-                                         any_open=bool(allowed)))
+                                         any_open=bool(allowed), slides_shared=shared))
     resp.headers["Cache-Control"] = "no-store"
     return resp
 
@@ -201,7 +213,29 @@ def index(user, level):
         })
     return _page("hsk/index.html", user, level, back=url_for("hsk.lobby"), themes=themes, total=len(entries),
                  all_ns=[e["n"] for e in entries], level_zh=LEVELS[level]["zh"],
-                 intro=LEVELS[level]["intro"])
+                 intro=LEVELS[level]["intro"], speaking_count=len(_speaking().load(level)["lessons"]))
+
+
+@hsk_bp.route("/hsk<int:level>/speaking")
+@guard()
+def speaking(user, level):
+    """Speaking in real life, Taiwan version: the list of situations of this level."""
+    from ..services import speaking as spk
+    data = spk.load(level)
+    return _page("hsk/speaking.html", user, level, back=url_for("hsk.index", level=level),
+                 sp_intro=data["intro"], lessons=data["lessons"], cheat=spk.cheat_sheet(level))
+
+
+@hsk_bp.route("/hsk<int:level>/speaking/<lesson_id>")
+@guard()
+def speaking_lesson(user, level, lesson_id):
+    from ..services import speaking as spk
+    lesson = spk.get(level, lesson_id)
+    if not lesson:
+        abort(404)
+    prev_l, next_l = spk.neighbours(level, lesson_id)
+    return _page("hsk/speaking_lesson.html", user, level, back=url_for("hsk.speaking", level=level),
+                 lesson=lesson, prev_l=prev_l, next_l=next_l)
 
 
 @hsk_bp.route("/hsk<int:level>/flashcards")
