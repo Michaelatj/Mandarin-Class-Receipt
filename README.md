@@ -46,6 +46,12 @@ The app has two roles, chosen when registering: **teacher** and **student**. Eac
 - What is switched off is **removed on the server** (`services/slides_logic.for_student`) before the slides are sent, so it cannot be read in the browser's developer tools. For reorder the words are shuffled on the server and for matching the words and the meanings are sent as two separate lists. *Preview as student* shows exactly what students get.
 - Stored in one table, `slide_deck` (created automatically on start-up, no migration). Sharing uses two more small tables, `slide_share` and `slide_share_student`.
 
+### Reporting mistakes in the material
+
+- A 🚩 button on the word list, the all-words popup, flashcards, games, Story time, the Speaking lessons and the slides lets anyone logged in tick what is wrong (hanzi, pinyin, meaning, explanation too short, example, question, audio) and add a note.
+- Teachers open *Bonus Courses → Laporan kesalahan materi* (`/reports`), download the open reports as Markdown (all, or one HSK level), and mark them fixed.
+- Stored in one table, `content_report`, created automatically on start-up on Vercel. Locally run `python migrate_new_tables.py` once.
+
 ### Speaking in real life · Taiwan (HSK 1 to 4)
 
 - Each level page has a *Speaking · Taiwan* tile: `/hsk<level>/speaking` lists 5 situations, `/hsk<level>/speaking/<id>` is the lesson (dialogue, key phrases, Taiwan vs Beijing words, accent tips, culture tips, speaking task).

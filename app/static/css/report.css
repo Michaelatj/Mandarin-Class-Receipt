@@ -1,0 +1,21 @@
+/* report.css - report button and form. Works in the site theme (--surface) and in the slide presenter (--panel). */
+.rp-flag { appearance: none; border: 1px solid var(--border, var(--line, #ccc)); background: transparent; color: inherit; border-radius: 8px; padding: 2px 8px; font-size: .85rem; line-height: 1.6; cursor: pointer; opacity: .65; }
+.rp-flag:hover, .rp-flag:focus-visible { opacity: 1; }
+.rp-dlg { border: 1px solid var(--border, var(--line, #ccc)); border-radius: 16px; padding: 0; width: min(440px, 92vw); max-height: 90vh; background: var(--surface, var(--panel, #fff)); color: var(--text, #1c1814); cursor: default; }
+.rp-dlg::backdrop { background: rgba(0, 0, 0, .55); }
+.rp-form { display: grid; gap: 10px; padding: 18px; font: 400 15px/1.45 var(--font-body, system-ui, sans-serif); text-align: left; }
+.rp-title { font-weight: 700; font-size: 17px; }
+.rp-what { font-size: 20px; overflow-wrap: anywhere; }
+.rp-cats { display: grid; gap: 6px; }
+.rp-cat { display: flex; gap: 10px; align-items: center; cursor: pointer; margin: 0; }
+.rp-cat input { width: 18px; height: 18px; flex: none; margin: 0; }
+.rp-level[hidden] { display: none; }
+.rp-level select, .rp-note { font: inherit; color: inherit; background: transparent; border: 1px solid var(--border, var(--line, #ccc)); border-radius: 8px; padding: 6px 10px; }
+.rp-level select option { color: #1c1814; background: #fff; }
+.rp-note { width: 100%; box-sizing: border-box; resize: vertical; }
+.rp-msg { min-height: 1.4em; color: var(--red, #c0392b); font-size: 14px; }
+.rp-msg.ok { color: var(--green, #1f8a4c); }
+.rp-acts { display: flex; justify-content: flex-end; gap: 8px; }
+.rp-btn { font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--border, var(--line, #ccc)); background: transparent; color: inherit; cursor: pointer; }
+.rp-send { background: #b8860b; border-color: #b8860b; color: #fff; }
+.rp-send:disabled { opacity: .5; cursor: default; }

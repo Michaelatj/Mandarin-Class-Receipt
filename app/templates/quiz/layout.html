@@ -5,6 +5,8 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/quiz.css') + '?v=10' }}">
 {# Di dalam shell, kontrol bahasa/tema mengambang tidak dipakai (ada di Settings). #}
 <style>.lang-bar, .theme-btn { display: none; }</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/report.css') + '?v=1' }}">
+<script src="{{ url_for('static', filename='js/report.js') + '?v=1' }}" defer></script>
 {% endblock %}
 
 {% block page_content %}

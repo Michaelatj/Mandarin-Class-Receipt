@@ -4,7 +4,7 @@
 {% block qz_attrs %}data-page="hsk-theme"{% endblock %}
 {% block head_extra %}
 {{ super() }}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/hsk.css') + '?v=9' }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hsk.css') + '?v=10' }}">
 {% endblock %}
 
 {% block qz_body %}
@@ -32,6 +32,8 @@
         <input type="search" id="hk-filter" class="hk-input" placeholder="Search in this theme" autocomplete="off" aria-label="Search in this theme">
       </label>
       <label class="hk-check"><input type="checkbox" id="hk-only-unknown"> Not mastered only</label>
+      <button type="button" class="hk-iconbtn" data-zoom="-1" aria-label="Smaller text" title="Smaller text">A−</button>
+        <button type="button" class="hk-iconbtn" data-zoom="1" aria-label="Bigger text" title="Bigger text">A+</button>
     </div>
     <div id="hk-list" class="hk-list"></div>
     <div id="hk-empty" class="hk-empty" hidden>No matching words</div>
@@ -46,6 +48,8 @@
       </div>
       <div class="hk-pbar-r">
         <button type="button" class="hk-chip on" id="hk-practice-unknown" aria-pressed="true"><svg class="hk-i"><use href="#i-check"/></svg>Not mastered only</button>
+        <button type="button" class="hk-iconbtn" data-zoom="-1" aria-label="Smaller text" title="Smaller text">A−</button>
+        <button type="button" class="hk-iconbtn" data-zoom="1" aria-label="Bigger text" title="Bigger text">A+</button>
         <button type="button" class="hk-iconbtn" id="hk-shuffle" aria-label="Shuffle" title="Shuffle"><svg class="hk-i"><use href="#i-shuffle"/></svg></button>
       </div>
     </div>
@@ -56,6 +60,7 @@
 
       <div class="hk-stage" id="fc-stage">
         <button type="button" class="hk-listen" id="fc-speak" hidden aria-label="Listen" title="Listen"><svg class="hk-i"><use href="#i-volume"/></svg></button>
+        <button type="button" class="hk-listen hk-report" id="fc-report" data-report aria-label="Report a mistake" title="Report a mistake">🚩</button>
         <div class="hk-card" id="fc-card" tabindex="0" role="button" aria-label="Flip card">
           <div class="hk-face hk-front">
             <div class="hk-face-main" id="fc-front"></div>
@@ -100,4 +105,4 @@
 <script type="application/json" id="hsk-data">{{ items|tojson }}</script>
 {% endblock %}
 
-{% block page_scripts %}<script src="{{ url_for('static', filename='js/hsk.js') + '?v=11' }}"></script>{% endblock %}
+{% block page_scripts %}<script src="{{ url_for('static', filename='js/hsk.js') + '?v=12' }}"></script>{% endblock %}

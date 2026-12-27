@@ -216,11 +216,18 @@
         zh.appendChild(slot);
         zh.appendChild(document.createTextNode(it.zh.slice(at + 2)));
         body.appendChild(zh);
+        // pinyin (answer left blank) and meaning are there from the start; the tap swaps in the full pinyin
+        const on = [ans], off = [blank];
+        if (it.hintPinyin || it.pinyin) {
+          const line = h('div', 'py'), both = h('span', 'fill-py');
+          const hint = h('span', '', it.hintPinyin || ''), full = h('span', 'fxs', it.pinyin || '');
+          both.append(hint, full); line.appendChild(both); body.appendChild(line);
+          if (it.pinyin) { on.push(full); off.push(hint); }
+        }
+        if (it.id) body.appendChild(h('div', 'mean', it.id));
         if (!hasAnswer) { row.appendChild(body); list.appendChild(row); return; }
         const rev = h('div', 'reveal fx');
-        if (it.pinyin) rev.appendChild(h('div', 'py', it.pinyin));
-        if (it.id) rev.appendChild(h('div', 'mean', it.id));
-        rev._on = [ans]; rev._off = [blank];
+        rev._on = on; rev._off = off;
         rev.dataset.say = it.zh.replace('＿＿', it.answer);
         body.appendChild(rev);
         row.appendChild(body);
@@ -239,12 +246,17 @@
         row.appendChild(h('span', 'num', String(i + 1)));
         const body = h('div', 'qbody');
         const chips = h('div', 'chips');
-        (it.scrambled ? it.chunks.map((c) => [c]) : shuffled(it.chunks, i)).forEach(([c]) => chips.appendChild(h('span', 'chip', c)));
+        (it.scrambled ? it.chunks.map((c, k) => [c, k]) : shuffled(it.chunks, i)).forEach(([c, k]) => {
+          const chip = h('span', 'chip'), py = (it.chunksPinyin || [])[k];
+          chip.appendChild(h('span', '', c));
+          if (py) chip.appendChild(h('span', 'py', py));
+          chips.appendChild(chip);
+        });
         body.appendChild(chips);
+        if (it.id) body.appendChild(h('div', 'mean', it.id));
         if (!it.zh) { row.appendChild(body); list.appendChild(row); return; }     // students without the answer
         const rev = h('div', 'reveal fx');
         rev.appendChild(zhBlock({ zh: it.zh, pinyin: it.pinyin }));
-        if (it.id) rev.appendChild(h('div', 'mean', it.id));
         body.appendChild(rev);
         row.appendChild(body);
         list.appendChild(row);
@@ -311,7 +323,17 @@
     const room = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     let v = 1;
     slideEl.style.setProperty('--fs', 1);
-    while (v > 0.45 && kid.offsetHeight > room) { v -= 0.04; slideEl.style.setProperty('--fs', v.toFixed(2)); }
+    slideEl.style.setProperty('--zoom', 1);       // fit at normal size first, then apply the chosen text size
+    const floor = window.innerWidth <= 700 ? 0.85 : 0.45;   // on a phone: scroll rather than tiny text
+    while (v > floor && kid.offsetHeight > room) { v -= 0.04; slideEl.style.setProperty('--fs', v.toFixed(2)); }
+    slideEl.style.setProperty('--zoom', zoom);
+  }
+  let zoom = Math.min(2, Math.max(0.8, parseFloat(store.get('slidesZoom', '1')) || 1));
+  function setZoom(z) {
+    zoom = Math.round(Math.min(2, Math.max(0.8, z)) * 100) / 100;
+    store.set('slidesZoom', String(zoom));
+    fit();
+    toast('Text size ' + Math.round(zoom * 100) + '%');
   }
 
   function paint() {
@@ -330,6 +352,8 @@
   function mount(i, stepTo) {
     idx = clamp(i);
     const s = slides[idx];
+    slideEl.dataset.step = 0;                 // before the new slide is styled, or its answer flashes green
+    stage.scrollTop = 0;
     slideEl.replaceChildren((build[s.type] || build.title)(s));
     slideEl.classList.remove('enter'); void slideEl.offsetWidth; slideEl.classList.add('enter');
     steps = [...slideEl.querySelectorAll('.fx')];
@@ -340,8 +364,9 @@
 
   // a step that only shows an Indonesian line means nothing while "Arti" is off: do not stop on it
   const skippable = (i) => body.classList.contains('no-mean') && steps[i] && steps[i].dataset.meanstep;
+  const follow = () => { if (zoom > 1 && step > 0 && steps[step - 1]) steps[step - 1].scrollIntoView({ block: 'nearest' }); };   // big text can push it below the screen
   function next() {
-    if (step < steps.length) { step++; while (step < steps.length && skippable(step - 1)) step++; paint(); }
+    if (step < steps.length) { step++; while (step < steps.length && skippable(step - 1)) step++; paint(); follow(); }
     else if (idx < slides.length - 1) mount(idx + 1, 0);
   }
   function prev() {
@@ -436,6 +461,11 @@
   wire('b-prev', prev); wire('b-next', next); wire('b-all', showAll); wire('b-py', togglePy); wire('b-mean', toggleMean);
   wire('b-sound', toggleSound); wire('b-ov', openOverview); wire('b-theme', toggleTheme); wire('b-fs', toggleFs);
   wire('b-help', () => { ov.hidden = true; help.hidden = !help.hidden; });
+  wire('b-zoom-in', () => setZoom(zoom + 0.15)); wire('b-zoom-out', () => setZoom(zoom - 0.15));
+  if ($('b-report')) $('b-report')._report = () => ({
+    source: 'slide', ref: hud.dataset.deck + ':' + idx,
+    title: (document.title.split(' · ')[0] + ' - slide ' + (idx + 1)),
+  });
 
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -456,6 +486,10 @@
       case 'o': case 'O': ov.hidden ? openOverview() : closeOverlays(); break;
       case 't': case 'T': toggleTheme(); break;
       case 'f': case 'F': toggleFs(); break;
+      case '+': case '=': setZoom(zoom + 0.15); break;
+      case '-': case '_': setZoom(zoom - 0.15); break;
+      case '0': setZoom(1); break;
+      case 'r': case 'R': $('b-report').click(); break;
       case '?': help.hidden = !help.hidden; ov.hidden = true; break;
       default: return;
     }

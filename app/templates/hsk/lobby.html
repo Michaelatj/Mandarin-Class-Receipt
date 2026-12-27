@@ -4,7 +4,7 @@
 {% block qz_attrs %}data-page="hsk-lobby"{% endblock %}
 {% block head_extra %}
 {{ super() }}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/hsk.css') + '?v=9' }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hsk.css') + '?v=10' }}">
 {% endblock %}
 
 {% block qz_body %}
@@ -41,6 +41,9 @@
     <span class="hk-course-foot"><span>{{ slides_shared }} deck{{ '' if slides_shared == 1 else 's' }}</span><span class="hk-course-go">Open</span></span>
   </a>{% endif %}
 </div>
+{% if shell_user and shell_user.role == 'teacher' %}
+<p><a class="btn bgh bsm" href="{{ url_for('reports.index') }}" data-no-i18n>🚩 Laporan kesalahan materi{% if open_reports %} ({{ open_reports }}){% endif %}</a></p>
+{% endif %}
 {% if not any_open %}
 <p class="qz-hint-text hk-foot">Nothing is unlocked for your account yet.</p>
 {% endif %}

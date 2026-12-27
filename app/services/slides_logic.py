@@ -277,6 +277,8 @@ def summary(slides):
 import copy
 import random
 
+from .pinyin_hints import add_hints
+
 
 def _scramble(items, rnd):
     """A shuffled copy that is never in the original order."""
@@ -300,7 +302,7 @@ def _drop(items, *keys):
 def for_student(slides, pinyin=True, meaning=True, answers=False, seed=0):
     """Return a copy of the slides with everything the teacher switched off removed."""
     out = []
-    for n, s in enumerate(copy.deepcopy(slides or [])):
+    for n, s in enumerate(copy.deepcopy(add_hints(slides))):
         kind = s.get("type")
         rnd = random.Random(f"{seed}-{n}")
         if not pinyin:
@@ -342,21 +344,26 @@ def for_student(slides, pinyin=True, meaning=True, answers=False, seed=0):
 
         elif kind == "fill":
             if not answers:
-                _drop(s.get("items", []), "answer", "pinyin", "id")        # the full sentence's pinyin/meaning give it away
-            else:
-                if not pinyin: _drop(s.get("items", []), "pinyin")
-                if not meaning: _drop(s.get("items", []), "id")
+                _drop(s.get("items", []), "answer", "pinyin")     # full pinyin gives it away, "hintPinyin" has a blank
+            if not pinyin: _drop(s.get("items", []), "pinyin", "hintPinyin")
+            if not meaning: _drop(s.get("items", []), "id")
 
         elif kind == "reorder":
             for i, it in enumerate(s.get("items", [])):
+                if not pinyin:
+                    it.pop("pinyin", None); it.pop("chunksPinyin", None)
+                if not meaning:
+                    it.pop("id", None)
                 if not answers:
-                    it["chunks"] = _scramble(it.get("chunks", []), random.Random(f"{seed}-{n}-{i}"))
+                    chunks = it.get("chunks", [])
+                    py = it.get("chunksPinyin") or [""] * len(chunks)
+                    mixed = _scramble(list(zip(chunks, py)), random.Random(f"{seed}-{n}-{i}"))
+                    it["chunks"] = [c for c, _ in mixed]
+                    if it.get("chunksPinyin"):
+                        it["chunksPinyin"] = [p for _, p in mixed]
                     it["scrambled"] = True                                   # the page must not shuffle again
-                    for k in ("zh", "pinyin", "id"):
+                    for k in ("zh", "pinyin"):
                         it.pop(k, None)
-                else:
-                    if not pinyin: it.pop("pinyin", None)
-                    if not meaning: it.pop("id", None)
 
         elif kind == "match":
             pairs = s.get("pairs", [])

@@ -8,8 +8,8 @@ html, body { height: 100%; margin: 0; }
 body.pz { background: var(--bg); color: var(--text); font-family: var(--font-body); overflow: hidden; -webkit-font-smoothing: antialiased; }
 
 /* ---------- stage ---------- */
-#stage { position: fixed; inset: 0 0 26px 0; display: flex; align-items: center; justify-content: center; padding: 3.2vh 5vw 1vh; cursor: pointer; }
-.slide { --u: min(2.45vh, 1.5vw); --fs: 1; font-size: calc(var(--u) * var(--fs)); width: 100%; max-width: 1500px; }
+#stage { position: fixed; inset: 0 0 26px 0; display: flex; align-items: flex-start; justify-content: center; padding: 3.2vh 5vw 1vh; cursor: pointer; overflow-y: auto; }
+.slide { --u: max(14px, min(2.45vh, 1.5vw)); --fs: 1; --zoom: 1; font-size: calc(var(--u) * var(--fs) * var(--zoom)); width: 100%; max-width: 1500px; margin: auto 0; }   /* auto margins: centred, and still scrollable when bigger than the screen */
 .slide.enter { animation: sl-in .28s ease both; }
 @keyframes sl-in { from { opacity: 0; transform: translateY(1.2vh); } to { opacity: 1; transform: none; } }
 
@@ -108,7 +108,7 @@ body.no-mean .bubble .zhbox { margin-top: 0; padding-top: 0; border-top: 0; }   
 .help dt { color: var(--gold); font-weight: 600; } .help dd { margin: 0; color: var(--text2); }
 .ov-note { font-size: .8rem; color: var(--text3); margin: 1rem 0 0; line-height: 1.5; }
 
-@media (max-width: 700px) { .hud-title { display: none; } .hud-btn { padding: .3rem .5rem; } .turn { max-width: 100%; } }
+@media (max-width: 700px) { .hud-title, .hud-grow { display: none; } .hud { flex-wrap: wrap; justify-content: center; } .hud-btn { padding: .3rem .5rem; } .turn { max-width: 100%; } .slide { --u: max(16px, 4.2vw); } #stage { padding-left: 3vw; padding-right: 3vw; } }
 @media (prefers-reduced-motion: reduce) { .fx, .fx.on, .fxs, .fxs.on, .slide.enter { transition: none; animation: none; } }
 
 .explain:empty { display: none; }
@@ -154,3 +154,15 @@ body.no-mean .bubble .zhbox { margin-top: 0; padding-top: 0; border-top: 0; }   
 .mbadge { flex: none; color: var(--green); font-size: 1.2em; }
 .vnote { margin-top: .25em; font-size: .8em; color: var(--text3); }
 @media (max-width: 700px) { .matchgrid { grid-template-columns: 1fr; } }
+
+/* ---------- pinyin and meaning under example sentences: large enough to read from the back ---------- */
+.pt .py, .para .py { font-size: 1.1em; }
+.pt .mean, .para .mean { font-size: 1.2em; }
+
+/* ---------- exercises: pinyin and meaning before the answer ---------- */
+.fill-py { display: inline-grid; }
+.fill-py > * { grid-area: 1 / 1; }
+.qbody .py { font-size: 1.05em; }
+.qbody .mean { font-size: 1.1em; }
+.chip { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.3; }
+.chip .py { font-family: var(--font-body); font-weight: 400; font-size: .55em; }

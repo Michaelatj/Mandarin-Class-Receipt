@@ -72,6 +72,21 @@
   function speak(t) { if (window.AudioKit) window.AudioKit.speak(t, say); else say('This browser cannot read aloud. Try Chrome or Safari.'); }
   function hush() { try { if (canSpeak) speechSynthesis.cancel(); } catch (e) {} }
 
+  /* text size of the example sentences, words and explanations (saved on this device) */
+  let zoom = 1;
+  try { zoom = parseFloat(localStorage.getItem('hkZoom')) || 1; } catch (e) {}
+  function setZoom(z) {
+    zoom = Math.round(Math.min(1.8, Math.max(0.85, z)) * 100) / 100;
+    document.documentElement.style.setProperty('--hk-zoom', zoom);
+    try { localStorage.setItem('hkZoom', String(zoom)); } catch (e) {}
+  }
+  setZoom(zoom);
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-zoom]');
+    if (b) setZoom(zoom + 0.15 * Number(b.dataset.zoom));
+  });
+  const reportWord = (e) => ({ source: 'word', level: Number(LEVEL), ref: e.n, title: e.hanzi });
+
   /* ── small helpers shared by the keyboard code ── */
   const isTyping = (t) => !!(t && t.closest && t.closest('input, textarea, select, [contenteditable="true"]'));
   const hasMod = (ev) => ev.ctrlKey || ev.metaKey || ev.altKey;
@@ -237,6 +252,10 @@
       act.appendChild(pill('volume', 'Word', () => speak(e.hanzi)));
       act.appendChild(pill('volume', 'Sentence', () => speak(e.sentence[0])));
     }
+    [['A−', -1, 'Smaller text'], ['A+', 1, 'Bigger text']].forEach(([label, dir, title]) => {
+      const b = el('button', 'hk-pill', label); b.type = 'button'; b.title = title; b.dataset.zoom = dir; act.appendChild(b);
+    });
+    const rp = el('button', 'hk-pill', '🚩 Report'); rp.type = 'button'; rp.setAttribute('data-report', ''); rp._report = reportWord(e); act.appendChild(rp);
     const kb = el('button', 'hk-pill hk-pill-main'); kb.type = 'button';
     function paintKb() {
       const k = known.has(e.n);
@@ -454,6 +473,7 @@
       $('fc-sen-zh').textContent = e.sentence[0];
       $('fc-sen-py').textContent = e.sentence[1];
       $('fc-sen-id').textContent = e.sentence[2];
+      if ($('fc-report')) $('fc-report')._report = reportWord(e);
     }
     /* Show another card without a visible jump:
        - a flipped card turns back first, and the new words are only written once the card is edge-on,

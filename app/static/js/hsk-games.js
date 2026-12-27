@@ -86,6 +86,11 @@
     return list;
   }
 
+  /* report button (HSK words and stories only, not the teacher's own sets) */
+  const flag = (payload) => /^[0-9]+$/.test(LEVEL)
+    ? `<button type="button" class="rp-flag" data-report="${esc(JSON.stringify(Object.assign({ level: Number(LEVEL) }, payload)))}" title="Laporkan kesalahan" aria-label="Laporkan kesalahan">🚩</button>` : '';
+  const flagWord = (w, title) => flag({ source: 'word', ref: w.n, title });
+
   /* 4 answers: the right one and 3 other words, preferably from the same theme, all different */
   function choices(w, field) {
     const key = (x) => field === 'arti' ? short(x).toLowerCase() : x.hanzi;
@@ -109,7 +114,7 @@
       : `<div class="gm-meaning">${esc(short(w))}</div>`;
     const opts = choices(w, field).map((o, i) =>
       `<button type="button" class="gm-opt ${mode === 'id' ? 'zh' : ''}" data-k="${i + 1}" data-n="${esc(o.n)}">${esc(mode === 'zh' ? short(o) : o.hanzi)}${mode === 'id' ? `<div class="gm-pinyin">${esc(o.pinyin)}</div>` : ''}</button>`).join('');
-    return { html: `<div class="card gm-q">${prompt}</div><div class="gm-opts">${opts}</div>` };
+    return { html: `<div class="card gm-q">${prompt}${flagWord(w, mode === 'zh' ? w.hanzi : short(w))}</div><div class="gm-opts">${opts}</div>` };
   }
 
   /* ---------- finish ---------- */
@@ -125,7 +130,7 @@
     if (res && res.msg) lines = lines.concat('<b>⭐ ' + esc(res.msg) + '</b>');   // game sets: points and badge news
     if (res && res.rank) lines = lines.concat('🏆 Rank #' + Number(res.rank) + ' of ' + Number(res.players) + ' in this game');   // game sets: where this score stands
     const review = (wrong || []).length
-      ? `<div class="gm-review"><b style="font-size:1.05rem;font-family:inherit">Words to review</b>${wrong.map((w) => `<div><b>${esc(w.hanzi)}</b><span class="py">${esc(w.pinyin)} · </span>${esc(w.arti)}</div>`).join('')}</div>` : '';
+      ? `<div class="gm-review"><b style="font-size:1.05rem;font-family:inherit">Words to review</b>${wrong.map((w) => `<div><b>${esc(w.hanzi)}</b><span class="py">${esc(w.pinyin)} · </span>${esc(w.arti)} ${flagWord(w, w.hanzi)}</div>`).join('')}</div>` : '';
     stage.innerHTML = `<div class="card gm-end">
       <h2>${great ? 'Excellent! 太棒了!' : 'Finished! 加油!'}</h2>
       <div class="gm-big">${score}</div>
@@ -374,7 +379,7 @@
       for (let i = 0; i < 60 && !q; i++) q = build(next());
       if (!q) { notice('Not enough suitable words in this selection. Try "All words".'); backToMenu(); return; }
       cur = q; locked = false; n++; $('q-n').textContent = n;
-      $('q-box').innerHTML = `<div class="card gm-q">${q.prompt}</div><div class="gm-opts">${q.options.map((o, i) => `<button type="button" class="gm-opt zh" data-k="${i + 1}" data-n="${esc(o.n)}">${esc(o.hanzi)}<div class="gm-pinyin">${esc(o.pinyin)}</div></button>`).join('')}</div><div class="gm-reveal" id="q-rev"></div>`;
+      $('q-box').innerHTML = `<div class="card gm-q">${q.prompt}<div>${flagWord(q.word, 'Soal ini')}</div></div><div class="gm-opts">${q.options.map((o, i) => `<button type="button" class="gm-opt zh" data-k="${i + 1}" data-n="${esc(o.n)}">${esc(o.hanzi)}<div class="gm-pinyin">${esc(o.pinyin)}</div></button>`).join('')}</div><div class="gm-reveal" id="q-rev"></div>`;
     }
     $('q-box').addEventListener('click', (e) => {
       const b = e.target.closest('.gm-opt'); if (!b || locked) return; locked = true;
@@ -526,7 +531,9 @@
         if (n.end) return ending(id, n);
         if (trail[trail.length - 1] !== id) trail.push(id);
         const step = trail.length;
-        stage.innerHTML = `<div class="gm-bar"><b>${S.icon} ${esc(S.title)}</b><span class="gm-spacer"></span>${step > 1 ? '<button type="button" class="btn bgh bsm" id="st-prev">↩ Previous</button>' : ''}<button type="button" class="btn bgh bsm" id="gm-quit">Back</button></div>
+        stage.innerHTML = `<div class="gm-bar"><b>${S.icon} ${esc(S.title)}</b><span class="gm-spacer"></span>${flag({ source: 'story', ref: i + ':' + id, title: S.title + ' - scene ' + step,
+          context: { story: S.title, node: id, intro: step === 1 ? S.intro : '', narr: n.narr || '', who: n.say.who, zh: n.say.zh, pinyin: n.say.py, id: n.say.id,
+            options: n.opts.map((o) => [o.zh, o.py, o.id].join(' | ')).join(' // ') } })}${step > 1 ? '<button type="button" class="btn bgh bsm" id="st-prev">↩ Previous</button>' : ''}<button type="button" class="btn bgh bsm" id="gm-quit">Back</button></div>
           <div class="st-dots" aria-label="Scene ${step}"><span class="st-step">Scene ${step}</span><i class="on"></i>${'<i class="on"></i>'.repeat(Math.min(step - 1, 7))}${'<i></i>'.repeat(Math.max(0, 5 - step))}</div>
           <div class="st-card">${step === 1 ? `<p class="st-narr">${esc(S.intro)}</p>` : ''}${n.narr ? `<p class="st-narr">${esc(n.narr)}</p>` : ''}
             <div class="st-say"><span class="st-who">💬 ${esc(n.say.who)}</span><span class="zh" lang="zh">${esc(n.say.zh)}</span><span class="py">${esc(n.say.py)}</span><span class="id">${esc(n.say.id)}</span></div>
@@ -542,7 +549,7 @@
         saveEnding(i, id);
         const icon = { good: '🌟', ok: '🙂', bad: '🌧️' }[n.end], f = found(i);
         const all = f >= N ? `<span class="st-msg" style="display:block"><b>🏅 All ${N} endings found!</b>You have seen every way this story can end.</span>` : '';
-        finish('story', PTS[n.end], [`${icon} <b>${esc(n.title)}</b> (ending ${f} of ${N} found · ${trail.length} scenes)`, `<span class="st-msg" style="display:block"><b>💡 Message to take home</b>${esc(n.msg)}</span>`, all], n.end === 'good', []);
+        finish('story', PTS[n.end], [`${icon} <b>${esc(n.title)}</b> (ending ${f} of ${N} found · ${trail.length} scenes) ${flag({ source: 'story', ref: i + ':' + id, title: S.title + ' - ' + n.title, context: { story: S.title, node: id, ending: n.title, message: n.msg } })}`, `<span class="st-msg" style="display:block"><b>💡 Message to take home</b>${esc(n.msg)}</span>`, all], n.end === 'good', []);
       }
       show(S.start);
     }

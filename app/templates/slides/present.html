@@ -4,11 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="csrf-token" content="{{ csrf_token() }}">
 <title>{{ deck.title }} · 中文课堂</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600&family=Noto+Serif+SC:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/slides-present.css') + '?v=4' }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/slides-present.css') + '?v=5' }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/report.css') + '?v=1' }}">
+<script src="{{ url_for('static', filename='js/report.js') + '?v=1' }}" defer></script>
 <script>
 /* saved look of the presenter, applied before the first paint */
 (function () { try { var t = localStorage.getItem('slidesTheme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
@@ -20,7 +23,7 @@
 
 <div id="blank" hidden></div>
 
-<header id="hud" class="hud">
+<header id="hud" class="hud" data-deck="{{ deck.id }}">
   <a class="hud-btn" href="{{ back }}" title="Back to slides">←</a>
   <span class="hud-title" data-title>{{ deck.title }}</span>
   <span class="hud-grow"></span>
@@ -29,10 +32,13 @@
   <button type="button" class="hud-btn" id="b-all" title="Show everything on this slide (A)">Show all</button>
   {% if not student or cfg.pinyin %}<button type="button" class="hud-btn" id="b-py" title="Pinyin on/off (P)">Pinyin</button>{% endif %}
   {% if not student or cfg.mean %}<button type="button" class="hud-btn" id="b-mean" title="Indonesian meaning on/off (M)">Arti</button>{% endif %}
+  <button type="button" class="hud-btn" id="b-zoom-out" title="Smaller text (-)">A−</button>
+  <button type="button" class="hud-btn" id="b-zoom-in" title="Bigger text (+)">A+</button>
   <button type="button" class="hud-btn" id="b-sound" title="Read aloud (S)">🔊</button>
   <button type="button" class="hud-btn" id="b-ov" title="All slides (O)">☰</button>
   <button type="button" class="hud-btn" id="b-theme" title="Light / dark (T)">🌓</button>
   <button type="button" class="hud-btn" id="b-fs" title="Full screen (F)">⛶</button>
+  <button type="button" class="hud-btn" id="b-report" data-report title="Laporkan kesalahan di slide ini (R)">🚩</button>
   <button type="button" class="hud-btn" id="b-help" title="Shortcuts (?)">?</button>
 </header>
 
@@ -48,6 +54,8 @@
       <dt>←</dt><dd>Back one step</dd>
       <dt>A</dt><dd>Show everything on this slide</dd>
       <dt>P / M</dt><dd>Pinyin / Indonesian meaning on or off</dd>
+      <dt>+ &nbsp; − &nbsp; 0</dt><dd>Bigger, smaller or normal text</dd>
+      <dt>R</dt><dd>Report a mistake on this slide</dd>
       <dt>S</dt><dd>Read the last shown Chinese sentence aloud</dd>
       <dt>B</dt><dd>Black screen (press again to come back)</dd>
       <dt>O</dt><dd>All slides, to jump</dd>
@@ -61,6 +69,6 @@
 <script id="deck-config" type="application/json">{{ cfg|tojson }}</script>
 <script id="deck-data" type="application/json">{{ slides|tojson }}</script>
 <script src="{{ url_for('static', filename='js/audio-kit.js') }}?v=5"></script>
-<script src="{{ url_for('static', filename='js/slides-present.js') + '?v=4' }}"></script>
+<script src="{{ url_for('static', filename='js/slides-present.js') + '?v=5' }}"></script>
 </body>
 </html>

@@ -1,0 +1,81 @@
+{% extends "quiz/layout.html" %}
+{% block qz_title %}Laporan kesalahan{% endblock %}
+{% block qz_back %}Bonus Courses{% endblock %}
+{% block head_extra %}
+{{ super() }}
+<style>
+  .rl-top, .rl-acts, .rl-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .rl-head { justify-content: space-between; margin: 22px 0 8px; }
+  .rl-item { margin-bottom: 10px; overflow-wrap: anywhere; }
+  .rl-title { font-size: 1.3rem; font-weight: 700; }
+  .rl-meta { color: var(--text3); font-size: .95rem; }
+  .rl-note { white-space: pre-wrap; margin: 6px 0; }
+  .rl-item pre { white-space: pre-wrap; font-size: .85rem; max-height: 280px; overflow: auto; }
+  .rl-acts { margin-top: 8px; }
+</style>
+{% endblock %}
+
+{% block qz_body %}
+<div data-no-i18n>
+  <div class="qz-head"><div>
+    <h1 class="qz-h1">🚩 Laporan kesalahan</h1>
+    <p class="qz-sub">{{ total }} laporan {{ 'terbuka' if status == 'open' else 'sudah diperbaiki' }}. Unduh Markdown-nya, lalu kirim ke AI untuk dicek dan diperbaiki.</p>
+  </div></div>
+
+  <div class="rl-top">
+    <a class="btn bgh bsm" href="{{ url_for('reports.index') }}">Terbuka</a>
+    <a class="btn bgh bsm" href="{{ url_for('reports.index', status='fixed') }}">Sudah diperbaiki</a>
+    {% if status == 'open' and total %}
+    <a class="btn qz-btn-gold bsm" href="{{ url_for('reports.export') }}">⬇ Unduh semua (.md)</a>
+    <button type="button" class="btn bgh bsm" data-copy="{{ url_for('reports.export') }}">📋 Salin semua</button>
+    {% endif %}
+  </div>
+
+  {% for level, level_name, items in groups %}
+  <div class="rl-head">
+    <h2 class="gm-h2">{{ level_name }} ({{ items|length }})</h2>
+    {% if status == 'open' %}<a class="btn bgh bsm" href="{{ url_for('reports.export', level=level) }}">⬇ {{ level_name }} (.md)</a>{% endif %}
+  </div>
+  {% for r in items %}
+  <div class="card rl-item">
+    <div class="rl-title">{{ r.title }}</div>
+    <div class="rl-meta">{{ sources[r.source] }} · dilaporkan {{ names.get(r.user_id, '?') }}</div>
+    <div>{% for c in r.categories.split(',') if c %}<b>{{ cats.get(c, c) }}</b>{{ ', ' if not loop.last }}{% endfor %}</div>
+    {% if r.note %}<div class="rl-note">{{ r.note }}</div>{% endif %}
+    {% if r.snapshot %}<details><summary>Isi saat dilaporkan</summary><pre>{% for k, v in r.snapshot.items() %}{{ k }}: {{ v }}
+{% endfor %}</pre></details>{% endif %}
+    <div class="rl-acts">
+      {% if status == 'open' %}<button type="button" class="btn qz-btn-gold bsm" data-post="{{ url_for('reports.change', report_id=r.id, action='fixed') }}">✓ Sudah diperbaiki</button>
+      {% else %}<button type="button" class="btn bgh bsm" data-post="{{ url_for('reports.change', report_id=r.id, action='open') }}">Buka lagi</button>{% endif %}
+      <button type="button" class="btn bgh bsm" data-post="{{ url_for('reports.change', report_id=r.id, action='delete') }}" data-confirm="Hapus laporan ini?">Hapus</button>
+    </div>
+  </div>
+  {% endfor %}
+  {% endfor %}
+  {% if not total %}<p class="qz-hint-text">Belum ada laporan di daftar ini. Tombol 🚩 ada di daftar kata, flashcard, game, cerita, speaking, dan slide.</p>{% endif %}
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script>
+document.addEventListener('click', async (e) => {
+  const post = e.target.closest('[data-post]'), copy = e.target.closest('[data-copy]');
+  if (post) {
+    if (post.dataset.confirm && !confirm(post.dataset.confirm)) return;
+    post.disabled = true;
+    try {
+      const r = await fetch(post.dataset.post, { method: 'POST', headers: { 'X-CSRFToken': _CSRF } });
+      if (!r.ok) throw new Error();
+      location.reload();
+    } catch (err) { post.disabled = false; showToast('Gagal, coba lagi', 'err'); }
+  } else if (copy) {
+    try {
+      const r = await fetch(copy.dataset.copy);
+      if (!r.ok) throw new Error();
+      await navigator.clipboard.writeText(await r.text());
+      showToast('Tersalin');
+    } catch (err) { showToast('Tidak bisa menyalin, pakai tombol unduh', 'err'); }
+  }
+});
+</script>
+{% endblock %}

@@ -17,6 +17,7 @@ from .. import db
 from ..models import User, SlideDeck, SlideShare, SlideShareStudent
 from ..services import slides_logic as sl
 from ..services import slides_share as share
+from ..services.pinyin_hints import add_hints
 
 logger = logging.getLogger(__name__)
 slides_bp = Blueprint("slides", __name__)
@@ -97,7 +98,7 @@ def present(user, deck_id):
     deck = _own_deck(user, deck_id)
     if not deck:
         abort(404)
-    resp = render_template("slides/present.html", deck=deck, slides=deck.slides, student=False,
+    resp = render_template("slides/present.html", deck=deck, slides=add_hints(deck.slides), student=False,
                            cfg={"student": False, "pinyin": True, "mean": True}, back=url_for("slides.index"))
     return resp, 200, {"Cache-Control": "no-store"}
 
