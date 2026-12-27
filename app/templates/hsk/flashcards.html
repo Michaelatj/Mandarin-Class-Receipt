@@ -4,7 +4,7 @@
 {% block qz_attrs %}data-page="hsk-flash"{% endblock %}
 {% block head_extra %}
 {{ super() }}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/hsk.css') + '?v=10' }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hsk.css') + '?v=11' }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/hsk-games.css') + '?v=15' }}">
 {% endblock %}
 
@@ -23,8 +23,6 @@
       </div>
       <div class="hk-pbar-r">
         <button type="button" class="hk-chip on" id="hk-practice-unknown" aria-pressed="true"><svg class="hk-i"><use href="#i-check"/></svg>Not mastered only</button>
-        <button type="button" class="hk-iconbtn" data-zoom="-1" aria-label="Smaller text" title="Smaller text">A−</button>
-        <button type="button" class="hk-iconbtn" data-zoom="1" aria-label="Bigger text" title="Bigger text">A+</button>
         <button type="button" class="hk-iconbtn" id="hk-shuffle" aria-label="Shuffle" title="Shuffle"><svg class="hk-i"><use href="#i-shuffle"/></svg></button>
       </div>
     </div>
@@ -79,4 +77,4 @@
 <script type="application/json" id="hsk-data">{{ items|tojson }}</script>
 {% endblock %}
 
-{% block page_scripts %}<script src="{{ url_for('static', filename='js/hsk.js') + '?v=12' }}"></script>{% endblock %}
+{% block page_scripts %}<script src="{{ url_for('static', filename='js/hsk.js') + '?v=13' }}"></script>{% endblock %}

@@ -328,9 +328,14 @@
     while (v > floor && kid.offsetHeight > room) { v -= 0.04; slideEl.style.setProperty('--fs', v.toFixed(2)); }
     slideEl.style.setProperty('--zoom', zoom);
   }
-  let zoom = Math.min(2, Math.max(0.8, parseFloat(store.get('slidesZoom', '1')) || 1));
+  const SIZES = [0.8, 1, 1.15, 1.3, 1.5, 1.75, 2];
+  let zoom = parseFloat(store.get('slidesZoom', '1')) || 1;
+  if (!SIZES.includes(zoom)) zoom = 1;
+  if ($('b-font')) $('b-font').value = String(zoom);
+  const sizeStep = (dir) => setZoom(SIZES[Math.min(SIZES.length - 1, Math.max(0, SIZES.indexOf(zoom) + dir))]);
   function setZoom(z) {
-    zoom = Math.round(Math.min(2, Math.max(0.8, z)) * 100) / 100;
+    zoom = z;
+    if ($('b-font')) $('b-font').value = String(z);
     store.set('slidesZoom', String(zoom));
     fit();
     toast('Text size ' + Math.round(zoom * 100) + '%');
@@ -445,7 +450,7 @@
   function wake() {
     hud.classList.remove('idle');
     clearTimeout(idleTimer);
-    idleTimer = setTimeout(() => { if (!overHud) hud.classList.add('idle'); }, 2500);
+    idleTimer = setTimeout(() => { if (!overHud && document.activeElement !== $('b-font')) hud.classList.add('idle'); }, 2500);
   }
   hud.addEventListener('mouseenter', () => { overHud = true; });
   hud.addEventListener('mouseleave', () => { overHud = false; wake(); });
@@ -461,7 +466,7 @@
   wire('b-prev', prev); wire('b-next', next); wire('b-all', showAll); wire('b-py', togglePy); wire('b-mean', toggleMean);
   wire('b-sound', toggleSound); wire('b-ov', openOverview); wire('b-theme', toggleTheme); wire('b-fs', toggleFs);
   wire('b-help', () => { ov.hidden = true; help.hidden = !help.hidden; });
-  wire('b-zoom-in', () => setZoom(zoom + 0.15)); wire('b-zoom-out', () => setZoom(zoom - 0.15));
+  if ($('b-font')) $('b-font').addEventListener('change', (e) => { setZoom(Number(e.target.value)); e.target.blur(); wake(); });
   if ($('b-report')) $('b-report')._report = () => ({
     source: 'slide', ref: hud.dataset.deck + ':' + idx,
     title: (document.title.split(' · ')[0] + ' - slide ' + (idx + 1)),
@@ -469,6 +474,7 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.tagName === 'SELECT') return;     // arrows choose a font size there, not a slide
     const k = e.key;
     if (k === 'Escape') { if (overlayOpen()) closeOverlays(); else if (!$('blank').hidden) toggleBlank(); return; }
     if ((k === ' ' || k === 'Enter') && e.target.closest('button, a')) return;   // let a focused button do its own thing
@@ -486,8 +492,8 @@
       case 'o': case 'O': ov.hidden ? openOverview() : closeOverlays(); break;
       case 't': case 'T': toggleTheme(); break;
       case 'f': case 'F': toggleFs(); break;
-      case '+': case '=': setZoom(zoom + 0.15); break;
-      case '-': case '_': setZoom(zoom - 0.15); break;
+      case '+': case '=': sizeStep(1); break;
+      case '-': case '_': sizeStep(-1); break;
       case '0': setZoom(1); break;
       case 'r': case 'R': $('b-report').click(); break;
       case '?': help.hidden = !help.hidden; ov.hidden = true; break;

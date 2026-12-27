@@ -79,16 +79,16 @@
 .hk-item.open .hk-chev { transform: rotate(180deg); }
 .hk-detail { padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 10px; border-top: 1px dashed var(--border); }
 .hk-sec-label { display: flex; align-items: center; gap: 7px; font-size: 0.94rem; letter-spacing: .06em; text-transform: uppercase; color: var(--text3); margin: 10px 0 4px; }
-.hk-sec-text { font-size: calc(1em * var(--hk-zoom, 1)); line-height: 1.55; color: var(--text); }
+.hk-sec-text { line-height: 1.55; color: var(--text); }
 .hk-note { background: var(--gold-soft); border-radius: var(--radius); padding: 2px 12px 10px; }
 .hk-words { display: flex; flex-direction: column; gap: 4px; }
 .hk-word { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
-.hk-word-zh { font-family: var(--font-zh), var(--font-body); font-size: calc(1.44rem * var(--hk-zoom, 1)); }
-.hk-word-py { font-size: calc(1em * var(--hk-zoom, 1)); color: var(--text3); font-style: italic; }
-.hk-word-id { font-size: calc(1em * var(--hk-zoom, 1)); color: var(--text2); }
-.hk-sen-zh { font-family: var(--font-zh), var(--font-body); font-size: calc(1.75rem * var(--hk-zoom, 1)); line-height: 1.5; }
-.hk-sen-py { font-size: calc(1.15rem * var(--hk-zoom, 1)); color: var(--text3); font-style: italic; }
-.hk-sen-id { font-size: calc(1.15rem * var(--hk-zoom, 1)); color: var(--text2); }
+.hk-word-zh { font-family: var(--font-zh), var(--font-body); font-size: 1.44rem; }
+.hk-word-py { color: var(--text3); font-style: italic; }
+.hk-word-id { color: var(--text2); }
+.hk-sen-zh { font-family: var(--font-zh), var(--font-body); font-size: 1.75rem; line-height: 1.5; }
+.hk-sen-py { font-size: 1.15rem; color: var(--text3); font-style: italic; }
+.hk-sen-id { font-size: 1.15rem; color: var(--text2); }
 .hk-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .hk-pill { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 100px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 1.15rem; font-weight: 600; cursor: pointer; transition: border-color .15s, background .15s; }
 .hk-pill:hover { border-color: var(--gold); }
@@ -127,9 +127,9 @@
 .hk-face-sub { margin-top: 8px; font-size: 1.38rem; color: var(--text3); font-style: italic; }
 .hk-divider { width: 56px; height: 2px; border-radius: 2px; background: var(--gold); opacity: .5; margin: 18px 0 14px; }
 .hk-cardsen { display: flex; flex-direction: column; gap: 2px; }
-.hk-cardsen .hk-sen-zh { font-size: calc(1.7rem * var(--hk-zoom, 1)); }
-.hk-cardsen .hk-sen-py { font-size: calc(1.18rem * var(--hk-zoom, 1)); }
-.hk-cardsen .hk-sen-id { font-size: calc(1.25rem * var(--hk-zoom, 1)); }
+.hk-cardsen .hk-sen-zh { font-size: 1.7rem; }
+.hk-cardsen .hk-sen-py { font-size: 1.18rem; }
+.hk-cardsen .hk-sen-id { font-size: 1.25rem; }
 .hk-hint { position: absolute; bottom: 16px; display: inline-flex; align-items: center; gap: 6px; font-size: 1.02rem; color: var(--text3); }
 .hk-listen { position: absolute; z-index: 2; top: 12px; right: 12px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--surface); color: var(--text2); cursor: pointer; }
 .hk-report { right: auto; left: 12px; }
@@ -232,5 +232,3 @@ body.hk-lock { overflow: hidden; }
 .hk-row:focus-visible, .hk-pill:focus-visible, .hk-ans:focus-visible, .hk-round:focus-visible, .hk-hit:focus-visible, .hk-modal-x:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px; }
 .hk-hit:focus-visible { background: var(--gold-soft); }
 
-/* bigger text needs a taller flashcard */
-.hk-card { min-height: calc(360px * var(--hk-zoom, 1)); }

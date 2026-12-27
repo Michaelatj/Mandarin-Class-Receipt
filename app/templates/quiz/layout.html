@@ -4,7 +4,10 @@
 {% block head_extra %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/quiz.css') + '?v=10' }}">
 {# Di dalam shell, kontrol bahasa/tema mengambang tidak dipakai (ada di Settings). #}
-<style>.lang-bar, .theme-btn { display: none; }</style>
+<style>.lang-bar, .theme-btn { display: none; }
+  .qz-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .qz-font { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--text3); font-size: .95rem; }
+  .qz-font select { width: auto; margin: 0; padding: 6px 10px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }</style>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/report.css') + '?v=1' }}">
 <script src="{{ url_for('static', filename='js/report.js') + '?v=1' }}" defer></script>
 {% endblock %}
@@ -17,6 +20,15 @@
       <div class="qz-shell" {% block qz_attrs %}{% endblock %}>
         <header class="qz-top">
           <a class="qz-back" href="{{ home }}">&larr; {% block qz_back %}Back to dashboard{% endblock %}</a>
+          <label class="qz-font">Font size
+            <select id="site-font">
+              <option value="90">Small</option>
+              <option value="100" selected>Normal</option>
+              <option value="115">Large</option>
+              <option value="130">Extra large</option>
+              <option value="150">Huge</option>
+            </select>
+          </label>
         </header>
         <div class="qz-flashes">{% include 'partials/flashes.html' %}</div>
         {% block qz_body %}{% endblock %}
@@ -26,4 +38,5 @@
   {{ bottomnav(shell_user) }}
 </div>
 {{ script(shell_user) }}
+<script src="{{ url_for('static', filename='js/fontsize.js') + '?v=1' }}"></script>
 {% endblock %}
