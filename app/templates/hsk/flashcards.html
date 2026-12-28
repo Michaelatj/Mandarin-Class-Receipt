@@ -4,7 +4,7 @@
 {% block qz_attrs %}data-page="hsk-flash"{% endblock %}
 {% block head_extra %}
 {{ super() }}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/hsk.css') + '?v=9' }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hsk.css') + '?v=11' }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/hsk-games.css') + '?v=15' }}">
 {% endblock %}
 
@@ -33,6 +33,7 @@
 
       <div class="hk-stage" id="fc-stage">
         <button type="button" class="hk-listen" id="fc-speak" hidden aria-label="Listen" title="Listen"><svg class="hk-i"><use href="#i-volume"/></svg></button>
+        <button type="button" class="hk-listen hk-report" id="fc-report" data-report aria-label="Report a mistake" title="Report a mistake">🚩</button>
         <div class="hk-card" id="fc-card" tabindex="0" role="button" aria-label="Flip card">
           <div class="hk-face hk-front">
             <div class="hk-face-main" id="fc-front"></div>
@@ -76,4 +77,4 @@
 <script type="application/json" id="hsk-data">{{ items|tojson }}</script>
 {% endblock %}
 
-{% block page_scripts %}<script src="{{ url_for('static', filename='js/hsk.js') + '?v=11' }}"></script>{% endblock %}
+{% block page_scripts %}<script src="{{ url_for('static', filename='js/hsk.js') + '?v=13' }}"></script>{% endblock %}

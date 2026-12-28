@@ -470,3 +470,23 @@ class SlideShareStudent(db.Model):
     id         = db.Column(db.Integer, primary_key=True)
     deck_id    = db.Column(db.Integer, nullable=False, index=True)
     student_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False, index=True)
+
+
+class ContentReport(db.Model):
+    """One "something is wrong here" mark on study material (word, speaking line, story, slide).
+    The teacher exports the open ones as Markdown. Created automatically on start-up (db.create_all)."""
+    __tablename__ = "content_report"
+
+    id         = db.Column(db.Integer, primary_key=True)
+    user_id    = db.Column(db.Integer, db.ForeignKey("user.id", ondelete="CASCADE"), nullable=False, index=True)
+    owner_id   = db.Column(db.Integer)                                 # slides: the teacher who owns the deck
+    source     = db.Column(db.String(10), nullable=False)              # word | speaking | story | slide
+    level      = db.Column(db.Integer, nullable=False, default=0)      # HSK level, 0 = unknown
+    ref        = db.Column(db.String(80), nullable=False)              # where: word number, "lesson:dialogue:2", ...
+    title      = db.Column(db.String(200), default="")
+    categories = db.Column(db.String(200), default="")                 # comma-separated keys
+    note       = db.Column(db.String(1000), default="")
+    snapshot   = db.Column(db.JSON)                                    # the content as it was when reported
+    status     = db.Column(db.String(10), nullable=False, default="open")   # open | fixed
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow)

@@ -185,7 +185,14 @@ def lobby():
             shared = len(shared_decks(user))
         except Exception:
             db.session.rollback()
-    resp = make_response(render_template("hsk/lobby.html", home=_home(user), cards=cards,
+    open_reports = 0
+    if user.role == "teacher":
+        try:
+            from .reports import _visible
+            open_reports = _visible(user).filter_by(status="open").count()
+        except Exception:                             # table not created yet
+            db.session.rollback()
+    resp = make_response(render_template("hsk/lobby.html", home=_home(user), cards=cards, open_reports=open_reports,
                                          any_open=bool(allowed), slides_shared=shared))
     resp.headers["Cache-Control"] = "no-store"
     return resp

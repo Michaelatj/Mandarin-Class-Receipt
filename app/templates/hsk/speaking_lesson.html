@@ -9,6 +9,11 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/speaking.css') + '?v=1' }}">
 {% endblock %}
 
+{% macro flag(section, i, title, data) -%}
+  <button type="button" class="rp-flag" title="Laporkan kesalahan" aria-label="Laporkan kesalahan"
+    data-report='{{ {"source": "speaking", "level": level, "ref": lesson.id ~ ":" ~ section ~ ":" ~ i, "title": title, "context": data}|tojson }}'>🚩</button>
+{%- endmacro %}
+
 {% macro line(t, cn, py, idn) -%}
   <div class="sp-tw" lang="zh-TW">{{ t }}</div>
   <div class="sp-cn" lang="zh-CN">{{ cn }}</div>
@@ -51,6 +56,7 @@
         <div class="sp-bubble">
           <button type="button" class="sp-spk" aria-label="Putar suara">🔊</button>
           {{ line(d.tw, d.cn, d.py, d.id) }}
+          {{ flag("dialogue", loop.index, d.tw, {"tw": d.tw, "cn": d.cn, "pinyin": d.py, "id": d.id}) }}
         </div>
       </div>
       {% endfor %}
@@ -64,6 +70,7 @@
       <div class="sp-phrase" data-say="{{ p.tw }}" data-voice="tw-f">
         <button type="button" class="sp-spk" aria-label="Putar suara">🔊</button>
         {{ line(p.tw, p.cn, p.py, p.id) }}
+        {{ flag("phrases", loop.index, p.tw, {"tw": p.tw, "cn": p.cn, "pinyin": p.py, "id": p.id, "note": p.note or ""}) }}
         {% if p.note %}<div class="sp-note" data-no-i18n>{{ p.note }}</div>{% endif %}
       </div>
       {% endfor %}
@@ -90,7 +97,7 @@
           <div class="sp-zhcn" lang="zh-CN">{{ v.cn }}</div>
           <div class="sp-py">{{ v.cn_py }}</div>
         </div>
-        <div class="sp-vsmean"><span class="sp-id" data-no-i18n>{{ v.id }}</span>{% if v.note %} <span class="sp-note" data-no-i18n>{{ v.note }}</span>{% endif %}</div>
+        <div class="sp-vsmean"><span class="sp-id" data-no-i18n>{{ v.id }}</span>{% if v.note %} <span class="sp-note" data-no-i18n>{{ v.note }}</span>{% endif %} {{ flag("vs", loop.index, v.tw ~ " / " ~ v.cn, {"tw": v.tw, "tw_pinyin": v.tw_py, "cn": v.cn, "cn_pinyin": v.cn_py, "id": v.id, "note": v.note or ""}) }}</div>
       </div>
       {% endfor %}
     </div>
@@ -99,17 +106,17 @@
 
   <section class="card">
     <h2 class="sp-h2">🎧 Dengarkan aksennya</h2>
-    <ul class="sp-list" data-no-i18n>{% for t in lesson.sound %}<li>{{ t }}</li>{% endfor %}</ul>
+    <ul class="sp-list" data-no-i18n>{% for t in lesson.sound %}<li>{{ t }} {{ flag("sound", loop.index, "Aksen", {"text": t}) }}</li>{% endfor %}</ul>
   </section>
 
   <section class="card">
     <h2 class="sp-h2">🧭 Budaya & tips</h2>
-    <ul class="sp-list" data-no-i18n>{% for t in lesson.culture %}<li>{{ t }}</li>{% endfor %}</ul>
+    <ul class="sp-list" data-no-i18n>{% for t in lesson.culture %}<li>{{ t }} {{ flag("culture", loop.index, "Budaya", {"text": t}) }}</li>{% endfor %}</ul>
   </section>
 
   <section class="card sp-task">
     <h2 class="sp-h2">🎤 Tugas bicara</h2>
-    <ul class="sp-list" data-no-i18n>{% for t in lesson.practice %}<li>{{ t }}</li>{% endfor %}</ul>
+    <ul class="sp-list" data-no-i18n>{% for t in lesson.practice %}<li>{{ t }} {{ flag("practice", loop.index, "Tugas", {"text": t}) }}</li>{% endfor %}</ul>
   </section>
 
   <div class="sp-nav">

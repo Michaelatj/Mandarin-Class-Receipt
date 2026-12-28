@@ -78,6 +78,7 @@ def create_app(config_class=None):
     from .routes.tts import tts_bp
     from .routes.slides import slides_bp
     from .routes.gamesets import gamesets_bp
+    from .routes.reports import reports_bp
 
     flask_app.register_blueprint(auth_bp)
     flask_app.register_blueprint(student_bp)
@@ -90,5 +91,6 @@ def create_app(config_class=None):
     flask_app.register_blueprint(tts_bp)
     flask_app.register_blueprint(slides_bp)
     flask_app.register_blueprint(gamesets_bp)
+    flask_app.register_blueprint(reports_bp)
 
     return flask_app
