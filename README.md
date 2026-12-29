@@ -54,8 +54,8 @@ The app has two roles, chosen when registering: **teacher** and **student**. Eac
 
 ### Pictures on slides
 
-- *Material*, *pattern* and *multiple choice* slides can have a picture: `"image": {"name": "hp-di-meja", "position": "kanan", "desc": "..."}` (position: `kanan`, `bawah`, `penuh`). Tick *Sertakan tempat gambar* on *New slides* to let the chatbot add these.
-- *Slides → 🖼 Gambar*: upload many files at once (matched by file name) or pick one per slide, even for slides without an `image` in the JSON.
+- Pictures are optional and meant for a few slides only. *Title*, *vocab*, *material*, *pattern*, *conversation*, *story* and *multiple choice* slides can have one: `"image": {"name": "hp-di-meja", "position": "kanan", "desc": "..."}` (position: `kanan`, `bawah`, `penuh`). Tick *Sertakan tempat gambar* on *New slides* to let the chatbot add these.
+- *Slides → 🖼 Gambar*: upload many files at once (matched by file name) or add one to any other slide under *Tambah gambar ke slide lain*.
 - Pictures are shrunk in the browser and stored in the table `slide_image` (created like `content_report`).
 
 ### Speaking in real life · Taiwan (HSK 1 to 4)

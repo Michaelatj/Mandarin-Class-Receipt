@@ -35,7 +35,7 @@
     await send(root.dataset.upload, { body });
   }
 
-  document.getElementById('im-bulk').addEventListener('change', async (e) => {
+  document.getElementById('im-bulk')?.addEventListener('change', async (e) => {
     const files = [...e.target.files], out = document.getElementById('im-result');
     const failed = [];
     let ok = 0;

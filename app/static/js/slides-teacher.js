@@ -62,9 +62,10 @@
 
     const pictures = o.images ? `
 PICTURES (the teacher adds the picture files herself)
-- Where a picture really helps (a concrete object, a place, a position, an action), add to a MATERIAL, PATTERN or QUESTION slide: "image": {"name": "hp-di-meja", "position": "kanan", "desc": "Ponsel di atas meja"}.
+- Most slides need NO picture. Add one only when the slide is about something concrete that students should SEE to understand it: a famous place (天安门广场), a food (饺子), a festival or custom, an unfamiliar object. Never for grammar patterns, time words, summaries, homework, or just for decoration.
+- To add one, put on that TITLE, VOCAB, MATERIAL, PATTERN, CONVERSATION, STORY or QUESTION slide: "image": {"name": "lapangan-tiananmen", "position": "kanan", "desc": "Foto Lapangan Tiananmen"}.
 - "name": short, unique, lowercase Indonesian words joined with "-". It says what is in the picture, never the slide number. "desc": in Indonesian, which picture to look for. "position": "kanan" (beside the text), "bawah" (under it) or "penuh" (the picture is the focus).
-- A question may be about its picture, for example "图片里是什么？". 3 to 8 pictures in the whole deck.
+- A question may be about its picture, for example "图片里是什么？". Usually 0 to 3 pictures in the whole deck; none is fine.
 ` : '';
 
     return `You are a Mandarin teacher in Indonesia. Turn the TEACHING MATERIAL at the bottom into presentation slides for HSK ${o.hsk} students. The slides are shown on a shared screen and the teacher reveals them step by step, so every slide must be short, big and easy to read.

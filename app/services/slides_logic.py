@@ -55,7 +55,7 @@ def split_pinyin(text):
     return text, ""
 
 
-IMAGE_TYPES = ("material", "pattern", "question")     # the slide types that may carry a picture
+IMAGE_TYPES = ("title", "vocab", "material", "pattern", "conversation", "story", "question")     # the slide types that may carry a picture
 IMAGE_POSITIONS = ("kanan", "bawah", "penuh")
 
 

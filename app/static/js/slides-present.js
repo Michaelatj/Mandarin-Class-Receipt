@@ -321,6 +321,7 @@
     const pic = s.image;
     if (!pic) return content;
     const fig = h('figure', 'pic');
+    const position = s.type === 'conversation' && pic.position === 'penuh' ? 'kanan' : pic.position;    // a long dialogue has no room above it
     if (pic.url) {
       const img = h('img');
       img.alt = pic.desc || '';
@@ -330,12 +331,13 @@
     } else {                                  // only the teacher gets a picture that has no file yet
       fig.appendChild(h('div', 'pic-missing', '🖼 Gambar belum diunggah: ' + pic.name));
     }
-    if (pic.position === 'penuh') {
+    if (position === 'penuh') {
       fig.classList.add('pic-big');
-      content.insertBefore(fig, content.querySelector('.opts, .formula, .points'));
+      const long = s.type === 'story' || s.type === 'vocab';             // there the picture goes right under the heading
+      content.insertBefore(fig, content.querySelector('.opts, .formula, .points') || (long ? content.children[1] : null) || null);
       return content;
     }
-    const wrap = h('div', 'withpic pos-' + (pic.position || 'kanan'));
+    const wrap = h('div', 'withpic pos-' + (position || 'kanan'));
     wrap.append(content, fig);
     return wrap;
   }
