@@ -47,6 +47,8 @@
     <div class="qz-kinds" id="sl-kinds" style="margin-top:10px"></div>
   </div>
 
+  <label class="qz-student" style="margin:12px 0" data-no-i18n><input type="checkbox" id="sl-images"><span>Sertakan tempat gambar (kamu upload gambarnya sendiri setelah slide dibuat)</span></label>
+
   <label for="sl-prompt">Prompt</label>
   <textarea id="sl-prompt" class="qz-textarea" readonly data-no-i18n style="margin-top:6px"></textarea>
   <div class="qz-actions-row"><button type="button" class="btn bgh qz-btn-sm" id="sl-copy">Copy prompt</button></div>
@@ -65,4 +67,4 @@
 </div>
 {% endblock %}
 
-{% block page_scripts %}<script src="{{ url_for('static', filename='js/slides-teacher.js') + '?v=2' }}"></script>{% endblock %}
+{% block page_scripts %}<script src="{{ url_for('static', filename='js/slides-teacher.js') + '?v=4' }}"></script>{% endblock %}

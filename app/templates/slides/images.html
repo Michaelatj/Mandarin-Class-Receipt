@@ -1,0 +1,60 @@
+{% extends "quiz/layout.html" %}
+{% block title %}Gambar slide{% endblock %}
+{% block qz_title %}Gambar slide{% endblock %}
+{% block qz_back %}Back to slides{% endblock %}
+{% block head_extra %}
+{{ super() }}
+<style>
+  .im-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 10px; }
+  .im-thumb { width: 130px; height: 96px; flex: none; border: 1px dashed var(--border2, var(--border)); border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--text3); font-size: .85rem; text-align: center; }
+  .im-thumb img { width: 100%; height: 100%; object-fit: contain; }
+  .im-main { flex: 1; min-width: 220px; overflow-wrap: anywhere; }
+  .im-meta { color: var(--text3); font-size: .95rem; }
+  .im-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .im-acts select { width: auto; margin: 0; padding: 6px 10px; }
+  #im-result { white-space: pre-line; }
+  .im-bulk-btn { color: #fff; }
+</style>
+{% endblock %}
+{% block qz_attrs %}data-upload="{{ url_for('slides.api_image_upload', deck_id=deck.id) }}" data-update="{{ url_for('slides.api_slide_image', deck_id=deck.id) }}"{% endblock %}
+
+{% block qz_body %}
+<div data-no-i18n>
+  <div class="qz-head"><div>
+    <h1 class="qz-h1">🖼 {{ deck.title }}</h1>
+    <p class="qz-sub">Gambar bisa dipasang di slide materi, pola, dan pilihan ganda. Gambar otomatis dikecilkan sebelum diunggah.</p>
+  </div></div>
+
+  <div class="card">
+    <div class="qz-section-title">Upload banyak sekaligus</div>
+    <p class="qz-hint-text">Beri nama file sama dengan nama gambar di bawah (contoh: <b>hp-di-meja.jpg</b>), lalu pilih semuanya.</p>
+    <label class="btn qz-btn-gold qz-btn-sm im-bulk-btn">⬆ Pilih beberapa gambar<input type="file" id="im-bulk" accept="image/*" multiple hidden></label>
+    <p class="qz-hint-text" id="im-result" role="status"></p>
+    <a class="btn bgh qz-btn-sm" href="{{ url_for('slides.present', deck_id=deck.id) }}">▶ Lihat slide</a>
+  </div>
+
+  {% for r in rows %}
+  <div class="card im-row" data-index="{{ r.index }}">
+    <div class="im-thumb">{% if r.url %}<img src="{{ r.url }}" alt="{{ r.name }}">{% elif r.name %}belum ada{% else %}tanpa gambar{% endif %}</div>
+    <div class="im-main">
+      <div><b>Slide {{ r.number }}</b> · {{ {'material': 'Materi', 'pattern': 'Pola', 'question': 'Pilihan ganda'}[r.type] }}</div>
+      <div>{{ r.label }}</div>
+      {% if r.name %}<div class="im-meta">Nama gambar: <b>{{ r.name }}</b>{% if r.desc %} · {{ r.desc }}{% endif %}</div>{% endif %}
+    </div>
+    <div class="im-acts">
+      <label class="btn bgh qz-btn-sm">{{ 'Ganti' if r.url else 'Pilih gambar' }}<input type="file" class="im-one" accept="image/*" hidden></label>
+      {% if r.name %}
+      <select class="im-pos" aria-label="Posisi gambar">
+        {% for p in positions %}<option value="{{ p }}" {% if p == r.position %}selected{% endif %}>{{ {'kanan': 'Di kanan', 'bawah': 'Di bawah', 'penuh': 'Besar (fokus)'}[p] }}</option>{% endfor %}
+      </select>
+      <button type="button" class="btn bgh qz-btn-sm im-del">Hapus</button>
+      {% endif %}
+    </div>
+  </div>
+  {% else %}
+  <p class="qz-hint-text">Deck ini belum punya slide materi, pola, atau pilihan ganda.</p>
+  {% endfor %}
+</div>
+{% endblock %}
+
+{% block page_scripts %}<script src="{{ url_for('static', filename='js/slides-images.js') + '?v=1' }}"></script>{% endblock %}

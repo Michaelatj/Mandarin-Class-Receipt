@@ -472,6 +472,20 @@ class SlideShareStudent(db.Model):
     student_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False, index=True)
 
 
+class SlideImage(db.Model):
+    """A picture of a slide deck, found by its name (slide["image"]["name"]). Kept in the database because the
+    server's disk is not permanent. The browser shrinks it before the upload. Created automatically on start-up."""
+    __tablename__ = "slide_image"
+    __table_args__ = (db.UniqueConstraint("deck_id", "name", name="uq_slide_image"),)
+
+    id         = db.Column(db.Integer, primary_key=True)
+    deck_id    = db.Column(db.Integer, nullable=False, index=True)    # not a foreign key, deleted with the deck in code
+    name       = db.Column(db.String(60), nullable=False)
+    mime       = db.Column(db.String(20), nullable=False)
+    data       = db.deferred(db.Column(db.LargeBinary, nullable=False))
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+
 class ContentReport(db.Model):
     """One "something is wrong here" mark on study material (word, speaking line, story, slide).
     The teacher exports the open ones as Markdown. Created automatically on start-up (db.create_all)."""

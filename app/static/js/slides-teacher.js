@@ -60,6 +60,13 @@
 - A recap or homework: a material slide.`
       : `STRUCTURE: start with a title slide: {"type": "title", "title": "Indonesian title", "zh": "Chinese title", "pinyin": "pinyin of the Chinese title", "subtitle": "Indonesian subtitle"}. Then use only these slide types, in a sensible teaching order.`;
 
+    const pictures = o.images ? `
+PICTURES (the teacher adds the picture files herself)
+- Where a picture really helps (a concrete object, a place, a position, an action), add to a MATERIAL, PATTERN or QUESTION slide: "image": {"name": "hp-di-meja", "position": "kanan", "desc": "Ponsel di atas meja"}.
+- "name": short, unique, lowercase Indonesian words joined with "-". It says what is in the picture, never the slide number. "desc": in Indonesian, which picture to look for. "position": "kanan" (beside the text), "bawah" (under it) or "penuh" (the picture is the focus).
+- A question may be about its picture, for example "图片里是什么？". 3 to 8 pictures in the whole deck.
+` : '';
+
     return `You are a Mandarin teacher in Indonesia. Turn the TEACHING MATERIAL at the bottom into presentation slides for HSK ${o.hsk} students. The slides are shown on a shared screen and the teacher reveals them step by step, so every slide must be short, big and easy to read.
 
 OUTPUT: reply with ONE JSON object and nothing else (no explanation, no markdown fence). Shape:
@@ -71,14 +78,14 @@ ${structure}
 
 SLIDE TYPES (exact fields):
 ${list}
-
+${pictures}
 RULES
 - Simplified Chinese (简体字). Pinyin always with tone marks (nǐ hǎo, not ni3 hao3), spaced by word.
 - Keep every kind of text in its own field. The Chinese fields ("zh", "question", "chunks") contain Chinese only: never put pinyin or a translation in brackets inside them. The teacher can switch pinyin and meanings off, so they must stay separate.
 - If a "title" is Chinese, add "titlePinyin".
 - Everything that explains or translates is in Indonesian. Chinese appears only in the Chinese fields.
 - Use only vocabulary and grammar that fit HSK ${o.hsk}, plus the words in the teaching material.
-- Do not invent extra fields. Valid JSON only: double quotes, no trailing commas.
+- Do not invent extra fields${o.images ? ' (only "image" as described above)' : ''}. Valid JSON only: double quotes, no trailing commas.
 
 TEACHING MATERIAL:
 [PASTE YOUR LESSON MATERIAL HERE]`;
@@ -123,6 +130,7 @@ TEACHING MATERIAL:
       lengthBox.hidden = !auto;
       promptBox.value = buildPrompt({
         hsk: hsk.value,
+        images: document.getElementById('sl-images').checked,
         mode: mode(),
         length: length.value,
         count: Math.max(6, Math.min(40, parseInt(count.value, 10) || 14)),
@@ -131,6 +139,7 @@ TEACHING MATERIAL:
     }
     [hsk, length, count].forEach((el) => el.addEventListener('input', refresh));
     kindsBox.addEventListener('change', refresh);
+    document.getElementById('sl-images').addEventListener('change', refresh);
     document.querySelectorAll('input[name="sl-mode"]').forEach((r) => r.addEventListener('change', refresh));
     refresh();
 

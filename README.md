@@ -52,6 +52,12 @@ The app has two roles, chosen when registering: **teacher** and **student**. Eac
 - Teachers open *Bonus Courses → Laporan kesalahan materi* (`/reports`), download the open reports as Markdown (all, or one HSK level), and mark them fixed.
 - Stored in one table, `content_report`, created automatically on start-up on Vercel. Locally run `python migrate_new_tables.py` once.
 
+### Pictures on slides
+
+- *Material*, *pattern* and *multiple choice* slides can have a picture: `"image": {"name": "hp-di-meja", "position": "kanan", "desc": "..."}` (position: `kanan`, `bawah`, `penuh`). Tick *Sertakan tempat gambar* on *New slides* to let the chatbot add these.
+- *Slides → 🖼 Gambar*: upload many files at once (matched by file name) or pick one per slide, even for slides without an `image` in the JSON.
+- Pictures are shrunk in the browser and stored in the table `slide_image` (created like `content_report`).
+
 ### Speaking in real life · Taiwan (HSK 1 to 4)
 
 - Each level page has a *Speaking · Taiwan* tile: `/hsk<level>/speaking` lists 5 situations, `/hsk<level>/speaking/<id>` is the lesson (dialogue, key phrases, Taiwan vs Beijing words, accent tips, culture tips, speaking task).
