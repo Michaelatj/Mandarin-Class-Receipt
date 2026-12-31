@@ -21,7 +21,7 @@
   {% if decks %}
     {% for d in decks %}
     {% set c = summary(d.slides) %}
-    <div class="sl-deck" data-deck="{{ d.id }}">
+    <div class="sl-deck" data-deck="{{ d.id }}" data-cover="{{ d.title[:1] }}">
       <div class="qz-item">
         <div class="qz-item-main">
           <div class="qz-item-title" data-no-i18n>{{ d.title }}</div>

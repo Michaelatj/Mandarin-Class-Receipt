@@ -142,9 +142,23 @@ def dashboard():
     # page can say "you got a new badge" without revealing anything about the badges still ahead.
     show_profile_pip  = badge_idx > int(seen.get("profile", 0))
 
+    # Practice words for today, only from a level the teacher has unlocked.
+    import json, random
+    from datetime import date
+    from pathlib import Path
+    from .hsk import _allowed_levels
+    practice = None
+    levels = _allowed_levels(user)
+    if levels:
+        lv = max(levels)
+        path = Path(__file__).resolve().parent.parent / "data" / f"hsk{lv}.json"
+        pool = json.loads(path.read_text(encoding="utf-8"))
+        picked = random.Random(f"{user.id}-{date.today()}").sample(pool, min(6, len(pool)))
+        practice = {"level": lv, "words": [{k: w[k] for k in ("hanzi", "pinyin", "arti", "sentence")} for w in picked]}
+
     from flask import make_response
     fresh = session.pop("fresh_login", False)
-    resp = make_response(render_template("student/dashboard.html",
+    resp = make_response(render_template("student/dashboard.html", practice=practice,
         user=user, teachers=teachers, receipts=receipts,
         streak=streak, badge_idx=badge_idx, show_profile_pip=show_profile_pip,
         pay_first_due=pay_first_due,
@@ -237,6 +251,20 @@ def mark_seen():
 @login_required
 def receipt_pdf(receipt_id):
     """A student can download the PDF of their own receipts."""
+    # Practice words for today, only from a level the teacher has unlocked.
+    import json, random
+    from datetime import date
+    from pathlib import Path
+    from .hsk import _allowed_levels
+    practice = None
+    levels = _allowed_levels(user)
+    if levels:
+        lv = max(levels)
+        path = Path(__file__).resolve().parent.parent / "data" / f"hsk{lv}.json"
+        pool = json.loads(path.read_text(encoding="utf-8"))
+        picked = random.Random(f"{user.id}-{date.today()}").sample(pool, min(6, len(pool)))
+        practice = {"level": lv, "words": [{k: w[k] for k in ("hanzi", "pinyin", "arti", "sentence")} for w in picked]}
+
     from flask import make_response
     from ..services.receipt_pdf import render_receipt_pdf, pdf_filename
     user = _get_current_user()

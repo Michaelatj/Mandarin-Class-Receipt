@@ -225,3 +225,10 @@ select.hud-btn option { background: var(--panel); color: var(--text); }
   .pic img, .pos-bawah .pic img { max-height: calc(34vh * var(--ph, 1)); }
   .pic-big img { height: auto; max-height: calc(34vh * var(--ph, 1)); }
 }
+
+/* presentation stage polish */
+body.pz { background-image: radial-gradient(90% 70% at 50% 0, color-mix(in srgb, var(--gold) 14%, transparent), transparent 70%); background-attachment: fixed; }
+.hud { padding: .7rem 1rem; }
+.hud-btn { border-radius: 999px; padding: .4rem .9rem; }
+.ov-card { border-radius: 22px; box-shadow: 0 30px 70px -30px rgba(0,0,0,.5); }
+.opt { border-radius: 16px; }

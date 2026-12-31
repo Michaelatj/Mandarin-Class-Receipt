@@ -1,32 +1,3 @@
-/* Greeting + character of the day, shown on the student and teacher dashboards. */
-(function () {
-  const main = document.querySelector('.app-content');
-  if (!main || !document.getElementById('sideNav') || !document.querySelector('[data-page="classes"]')) return;
-  const zh = document.documentElement.lang === 'zh';
-  const W = [['学','xué','to study'],['好','hǎo','good'],['书','shū','book'],['朋','péng','friend'],['爱','ài','to love'],['家','jiā','home'],['水','shuǐ','water'],['茶','chá','tea'],['问','wèn','to ask'],['听','tīng','to listen'],['说','shuō','to speak'],['读','dú','to read'],['写','xiě','to write'],['天','tiān','sky, day']];
-  const d = new Date();
-  const [c, py, en] = W[Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5) % W.length];
-  const h = d.getHours(), i = h < 12 ? 0 : h < 18 ? 1 : 2;
-  const hello = zh ? ['早上好', '下午好', '晚上好'][i] : ['Good morning', 'Good afternoon', 'Good evening'][i];
-  const el = document.createElement('section');
-  el.className = 'hz';
-  el.innerHTML = `<div class="hz-seal" lang="zh">${c}</div><div class="hz-txt"><strong>${hello}</strong><span>${zh ? '今日汉字' : 'Character of the day'}: <b lang="zh-Latn">${py}</b>${zh ? '' : ', ' + en}</span></div>`;
-  if ('speechSynthesis' in window) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('aria-label', zh ? '播放发音' : 'Play pronunciation');
-    b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6M19 6a8 8 0 010 12"/></svg>';
-    b.onclick = () => {
-      const u = new SpeechSynthesisUtterance(c);
-      u.lang = 'zh-CN'; u.rate = 0.8;
-      u.onend = u.onerror = () => b.classList.remove('on');
-      speechSynthesis.cancel(); b.classList.add('on'); speechSynthesis.speak(u);
-    };
-    el.appendChild(b);
-  }
-  main.prepend(el);
-})();
-
 /* Same line icons for headings and buttons on every page. Quiz and game content is left alone. */
 (function () {
   const P = {
@@ -69,34 +40,42 @@
   })).observe(document.body, { childList: true, subtree: true });
 })();
 
-/* Quick menu: Ctrl/Cmd+K or the Menu button in the daily widget. */
+/* Student practice card: words from the highest HSK level the teacher unlocked. */
 (function () {
-  const items = [...document.querySelectorAll('#sideNav .snav-btn, #sideNav .snav-link')];
-  if (!items.length || !window.HTMLDialogElement) return;
-  const zh = document.documentElement.lang === 'zh';
-  const dlg = document.createElement('dialog');
-  dlg.className = 'qm';
-  dlg.innerHTML = `<input type="search" aria-label="${zh ? '搜索菜单' : 'Search menu'}" placeholder="${zh ? '搜索菜单' : 'Search menu'}"><ul></ul>`;
-  document.body.appendChild(dlg);
-  const q = dlg.querySelector('input'), ul = dlg.querySelector('ul');
-  const rows = items.map(it => {
-    const li = document.createElement('li'), b = document.createElement('button');
-    b.type = 'button';
-    const icon = it.querySelector('.snav-icon'), label = it.querySelector('.snav-label');
-    b.append(icon.cloneNode(true), label.textContent.trim());
-    b.onclick = () => { dlg.close(); it.click(); };
-    li.appendChild(b); ul.appendChild(li);
-    return li;
-  });
-  q.oninput = () => rows.forEach(r => { r.hidden = !r.textContent.toLowerCase().includes(q.value.toLowerCase()); });
-  q.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); rows.find(r => !r.hidden)?.firstChild.click(); } };
-  const open = () => { if (dlg.open) return; q.value = ''; q.oninput(); dlg.showModal(); q.focus(); };
-  dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
-  addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); } });
-  const hz = document.querySelector('.hz');
-  if (hz) {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'qm-open'; b.textContent = zh ? '菜单搜索' : 'Search menu';
-    b.onclick = open; hz.appendChild(b);
+  const src = document.getElementById('pxData');
+  if (!src) return;
+  const { level, words } = JSON.parse(src.textContent);
+  const dlg = document.querySelector('.px-dlg'), body = dlg.querySelector('.px-body');
+  const mix = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+  const make = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls, textContent: text || '' });
+  let queue, pos, score;
+  function show() {
+    body.textContent = '';
+    if (pos === queue.length) {
+      const a = make('a', 'btn', 'Lanjut ke flashcards'); a.href = `/hsk${level}/flashcards`;
+      body.append(make('p', 'px-big', `${score}/${queue.length}`), make('p', '', 'jawaban benar'), a);
+      return;
+    }
+    const { w, key } = queue[pos];
+    const opts = make('div', 'px-opts'), after = make('div', 'px-after');
+    mix([w, ...mix(words.filter(x => x[key] !== w[key])).slice(0, 3)]).forEach(o => {
+      const b = make('button', '', o[key]); b.type = 'button';
+      b.onclick = () => {
+        const ok = o[key] === w[key]; score += ok;
+        opts.querySelectorAll('button').forEach(x => { x.disabled = true; if (x.textContent === w[key]) x.classList.add('ok'); });
+        if (!ok) b.classList.add('no');
+        const next = make('button', 'btn', 'Lanjut'); next.type = 'button'; next.onclick = () => { pos++; show(); };
+        after.append(make('p', '', `${w.sentence[0]} ${w.sentence[2]}`), next); next.focus();
+      };
+      opts.append(b);
+    });
+    body.append(make('p', 'px-step', `${pos + 1} dari ${queue.length}`), make('p', 'px-big', w.hanzi),
+      make('p', '', key === 'arti' ? 'Apa artinya?' : 'Bagaimana pinyinnya?'), opts, after);
   }
+  document.querySelectorAll('[data-px]').forEach(t => t.addEventListener('click', () => {
+    const first = words[+t.dataset.px] || words[0];
+    queue = [first, ...words.filter(w => w !== first)].flatMap(w => [{ w, key: 'arti' }, { w, key: 'pinyin' }]);
+    pos = score = 0; show(); dlg.showModal();
+  }));
+  dlg.querySelector('.px-close').onclick = () => dlg.close();
 })();
