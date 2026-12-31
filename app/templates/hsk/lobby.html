@@ -32,7 +32,7 @@
 <div class="co-list">
   {% for c in cards %}
   <{{ 'a href="%s"'|format(url_for('hsk.index', level=c.level))|safe if c.open else 'div aria-disabled="true"'|safe }} class="co {{ 'is-open' if c.open else 'is-locked' }}">
-    {{ thumb(c.zh[:1], loop.index0) }}
+    {{ thumb(c.zh[-2], loop.index0) }}
     <span class="co-body">
       <strong>{{ c.name }} <span lang="zh">{{ c.zh }}</span></strong>
       <span class="co-intro">{{ c.intro }}</span>
@@ -48,9 +48,9 @@
       <span class="co-foot"><span>{{ slides_shared }} deck{{ '' if slides_shared == 1 else 's' }}</span><span class="co-pill">Open</span></span></span></a>
   {% endif %}
 </div>
-<section class="lb">
+<section class="hs-board">
   <h2>Game high scores</h2>
-  <div class="lb-grid">
+  <div class="hs-grid">
     {% for b in boards %}
     <article><h3>{{ b.title }}</h3>
       {% if b.rows %}<ol>{% for x in b.rows %}<li class="{{ 'me' if x.me }}"><span data-no-i18n>{{ x.name }}</span><small>HSK {{ x.level }}</small><b>{{ x.best }}</b></li>{% endfor %}</ol>

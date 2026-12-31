@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Noto+Serif+SC:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="{{ url_for("static", filename="css/main.css") + "?v=50" }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/ui-kit.css') }}?v=1">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/premium.css') }}?v=7">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/premium.css') }}?v=9">
 {% block head_extra %}{% endblock %}
 <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='pandu.svg') }}">
 </head>
@@ -199,7 +199,7 @@ document.addEventListener('click', function(e) {
 })();
 </script>
 <script src="{{ url_for('auth.i18n_data') }}?v={{ i18n_version }}"></script>
-<script src="{{ url_for('static', filename='js/audio-kit.js') }}?v=5"></script>
+<script src="{{ url_for('static', filename='js/audio-kit.js') }}?v=6"></script>
 <script src="{{ url_for('static', filename='js/i18n-live.js') }}?v=1"></script>
 <script src="{{ url_for('static', filename='js/theme-picker.js') }}?v=2"></script>
 <script src="{{ url_for('static', filename='js/nav-drawer.js') }}?v=2" defer></script>
