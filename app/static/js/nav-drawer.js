@@ -40,11 +40,13 @@
   side.insertBefore(closeBtn, side.firstChild);
 
   const isOpen = () => document.body.classList.contains('nav-open');
+  const rail = matchMedia('(min-width: 1000px)');     // wide screens: the sidebar is always visible
+  rail.addEventListener('change', () => set(false));
   function set(open) {
     document.body.classList.toggle('nav-open', open);
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    if ('inert' in side) side.inert = !open;           // closed drawer: keep it out of the tab order
+    if ('inert' in side) side.inert = !open && !rail.matches;           // closed drawer: keep it out of the tab order
     if (open) { const a = side.querySelector('.snav-btn.active, .snav-link.active') || side.querySelector('.snav-btn, .snav-link'); if (a) a.focus({ preventScroll: true }); }
     else if (document.activeElement && side.contains(document.activeElement)) burger.focus({ preventScroll: true });
   }

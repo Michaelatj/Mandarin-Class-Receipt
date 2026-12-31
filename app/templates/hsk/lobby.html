@@ -48,6 +48,17 @@
       <span class="co-foot"><span>{{ slides_shared }} deck{{ '' if slides_shared == 1 else 's' }}</span><span class="co-pill">Open</span></span></span></a>
   {% endif %}
 </div>
+<section class="lb">
+  <h2>Game high scores</h2>
+  <div class="lb-grid">
+    {% for b in boards %}
+    <article><h3>{{ b.title }}</h3>
+      {% if b.rows %}<ol>{% for x in b.rows %}<li class="{{ 'me' if x.me }}"><span data-no-i18n>{{ x.name }}</span><small>HSK {{ x.level }}</small><b>{{ x.best }}</b></li>{% endfor %}</ol>
+      {% else %}<p>No score yet. Be the first!</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
 {% if shell_user and shell_user.role == 'teacher' %}
 <p><a class="btn bgh bsm" href="{{ url_for('reports.index') }}" data-no-i18n>🚩 Laporan kesalahan materi{% if open_reports %} ({{ open_reports }}){% endif %}</a></p>
 {% endif %}

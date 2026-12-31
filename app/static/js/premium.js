@@ -138,9 +138,18 @@
   box.className = 'pd';
   box.innerHTML = `<div class="pd-bubble" role="status"><span></span><button type="button" aria-label="${zh ? '关闭' : 'Tutup'}">&times;</button></div><button type="button" class="pd-face" aria-label="Bao, ${zh ? '下一条提示' : 'tips berikutnya'}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g class="pd-ear" fill="#2a1a14"><circle cx="23" cy="24" r="14"/><circle cx="77" cy="24" r="14"/></g><ellipse cx="50" cy="55" rx="41" ry="37" fill="#fffaf2" stroke="#2a1a14" stroke-width="2.5"/><g fill="#2a1a14"><ellipse cx="33" cy="52" rx="10" ry="12" transform="rotate(28 33 52)"/><ellipse cx="67" cy="52" rx="10" ry="12" transform="rotate(-28 67 52)"/></g><g class="pd-eye" fill="#fff"><circle cx="35" cy="50" r="4.2"/><circle cx="65" cy="50" r="4.2"/></g><g fill="#f4a08a"><ellipse cx="21" cy="68" rx="7" ry="4.5"/><ellipse cx="79" cy="68" rx="7" ry="4.5"/></g><ellipse cx="50" cy="65" rx="5" ry="3.5" fill="#2a1a14"/><path d="M42 72q4 5 8 0 4 5 8 0" fill="none" stroke="#2a1a14" stroke-width="2.5" stroke-linecap="round"/></svg></button>`;
   const bubble = box.querySelector('.pd-bubble'), text = bubble.firstChild, face = box.querySelector('.pd-face');
+  const words = [...tips.slice(1),
+    '加油 (jiāyóu): semangat!', '你很棒 (nǐ hěn bàng): kamu hebat!', '慢慢来 (mànmàn lái): pelan-pelan saja.',
+    '做得好 (zuò de hǎo): kerja bagus!', '别放弃 (bié fàngqì): jangan menyerah.', '熟能生巧 (shú néng shēng qiǎo): latihan bikin mahir.',
+    'Satu kata hari ini tetap kemajuan.', 'Salah itu bagian dari belajar, kok.', 'Sudah latihan hari ini? Yuk, sebentar saja!'];
   let i = 0, timer;
   const say = () => {
-    text.textContent = tips[i++ % tips.length];
+    if (i++ === 0) text.textContent = tips[0];
+    else {
+      let next;
+      do { next = words[Math.floor(Math.random() * words.length)]; } while (next === text.textContent);
+      text.textContent = next;
+    }
     bubble.hidden = false;
     clearTimeout(timer); timer = setTimeout(() => { bubble.hidden = true; }, 7000);
   };
