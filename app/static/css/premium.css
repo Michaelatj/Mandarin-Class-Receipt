@@ -1,0 +1,50 @@
+/* Premium layer. Uses the theme variables, so every skin keeps its colours. */
+:root{--radius:12px;--radius-lg:18px;--shadow:0 1px 2px rgba(40,25,10,.06),0 8px 24px -12px rgba(40,25,10,.16);--ease:cubic-bezier(.2,.8,.2,1)}
+h1,h2,h3,.card-title,.form-title{letter-spacing:-.01em;text-wrap:balance}
+.stat-num{font-variant-numeric:tabular-nums;font-family:var(--font-display)}
+.card,.stat-card{border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+.stat-card{transition:transform .25s var(--ease),border-color .25s}
+.btn{border-radius:var(--radius);min-height:40px;transition:transform .15s var(--ease),filter .2s}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{filter:brightness(1.07)}.stat-card:hover{transform:translateY(-3px);border-color:var(--gold)}}
+input:not([type=checkbox]):not([type=radio]),select,textarea{border-radius:var(--radius);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 22%,transparent)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* icons: one grid, one stroke */
+.snav-icon{display:inline-grid;place-items:center;width:24px;height:24px;flex:0 0 24px}
+.snav-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
+.snav-btn,.snav-link{display:flex;align-items:center;gap:12px;border-radius:var(--radius)}
+.snav-btn:hover svg,.snav-link:hover svg{transform:scale(1.12)}
+/* login */
+.auth-card{border-radius:24px;box-shadow:0 30px 60px -30px rgba(60,20,10,.35);animation:rise .5s var(--ease)}
+.auth-head .panda{animation:bob 4s ease-in-out infinite}
+/* daily widget */
+.hz{display:flex;align-items:center;gap:16px;padding:16px 20px;margin-bottom:18px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+.hz-seal{display:grid;place-items:center;width:64px;height:64px;flex:none;border-radius:14px;background:var(--red);color:#fff8ec;font:700 2rem var(--font-zh);box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 4px rgba(255,248,236,.6)}
+.hz-txt{flex:1;min-width:0}.hz-txt strong{display:block;font:600 1.15rem var(--font-display)}.hz-txt span{color:var(--text3)}
+.hz button{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--border2);background:var(--surface2);color:var(--text);cursor:pointer}
+.hz button.on{animation:pulse .8s ease-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes bob{50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes pulse{from{box-shadow:0 0 0 0 var(--gold)}to{box-shadow:0 0 0 10px transparent}}
+@media(prefers-reduced-motion:reduce){.auth-card,.auth-head .panda,.hz button.on{animation:none}}
+/* all modules: quiz, HSK, games, speaking */
+.qz-box,.qz-item,.qz-story-card,.qe-card,.hk-card,.hk-panel,.hk-tile,.hk-searchcard,.sp-card,.gm-mcard,.gs-panel,.st-card{border-radius:var(--radius-lg);box-shadow:var(--shadow);transition:transform .2s var(--ease),box-shadow .2s}
+@media(hover:hover){.qz-story-card:hover,.hk-tile:hover,.gm-mcard:hover{transform:translateY(-3px)}}
+.hk-modal-card,.ui-dlg-card{border-radius:22px;animation:rise .3s var(--ease)}
+table th{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+table td{font-variant-numeric:tabular-nums}
+tbody tr{transition:background .15s}
+::selection{background:color-mix(in srgb,var(--gold) 35%,transparent)}
+*{scrollbar-width:thin;scrollbar-color:var(--border2) transparent}
+.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+/* quick menu */
+.qm{margin:12vh auto auto;width:min(420px,92vw);padding:12px;border:1px solid var(--border);border-radius:20px;background:var(--surface);color:var(--text);box-shadow:0 30px 70px -20px rgba(0,0,0,.45)}
+.qm::backdrop{background:rgba(20,12,6,.45);backdrop-filter:blur(3px)}
+.qm input{width:100%;padding:12px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font:inherit}
+.qm ul{list-style:none;max-height:50vh;overflow:auto;margin-top:8px}
+.qm li button{display:flex;gap:12px;align-items:center;width:100%;padding:11px 12px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.qm li button:hover,.qm li button:focus-visible{background:var(--gold-soft)}
+.hz .qm-open{width:auto;border-radius:22px;padding:0 16px;font:inherit}
+@media(max-width:520px){.hz{gap:10px;padding:12px}.hz-seal{width:48px;height:48px;font-size:1.5rem}.hz .qm-open{display:none}}
+@media(prefers-reduced-motion:reduce){.hk-modal-card,.ui-dlg-card{animation:none}}
