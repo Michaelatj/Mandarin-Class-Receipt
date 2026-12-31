@@ -1,6 +1,8 @@
 /* Same line icons for headings and buttons on every page. Quiz and game content is left alone. */
 (function () {
   const P = {
+    '🎮':'M6 8h12a4 4 0 014 4l-1 6-4-3H7l-4 3-1-6a4 4 0 014-4zM8 10v4M6 12h4M16 12h.5',
+    '✅':'M4 12l5 5L20 6', '📭':'M3 13l3-8h12l3 8v6H3zM3 13h5l1 3h6l1-3h5', '👤':'M8 8a4 4 0 108 0 4 4 0 10-8 0M4 21c0-8 16-8 16 0', '📣':'M3 10v4h4l10 5V5L7 10zM20 9v6', '📢':'M3 10v4h4l10 5V5L7 10zM20 9v6', '🎬':'M3 9h18v11H3zM3 9l2-5 16 2-1 3M8 5l2 4M14 6l2 3', '🔑':'M3 16a5 5 0 1010 0 5 5 0 10-10 0M12 12l9-9M17 7l3 3', '🌐':'M3 12a9 9 0 1018 0 9 9 0 10-18 0M3 12h18M12 3c-6 6-6 12 0 18M12 3c6 6 6 12 0 18', '🔔':'M6 17V10a6 6 0 0112 0v7l2 1H4zM10 21h4', '➕':'M12 5v14M5 12h14', '🎉':'M4 21l5-13 8 8zM14 4v3M19 9h-3M18 5l-2 2', '💰':'M9 3h6l-2 4h-2zM11 7C4 10 3 21 12 21s8-11 1-14zM12 11v7',
     '🔊':'M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6', '🧾':'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',
     '🏆':'M8 4h8v5a4 4 0 01-8 0zM8 6H4a4 4 0 004 4M16 6h4a4 4 0 01-4 4M12 13v4M8 20h8', '🗑':'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14',
     '🎥':'M3 6h12v12H3zM15 10l6-3v10l-6-3', '📝':'M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3', '✏':'M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3',
@@ -12,7 +14,7 @@
     '📚':'M4 4h5v16H4zM9 4h5v16H9zM15 6l4-1 3 14-4 1z', '💬':'M4 4h16v12H10l-5 4v-4H4z', '📊':'M5 20v-7M12 20V4M19 20v-11'
   };
   const re = new RegExp('(' + Object.keys(P).join('|') + ')\\uFE0F?', 'u');
-  const SEL = 'h1,h2,h3,h4,.card-title,.card-title-icon,.form-title,.btn';
+  const SEL = 'h1,h2,h3,h4,.card-title,.card-title-icon,.form-title,.btn,.seg-btn,.empty-icon,.app-page [class*=meta],.app-page [class*=chip],.app-page [class*=badge],.app-page [class*=link]';
   function swap(el) {
     if (el.closest('#toast,[contenteditable],.hz,.qm')) return;
     const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];

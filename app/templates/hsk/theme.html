@@ -11,7 +11,7 @@
 {% include 'hsk/_sprite.html' %}
 <div id="hsk-app" data-page="theme" data-uid="{{ uid }}" data-level="{{ level }}"{% if theme_id == 'semua' %} data-tiles="1"{% endif %}>
   <div class="hk-head">
-    <span class="hk-head-ico">{{ icon }}</span>
+    <span class="hk-head-ico"><img src="{{ url_for('static', filename='pandu.svg') }}" alt="" width="48" height="48"></span>
     <div>
       <h1 class="qz-h1">{{ label }}</h1>
       <p class="qz-sub">{{ level_name }} · <span id="hk-count">{{ items|length }}</span> words · <span id="hk-known-count">0</span> mastered</p>
