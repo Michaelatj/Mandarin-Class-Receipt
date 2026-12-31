@@ -79,3 +79,74 @@
   }));
   dlg.querySelector('.px-close').onclick = () => dlg.close();
 })();
+
+/* Home header: shortcut tiles, shown only on the first (classes) tab. */
+(function () {
+  const home = document.querySelector('.home'), nav = document.getElementById('sideNav');
+  if (!home || !nav) return;
+  home.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => nav.querySelector(`[data-page="${b.dataset.go}"]`)?.click()));
+  const sync = () => {
+    const on = nav.querySelector('.snav-btn.active, .snav-btn.on');
+    const away = !!on && on.dataset.page !== 'classes';
+    home.hidden = away;
+    const px = document.querySelector('.px');
+    if (px) px.hidden = away;
+  };
+  new MutationObserver(sync).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  sync();
+})();
+
+/* Phone tab bar: first four menu items plus the full menu. */
+(function () {
+  const nav = document.getElementById('sideNav');
+  if (!nav) return;
+  const bar = document.createElement('nav');
+  bar.className = 'tabbar';
+  const items = [...nav.querySelectorAll('.snav-btn, .snav-link')].slice(0, 4);
+  const tabs = items.map(it => {
+    const b = document.createElement('button'), label = document.createElement('span');
+    b.type = 'button';
+    label.textContent = it.querySelector('.snav-label').textContent.trim();
+    b.append(it.querySelector('.snav-icon').cloneNode(true), label);
+    b.onclick = () => it.click();
+    bar.appendChild(b);
+    return b;
+  });
+  const more = document.createElement('button');
+  more.type = 'button';
+  more.innerHTML = '<span class="snav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span>Menu</span>';
+  more.onclick = e => { e.stopPropagation(); document.querySelector('.burger-btn')?.click(); };
+  bar.appendChild(more);
+  document.body.appendChild(bar);
+  document.body.classList.add('has-tabs');
+  const sync = () => items.forEach((it, i) => tabs[i].classList.toggle('on', it.matches('.active, .on')));
+  new MutationObserver(sync).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  sync();
+})();
+
+/* Bao, the panda guide: gives a tip for the current page. Tap for the next one. */
+(function () {
+  const courses = document.querySelector('.co-list');
+  if (!courses && !document.querySelector('.home')) return;
+  const zh = document.documentElement.lang === 'zh';
+  const tips = courses
+    ? (zh ? ['选一个级别开始学习吧！', '每天学几个词就很棒了。'] : ['Pilih level yang sudah terbuka, yuk!', 'Tandai kata yang sudah hafal, nanti progresmu naik.', 'Level abu-abu dibuka oleh guru.'])
+    : document.querySelector('.px')
+      ? (zh ? ['点一个汉字来练习吧！'] : ['Klik salah satu hanzi buat latihan!', 'Sedikit tiap hari lebih ampuh daripada sekali banyak.', '加油! (jiāyóu), semangat!'])
+      : (zh ? ['今天也加油！'] : ['Halo! Pilih kotak di atas untuk mulai.', '加油! (jiāyóu), semangat!']);
+  const box = document.createElement('div');
+  box.className = 'pd';
+  box.innerHTML = `<div class="pd-bubble" role="status"><span></span><button type="button" aria-label="${zh ? '关闭' : 'Tutup'}">&times;</button></div><button type="button" class="pd-face" aria-label="Bao, ${zh ? '下一条提示' : 'tips berikutnya'}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g class="pd-ear" fill="#2a1a14"><circle cx="23" cy="24" r="14"/><circle cx="77" cy="24" r="14"/></g><ellipse cx="50" cy="55" rx="41" ry="37" fill="#fffaf2" stroke="#2a1a14" stroke-width="2.5"/><g fill="#2a1a14"><ellipse cx="33" cy="52" rx="10" ry="12" transform="rotate(28 33 52)"/><ellipse cx="67" cy="52" rx="10" ry="12" transform="rotate(-28 67 52)"/></g><g class="pd-eye" fill="#fff"><circle cx="35" cy="50" r="4.2"/><circle cx="65" cy="50" r="4.2"/></g><g fill="#f4a08a"><ellipse cx="21" cy="68" rx="7" ry="4.5"/><ellipse cx="79" cy="68" rx="7" ry="4.5"/></g><ellipse cx="50" cy="65" rx="5" ry="3.5" fill="#2a1a14"/><path d="M42 72q4 5 8 0 4 5 8 0" fill="none" stroke="#2a1a14" stroke-width="2.5" stroke-linecap="round"/></svg></button>`;
+  const bubble = box.querySelector('.pd-bubble'), text = bubble.firstChild, face = box.querySelector('.pd-face');
+  let i = 0, timer;
+  const say = () => {
+    text.textContent = tips[i++ % tips.length];
+    bubble.hidden = false;
+    clearTimeout(timer); timer = setTimeout(() => { bubble.hidden = true; }, 7000);
+  };
+  face.onclick = () => { face.classList.remove('hop'); void face.offsetWidth; face.classList.add('hop'); say(); };
+  bubble.querySelector('button').onclick = () => { bubble.hidden = true; };
+  bubble.hidden = true;
+  document.body.appendChild(box);
+  setTimeout(say, 900);
+})();

@@ -8,7 +8,6 @@
 {% endblock %}
 
 {% block qz_body %}
-{% include 'hsk/_sprite.html' %}
 <div class="qz-head">
   <div>
     <h1 class="qz-h1">Bonus Courses</h1>
@@ -16,30 +15,38 @@
   </div>
 </div>
 
-<div class="hk-lobby">
+{% macro thumb(mark, i) %}{% set c = [('#f4a08a','#3f2a4d'),('#7fd6ab','#d9634a'),('#ffcf7a','#3f2a4d'),('#c9b6f5','#d9634a')][i % 4] %}
+<svg class="co-art" viewBox="0 0 120 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="120" height="100" fill="{{ c[0] }}"/><circle cx="102" cy="14" r="30" fill="#fff" opacity=".3"/>
+  <rect x="24" y="17" width="58" height="68" rx="9" fill="{{ c[1] }}" transform="rotate(-7 53 51)"/>
+  <rect x="32" y="21" width="58" height="68" rx="9" fill="#fffaf2"/>
+  <text x="61" y="67" text-anchor="middle" font-size="34" font-weight="700" fill="{{ c[1] }}">{{ mark }}</text>
+  <path d="M94 66l16-30 7 4-16 30-9 6z" fill="#2a1a14"/>
+</svg>{% endmacro %}
+<fieldset class="co-filter">
+  <legend class="co-sr">Show courses</legend>
+  <label><input type="radio" name="co" value="all" checked>All</label>
+  <label><input type="radio" name="co" value="open">Unlocked</label>
+  <label><input type="radio" name="co" value="locked">Locked</label>
+</fieldset>
+<div class="co-list">
   {% for c in cards %}
-  {% if c.open %}
-  <a class="card hk-course" href="{{ url_for('hsk.index', level=c.level) }}">
-    <span class="hk-course-badge">{{ c.name }}</span>
-    <span class="hk-course-zh" lang="zh">{{ c.zh }}</span>
-    <span class="hk-course-intro">{{ c.intro }}</span>
-    <span class="hk-course-foot"><span>{{ c.words }} words</span><span class="hk-course-go">Open <svg class="hk-i"><use href="#i-down"/></svg></span></span>
-  </a>
-  {% else %}
-  <div class="card hk-course is-locked" aria-disabled="true">
-    <span class="hk-course-badge">{{ c.name }}</span>
-    <span class="hk-course-zh" lang="zh">{{ c.zh }}</span>
-    <span class="hk-course-intro">{{ c.intro }}</span>
-    <span class="hk-course-foot"><span class="hk-course-lock"><svg class="hk-i"><use href="#i-lock"/></svg> Locked</span><span>Ask your teacher to unlock it</span></span>
-  </div>
-  {% endif %}
+  <{{ 'a href="%s"'|format(url_for('hsk.index', level=c.level))|safe if c.open else 'div aria-disabled="true"'|safe }} class="co {{ 'is-open' if c.open else 'is-locked' }}">
+    {{ thumb(c.zh[:1], loop.index0) }}
+    <span class="co-body">
+      <strong>{{ c.name }} <span lang="zh">{{ c.zh }}</span></strong>
+      <span class="co-intro">{{ c.intro }}</span>
+      <span class="co-bar" role="progressbar" aria-label="{{ c.name }} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ c.pct }}"><i style="width:{{ c.pct }}%"></i></span>
+      <span class="co-foot"><span>{{ c.done }}/{{ c.words }} words · {{ c.pct }}%</span><span class="co-pill">{{ 'Open' if c.open else 'Locked, ask your teacher' }}</span></span>
+    </span>
+  </{{ 'a' if c.open else 'div' }}>
   {% endfor %}
-  {% if slides_shared %}<a class="card hk-course" href="{{ url_for('slides.index') }}">
-    <span class="hk-course-badge">🎞️ Slides</span>
-    <span class="hk-course-zh" lang="zh">课件</span>
-    <span class="hk-course-intro">Slides your teacher shared with you. Practice at your own pace.</span>
-    <span class="hk-course-foot"><span>{{ slides_shared }} deck{{ '' if slides_shared == 1 else 's' }}</span><span class="hk-course-go">Open</span></span>
-  </a>{% endif %}
+  {% if slides_shared %}
+  <a class="co is-open" href="{{ url_for('slides.index') }}">{{ thumb('课', 3) }}
+    <span class="co-body"><strong>Slides <span lang="zh">课件</span></strong>
+      <span class="co-intro">Slides your teacher shared with you. Practice at your own pace.</span>
+      <span class="co-foot"><span>{{ slides_shared }} deck{{ '' if slides_shared == 1 else 's' }}</span><span class="co-pill">Open</span></span></span></a>
+  {% endif %}
 </div>
 {% if shell_user and shell_user.role == 'teacher' %}
 <p><a class="btn bgh bsm" href="{{ url_for('reports.index') }}" data-no-i18n>🚩 Laporan kesalahan materi{% if open_reports %} ({{ open_reports }}){% endif %}</a></p>

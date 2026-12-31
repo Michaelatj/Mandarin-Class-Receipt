@@ -178,6 +178,11 @@ def lobby():
     allowed = _allowed_levels(user)
     cards = [{"level": lv, "name": LEVELS[lv]["name"], "zh": LEVELS[lv]["zh"], "intro": LEVELS[lv]["intro"],
               "open": lv in allowed, "words": len(_entries(lv))} for lv in sorted(LEVELS)]
+    from ..models import HskKnown
+    for c in cards:                               # words marked as mastered, per level
+        done = db.session.query(HskKnown.n).filter_by(user_id=user.id, level=c["level"]).distinct().count()
+        c["done"] = min(done, c["words"])
+        c["pct"] = round(100 * c["done"] / c["words"]) if c["words"] else 0
     shared = 0                                    # slide decks the teacher shared with this student
     if user.role == "student":
         try:

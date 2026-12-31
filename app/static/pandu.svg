@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<g class="pd-ear" fill="#2a1a14"><circle cx="23" cy="24" r="14"/><circle cx="77" cy="24" r="14"/></g>
+<ellipse cx="50" cy="55" rx="41" ry="37" fill="#fffaf2" stroke="#2a1a14" stroke-width="2.5"/>
+<g fill="#2a1a14"><ellipse cx="33" cy="52" rx="10" ry="12" transform="rotate(28 33 52)"/><ellipse cx="67" cy="52" rx="10" ry="12" transform="rotate(-28 67 52)"/></g>
+<g class="pd-eye" fill="#fff"><circle cx="35" cy="50" r="4.2"/><circle cx="65" cy="50" r="4.2"/></g>
+<g fill="#f4a08a"><ellipse cx="21" cy="68" rx="7" ry="4.5"/><ellipse cx="79" cy="68" rx="7" ry="4.5"/></g>
+<ellipse cx="50" cy="65" rx="5" ry="3.5" fill="#2a1a14"/><path d="M42 72q4 5 8 0 4 5 8 0" fill="none" stroke="#2a1a14" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
