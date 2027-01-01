@@ -221,3 +221,24 @@ a.co:hover .co-bao{transform:translateY(-4px) rotate(-4deg) scale(1.04)}
 #hsk-app .hk-tile-py{font-size:.82rem;text-align:center}
 #hsk-app .hk-tile.known::after{content:"✓";position:absolute;top:11px;right:8px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#2fae76;color:#fff;font:800 .7rem var(--font-body)}
 @media(max-width:520px){#hsk-app .hk-tiles{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}#hsk-app .hk-tile-zh{font-size:1.4rem}}
+/* no theme artwork behind the avatar and buttons, in any skin */
+html .app-sidebar::after,html[data-skin] .app-sidebar::after,:root:not([data-skin]) .app-sidebar::after{display:none !important}
+/* ── students: on/off ── */
+.stu-toggle{padding:3px 10px;border:1px solid var(--border2);border-radius:999px;background:none;color:var(--text3);font:700 .72rem var(--font-body);cursor:pointer}
+.stu-toggle.off{background:var(--red-soft);border-color:var(--red);color:var(--text)}
+/* ── receipts ── */
+.rc-card{align-items:center;gap:14px;padding:16px 18px;border-radius:20px !important;box-shadow:var(--shadow);margin-bottom:12px}
+.rc-card::before{width:6px !important}
+.rc-mid{min-width:0;flex:1}
+.rc-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rc-bottom{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rc-date,.rc-sessions{padding:3px 10px;border-radius:999px;background:var(--surface2);font-size:.76rem}
+.rc-name{overflow-wrap:anywhere}
+/* receipt window: never taller than the screen, scrolls inside (phones no longer get stuck) */
+.rm-overlay{padding:12px;overflow-y:auto;overscroll-behavior:contain}
+.rm-box{width:100%;max-width:520px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);margin:auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;border-radius:24px;padding:20px}
+.rm-close{position:sticky;top:0;z-index:5}
+.rm-box table{max-width:100%}
+body:has(.rm-overlay:not(.hidden),.modal-overlay:not(.hidden)) :is(.tabbar,.pd){display:none}
+@media(max-width:520px){.rc-card{padding:14px;gap:10px}.rm-box{padding:16px 12px;border-radius:20px}}
+.rc-sessions::before{content:none !important}.rc-sessions:empty{display:none}

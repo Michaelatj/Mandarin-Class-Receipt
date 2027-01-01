@@ -504,3 +504,10 @@ class ContentReport(db.Model):
     status     = db.Column(db.String(10), nullable=False, default="open")   # open | fixed
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     updated_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+
+class InactiveStudent(db.Model):
+    """A student the teacher switched off: no new pay-first invoices are issued for them."""
+    id         = db.Column(db.Integer, primary_key=True)
+    teacher_id = db.Column(db.Integer, db.ForeignKey("user.id", ondelete="CASCADE"), nullable=False, index=True)
+    student_id = db.Column(db.Integer, db.ForeignKey("user.id", ondelete="CASCADE"), nullable=False, index=True)

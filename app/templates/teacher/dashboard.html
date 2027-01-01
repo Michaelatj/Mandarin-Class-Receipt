@@ -305,6 +305,11 @@
                 <button type="button" class="stu-badge-link stu-info-btn" data-id="{{ s.id }}">🏅 Badge &amp; streak</button>
                 {% if st and st.current %}<span class="streak-chip tier-{{ st.tier.key }}" title="{{ st.current }} scheduled classes in a row · {{ st.tier.name }}">{{ st.tier.char }} {{ st.current }}</span>{% endif %}
                 {% if s.id in pay_first_ids %}<span class="chip-noacct">Pay first</span>{% endif %}
+                <form method="POST" action="{{ url_for('teacher.toggle_active', student_id=s.id) }}" style="display:inline"
+                      {% if s.id not in inactive_ids %}onsubmit="return confirm('Nonaktifkan siswa ini? Tagihan bayar di muka tidak akan keluar lagi.')"{% endif %}>
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="stu-toggle {{ 'off' if s.id in inactive_ids }}">{{ 'Nonaktif · aktifkan' if s.id in inactive_ids else 'Nonaktifkan' }}</button>
+                </form>
                 {% if s.id in invoice_due_ids %}<span class="chip-noacct chip-due">Invoice unpaid</span>{% endif %}
               </div>
             </div>

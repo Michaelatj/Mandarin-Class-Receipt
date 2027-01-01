@@ -125,7 +125,8 @@ def dashboard():
     for g_ in BonusAccess.query.filter(BonusAccess.student_id.in_([s.id for s in all_students] or [0])).all():
         bonus_grants.setdefault(g_.student_id, set()).add(g_.level)
 
-    return render_template("teacher/dashboard.html",
+    from ..services.prepaid import inactive_ids
+    return render_template("teacher/dashboard.html", inactive_ids=inactive_ids(teacher.id),
         user=teacher, receipts=receipts, all_students=all_students, bonus_grants=bonus_grants,
         streaks=streaks, streak_tiers=streak_tiers, hsk_stats=hsk_stats,
         progress=progress, custom_fees=custom_fees, custom_fee_types=custom_fee_types,
@@ -228,6 +229,20 @@ def update_settings():
     if dn: teacher.display_name = dn
     db.session.commit()
     return jsonify(ok=True, msg=tr("ok_saved")) if _is_ajax() else redirect(url_for("teacher.dashboard"))
+
+@teacher_bp.route("/teacher/toggle_active/<int:student_id>", methods=["POST"])
+@teacher_required
+def toggle_active(student_id):
+    from ..models import InactiveStudent
+    from ..services.prepaid import visible_students, inactive_ids
+    teacher = User.query.get(session["user_id"])
+    if visible_students(teacher.id).filter(User.id == student_id).first():
+        if student_id in inactive_ids(teacher.id):
+            InactiveStudent.query.filter_by(teacher_id=teacher.id, student_id=student_id).delete()
+        else:
+            db.session.add(InactiveStudent(teacher_id=teacher.id, student_id=student_id))
+        db.session.commit()
+    return redirect(url_for("teacher.dashboard"))
 
 @teacher_bp.route("/teacher/set_fee", methods=["POST"])
 @teacher_required
