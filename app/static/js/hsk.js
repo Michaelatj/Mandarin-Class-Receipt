@@ -256,11 +256,8 @@
     act.appendChild(kb);
     det.appendChild(act);
 
-    row.addEventListener('click', () => {
-      const open = !item.classList.contains('open');
-      row.setAttribute('aria-expanded', open); item.classList.toggle('open', open);
-      slide(det, open);
-    });
+    row.setAttribute('aria-haspopup', 'dialog'); row.removeAttribute('aria-expanded');
+    row.addEventListener('click', () => openWord(e, item));   // details open in the side panel
     item._paint = paintKb;
     item._row = row; item._det = det;
     item.append(row, det);
@@ -286,6 +283,7 @@
   function showWord(e, tile, dir) {
     hush();
     curN = e.n; opener = tile;
+    listEl.querySelectorAll('.sel').forEach((n) => n.classList.remove('sel')); if (tile) tile.classList.add('sel');
     const src = buildItem(e), det = src.querySelector('.hk-detail');
     det.hidden = false;
     const head = el('div', 'hk-modal-head');
@@ -300,8 +298,9 @@
     try { history.replaceState(null, '', '#w' + e.n); } catch (x) {}
   }
   function openWord(e, tile) {
+    if (dlg) { showWord(e, tile, 0); return; }      // panel already open: just swap the word
     if (dlg) { showWord(e, tile, 0); return; }
-    dlg = el('div', 'hk-modal'); dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-label', 'Word details');
+    dlg = el('div', 'hk-modal'); dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'false'); dlg.setAttribute('aria-label', 'Word details');
     dlgCard = el('div', 'hk-modal-card');
     const x = el('button', 'hk-modal-x'); x.type = 'button'; x.setAttribute('aria-label', 'Close (Esc)'); x.appendChild(icon('x'));
     const nav = el('div', 'hk-modal-nav');
@@ -334,27 +333,17 @@
   function closeWord() {
     if (!dlg) return;
     hush();
-    const d = dlg, back = opener;
+    const d = dlg, back = opener && (opener._row || opener);
     dlg = null; swipe = null;
     document.body.classList.remove('hk-lock');
+    listEl.querySelectorAll('.sel').forEach((n) => n.classList.remove('sel'));
     try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {}
     const fade = play(d, [{ opacity: 1 }, { opacity: 0 }], 140);
-    play(dlgCard, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.97) translateY(6px)' }], 140);
+    play(dlgCard, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(100%)' }], 140);
     const gone = () => d.remove();
     if (fade) fade.onfinish = gone; else gone();
     if (back && back.focus) { try { back.focus({ preventScroll: true }); } catch (x) {} }
   }
-  /* keep Tab inside the popup */
-  document.addEventListener('keydown', (ev) => {
-    if (!dlg || ev.key !== 'Tab') return;
-    const f = [...dlg.querySelectorAll('button:not(:disabled), a[href]')].filter((n) => n.offsetParent !== null);
-    if (!f.length) return;
-    const first = f[0], last = f[f.length - 1];
-    if (!dlg.contains(document.activeElement)) { ev.preventDefault(); first.focus(); }
-    else if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
-    else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
-  });
-
   function buildTile(e) {
     const t = el('button', 'hk-tile'); t.type = 'button'; t.id = 'w' + e.n;
     const z = el('span', 'hk-tile-zh', e.hanzi); z.lang = 'zh';
