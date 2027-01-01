@@ -1,0 +1,146 @@
+[
+ {
+  "title": "把字句",
+  "pattern": "S + 把 + objek + verba + hasil",
+  "explain": "Menekankan apa yang dilakukan pada objek tertentu. Kata kerjanya tidak boleh berdiri sendiri.",
+  "zh": "请把门关上。",
+  "py": "Qǐng bǎ mén guānshàng.",
+  "id": "Tolong tutup pintunya."
+ },
+ {
+  "title": "被字句",
+  "pattern": "S + 被 + pelaku + verba + hasil",
+  "explain": "Kalimat pasif. Sering untuk hal yang tidak diinginkan.",
+  "zh": "我的手机被朋友借走了。",
+  "py": "Wǒ de shǒujī bèi péngyou jièzǒu le.",
+  "id": "Ponselku dipinjam teman."
+ },
+ {
+  "title": "不但…而且…",
+  "pattern": "不但 + A，而且 + B",
+  "explain": "Tidak hanya A, tetapi juga B.",
+  "zh": "他不但会说汉语，而且会写汉字。",
+  "py": "Tā búdàn huì shuō Hànyǔ, érqiě huì xiě Hànzì.",
+  "id": "Dia bukan hanya bisa bicara Mandarin, tapi juga menulis hanzi."
+ },
+ {
+  "title": "如果…就…",
+  "pattern": "如果 + syarat，就 + akibat",
+  "explain": "Jika begini, maka begitu.",
+  "zh": "如果下雨，我就不去。",
+  "py": "Rúguǒ xià yǔ, wǒ jiù bú qù.",
+  "id": "Kalau hujan, aku tidak pergi."
+ },
+ {
+  "title": "只要…就…",
+  "pattern": "只要 + syarat，就 + hasil",
+  "explain": "Syarat cukup: asal terpenuhi, hasilnya terjadi.",
+  "zh": "只要你努力，就能学好。",
+  "py": "Zhǐyào nǐ nǔlì, jiù néng xuéhǎo.",
+  "id": "Asal berusaha, kamu pasti bisa."
+ },
+ {
+  "title": "只有…才…",
+  "pattern": "只有 + syarat，才 + hasil",
+  "explain": "Syarat mutlak: hanya dengan itu.",
+  "zh": "只有多练习，才能说得好。",
+  "py": "Zhǐyǒu duō liànxí, cái néng shuō de hǎo.",
+  "id": "Hanya dengan banyak berlatih bicaramu bagus."
+ },
+ {
+  "title": "除了…以外",
+  "pattern": "除了 + A (以外)，B 都 / 还",
+  "explain": "Dengan 都 berarti \"kecuali A\". Dengan 还 berarti \"selain A, juga\".",
+  "zh": "除了他以外，大家都来了。",
+  "py": "Chúle tā yǐwài, dàjiā dōu lái le.",
+  "id": "Kecuali dia, semua datang."
+ },
+ {
+  "title": "一边…一边…",
+  "pattern": "一边 + verba，一边 + verba",
+  "explain": "Dua kegiatan dilakukan bersamaan.",
+  "zh": "他一边吃饭，一边看电视。",
+  "py": "Tā yìbiān chī fàn, yìbiān kàn diànshì.",
+  "id": "Dia makan sambil menonton TV."
+ },
+ {
+  "title": "越来越",
+  "pattern": "越来越 + sifat",
+  "explain": "Semakin lama semakin.",
+  "zh": "天气越来越冷了。",
+  "py": "Tiānqì yuèláiyuè lěng le.",
+  "id": "Cuaca makin dingin."
+ },
+ {
+  "title": "越…越…",
+  "pattern": "越 + A，越 + B",
+  "explain": "Makin A, makin B.",
+  "zh": "雨越下越大。",
+  "py": "Yǔ yuè xià yuè dà.",
+  "id": "Hujannya makin deras."
+ },
+ {
+  "title": "先…然后…",
+  "pattern": "先 + A，然后 + B",
+  "explain": "Urutan kegiatan.",
+  "zh": "我先吃饭，然后去学校。",
+  "py": "Wǒ xiān chī fàn, ránhòu qù xuéxiào.",
+  "id": "Aku makan dulu, lalu ke sekolah."
+ },
+ {
+  "title": "才 dan 就",
+  "pattern": "waktu + 才 / 就 + verba",
+  "explain": "才 = lebih lambat dari perkiraan. 就 = lebih cepat.",
+  "zh": "他八点才起床。",
+  "py": "Tā bā diǎn cái qǐchuáng.",
+  "id": "Dia baru bangun jam delapan."
+ },
+ {
+  "title": "又…又…",
+  "pattern": "又 + sifat + 又 + sifat",
+  "explain": "Dua sifat sekaligus.",
+  "zh": "她的头发又长又黑。",
+  "py": "Tā de tóufa yòu cháng yòu hēi.",
+  "id": "Rambutnya panjang dan hitam."
+ },
+ {
+  "title": "Pelengkap kemungkinan",
+  "pattern": "verba + 得 / 不 + hasil",
+  "explain": "Bisa atau tidak bisa mencapai hasil.",
+  "zh": "我记不住这些字。",
+  "py": "Wǒ jì bu zhù zhèxiē zì.",
+  "id": "Aku tidak bisa mengingat huruf-huruf ini."
+ },
+ {
+  "title": "对…感兴趣",
+  "pattern": "S + 对 + hal + 感兴趣",
+  "explain": "Tertarik pada sesuatu.",
+  "zh": "我对中国文化很感兴趣。",
+  "py": "Wǒ duì Zhōngguó wénhuà hěn gǎn xìngqù.",
+  "id": "Aku tertarik pada budaya Tiongkok."
+ },
+ {
+  "title": "跟…一样",
+  "pattern": "A + 跟 + B + 一样 (+ sifat)",
+  "explain": "A sama dengan B.",
+  "zh": "我的书跟你的一样。",
+  "py": "Wǒ de shū gēn nǐ de yíyàng.",
+  "id": "Bukuku sama dengan punyamu."
+ },
+ {
+  "title": "为了",
+  "pattern": "为了 + tujuan，S + verba",
+  "explain": "Demi atau supaya.",
+  "zh": "为了学好中文，他每天练习。",
+  "py": "Wèile xuéhǎo Zhōngwén, tā měitiān liànxí.",
+  "id": "Demi menguasai Mandarin, dia berlatih tiap hari."
+ },
+ {
+  "title": "的话",
+  "pattern": "kalimat + 的话，…",
+  "explain": "Kalau (lisan), diletakkan di akhir syarat.",
+  "zh": "下雨的话，我们就不去了。",
+  "py": "Xià yǔ de huà, wǒmen jiù bú qù le.",
+  "id": "Kalau hujan, kita tidak jadi pergi."
+ }
+]

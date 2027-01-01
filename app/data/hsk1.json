@@ -5116,7 +5116,7 @@
       [
         "几岁",
         "jǐ suì",
-        "berapa tahun"
+        "umur berapa"
       ],
       [
         "二十岁",
@@ -6063,7 +6063,7 @@
   {
     "n": 235,
     "hanzi": "小朋友",
-    "pinyin": "xiǎopéngyou",
+    "pinyin": "xiǎopéngyǒu",
     "arti": "anak kecil",
     "theme": "orang",
     "parts": "小 (xiǎo, kecil) + 朋友 (péngyou, teman)",
@@ -6418,7 +6418,7 @@
   {
     "n": 248,
     "hanzi": "学生",
-    "pinyin": "xuésheng",
+    "pinyin": "xuéshēng",
     "arti": "murid; pelajar",
     "theme": "sekolah",
     "parts": "学 (xué, belajar) + 生 (shēng, lahir; hidup; di sini berarti orang yang menuntut ilmu)",
@@ -7663,7 +7663,7 @@
     "pinyin": "zhuōzi",
     "arti": "meja",
     "theme": "benda",
-    "parts": "桌 (zhuō, meja; 卓 zhuó + 木 mù kayu) + 子 (zi, akhiran benda)",
+    "parts": "桌 (zhuō, meja; ⺊ + 日 + 木 mù kayu, berasal dari 卓 zhuó) + 子 (zi, akhiran benda)",
     "trick": "木 (mù, kayu) di bawah = benda dari kayu. 卓 (zhuó) berarti 'tinggi/menonjol', jadi perabot kayu yang tinggi.",
     "words": [
       [
@@ -7773,7 +7773,7 @@
     "pinyin": "zuò",
     "arti": "melakukan; membuat",
     "theme": "kerja",
-    "parts": "亻 (rén, orang) + 故 (gù, sebab; memberi bunyi)",
+    "parts": "亻 (rén, orang) + 故 (gù, sebab; di sini hanya bentuk)",
     "trick": "Orang (亻) yang melakukan atau membuat sesuatu.",
     "words": [
       [

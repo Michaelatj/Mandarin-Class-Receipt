@@ -43,7 +43,7 @@
   </div>
 
   <div class="hk-grid">
-    {% if level in (1, 2) %}<a class="hk-theme" href="{{ url_for('hsk.grammar', level=level) }}"><span class="hk-theme-ico" lang="zh">法</span><span class="hk-theme-name">Grammar HSK {{ level }}</span><span class="hk-theme-sub">Pola kalimat dan contohnya</span></a>{% endif %}
+    {% if level in (1, 2, 3) %}<a class="hk-theme" href="{{ url_for('hsk.grammar', level=level) }}"><span class="hk-theme-ico" lang="zh">法</span><span class="hk-theme-name">Grammar HSK {{ level }}</span><span class="hk-theme-sub">Pola kalimat dan contohnya</span></a>{% endif %}
     <a class="hk-theme hk-theme-all" href="{{ url_for('hsk.theme', level=level, theme_id='semua') }}">
       <span class="hk-theme-ico" lang="zh">全</span>
       <span class="hk-theme-name">All {{ total }} words</span>
