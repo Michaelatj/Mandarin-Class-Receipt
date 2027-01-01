@@ -39,7 +39,9 @@
       {% set qty = r.custom_qty if r.custom_qty is not none else dates|length %}
       
       <span class="rc-sessions">
-        {% if p_type == 'monthly' %}
+        {% if r.kind == 'prepaid' and r.covers %}
+          {{ r.covers }}
+        {% elif p_type == 'monthly' %}
           {{ qty if qty > 0 else 1 }} sessions per month ({{ dates|length }} logs)
         {% else %}
           {{ qty }} session{{ 's' if qty != 1 else '' }}

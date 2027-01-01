@@ -316,15 +316,45 @@
   let idx = 0, step = 0, steps = [];
   const clamp = (n) => Math.max(0, Math.min(slides.length - 1, n));
 
+  /* the picture of a slide: beside the text, under it, or big above the content */
+  function withPicture(s, content) {
+    const pic = s.image;
+    if (!pic) return content;
+    const fig = h('figure', 'pic');
+    const position = s.type === 'conversation' && pic.position === 'penuh' ? 'kanan' : pic.position;    // a long dialogue has no room above it
+    if (pic.url) {
+      const img = h('img');
+      img.alt = pic.desc || '';
+      img.addEventListener('load', () => { if (img.isConnected) fit(); });
+      img.src = pic.url;
+      fig.appendChild(img);
+    } else {                                  // only the teacher gets a picture that has no file yet
+      fig.appendChild(h('div', 'pic-missing', '🖼 Gambar belum diunggah: ' + pic.name));
+    }
+    if (position === 'penuh') {
+      fig.classList.add('pic-big');
+      const long = s.type === 'story' || s.type === 'vocab';             // there the picture goes right under the heading
+      content.insertBefore(fig, content.querySelector('.opts, .formula, .points') || (long ? content.children[1] : null) || null);
+      return content;
+    }
+    const wrap = h('div', 'withpic pos-' + (position || 'kanan'));
+    wrap.append(content, fig);
+    return wrap;
+  }
+
   function fit() {                         // shrink the text until the whole slide fits the screen
     const kid = slideEl.firstElementChild;
     if (!kid) return;
     const cs = getComputedStyle(stage);
-    const room = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    let room = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    if (kid.querySelector('.pic')) room -= 2 * Math.max(0, hud.offsetHeight - parseFloat(cs.paddingTop));   // stay clear of the toolbar
     let v = 1;
     slideEl.style.setProperty('--fs', 1);
     slideEl.style.setProperty('--zoom', 1);       // fit at normal size first, then apply the chosen text size
     const floor = window.innerWidth <= 700 ? 0.85 : 0.45;   // on a phone: scroll rather than tiny text
+    let p = 1;                                    // pictures give up space before the text does
+    slideEl.style.setProperty('--ph', 1);
+    while (kid.querySelector('.pic img') && p > 0.5 && kid.offsetHeight > room) { p -= 0.05; slideEl.style.setProperty('--ph', p.toFixed(2)); }
     while (v > floor && kid.offsetHeight > room) { v -= 0.04; slideEl.style.setProperty('--fs', v.toFixed(2)); }
     slideEl.style.setProperty('--zoom', zoom);
   }
@@ -359,7 +389,7 @@
     const s = slides[idx];
     slideEl.dataset.step = 0;                 // before the new slide is styled, or its answer flashes green
     stage.scrollTop = 0;
-    slideEl.replaceChildren((build[s.type] || build.title)(s));
+    slideEl.replaceChildren(withPicture(s, (build[s.type] || build.title)(s)));
     slideEl.classList.remove('enter'); void slideEl.offsetWidth; slideEl.classList.add('enter');
     steps = [...slideEl.querySelectorAll('.fx')];
     step = stepTo === 'all' ? steps.length : (stepTo || 0);

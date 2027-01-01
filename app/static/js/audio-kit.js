@@ -23,7 +23,7 @@
     const box = document.getElementById('gm-sound'); if (box) box.checked = !off;
   }
   function paintToggle(b) {
-    b.textContent = off ? '🔇' : '🔊';
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z' + (off ? 'M17 9l5 6M22 9l-5 6' : 'M16 9a4 4 0 010 6M19 6a8 8 0 010 12') + '"/></svg>';
     b.setAttribute('aria-pressed', off ? 'true' : 'false');
     b.setAttribute('aria-label', off ? 'Sound is off. Tap to turn it on.' : 'Sound is on. Tap to turn it off.');
     b.title = off ? 'Sound off' : 'Sound on';

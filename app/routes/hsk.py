@@ -178,6 +178,24 @@ def lobby():
     allowed = _allowed_levels(user)
     cards = [{"level": lv, "name": LEVELS[lv]["name"], "zh": LEVELS[lv]["zh"], "intro": LEVELS[lv]["intro"],
               "open": lv in allowed, "words": len(_entries(lv))} for lv in sorted(LEVELS)]
+    from ..models import HskKnown
+    for c in cards:                               # words marked as mastered, per level
+        done = db.session.query(HskKnown.n).filter_by(user_id=user.id, level=c["level"]).distinct().count()
+        c["done"] = min(done, c["words"])
+        c["pct"] = round(100 * c["done"] / c["words"]) if c["words"] else 0
+    titles = {"memory": "Memory", "speed": "Speed", "ladder": "Ladder", "match": "Match",
+              "fill": "Fill", "riddle": "Riddle", "race": "Race", "story": "Story"}
+    boards = []
+    for game, title in titles.items():            # top 3 students of each game, any level
+        rows = (db.session.query(HskGame.best, HskGame.level, User).join(User, User.id == HskGame.user_id)
+                .filter(HskGame.game == game, HskGame.best > 0, User.role == "student")
+                .order_by(HskGame.best.desc(), HskGame.last_at.asc()).limit(30).all())
+        top, seen = [], set()
+        for best, level, u in rows:
+            if u.id not in seen and len(top) < 3:
+                seen.add(u.id)
+                top.append({"name": u.name(), "best": best, "level": level, "me": u.id == user.id})
+        boards.append({"title": title, "rows": top})
     shared = 0                                    # slide decks the teacher shared with this student
     if user.role == "student":
         try:
@@ -192,7 +210,7 @@ def lobby():
             open_reports = _visible(user).filter_by(status="open").count()
         except Exception:                             # table not created yet
             db.session.rollback()
-    resp = make_response(render_template("hsk/lobby.html", home=_home(user), cards=cards, open_reports=open_reports,
+    resp = make_response(render_template("hsk/lobby.html", boards=boards, home=_home(user), cards=cards, open_reports=open_reports,
                                          any_open=bool(allowed), slides_shared=shared))
     resp.headers["Cache-Control"] = "no-store"
     return resp
@@ -250,6 +268,17 @@ def speaking_lesson(user, level, lesson_id):
 def flashcards(user, level):
     """Flashcards for every word of the level (the level page only has a button to this page)."""
     return _page("hsk/flashcards.html", user, level, back=url_for("hsk.index", level=level), items=_entries(level))
+
+
+@hsk_bp.route("/hsk<int:level>/grammar")
+@guard()
+def grammar(user, level):
+    path = Path(__file__).resolve().parent.parent / "data" / f"grammar{level}.json"
+    if not path.exists():
+        abort(404)
+    return render_template("hsk/grammar.html", level=level, shell_user=user, home=url_for("hsk.index", level=level),
+                           points=json.loads(path.read_text(encoding="utf-8")),
+                           syllabus=json.loads(path.with_name(f"syllabus{level}.json").read_text(encoding="utf-8")))
 
 
 @hsk_bp.route("/hsk<int:level>/<theme_id>")

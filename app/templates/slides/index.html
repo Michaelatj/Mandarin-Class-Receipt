@@ -21,7 +21,7 @@
   {% if decks %}
     {% for d in decks %}
     {% set c = summary(d.slides) %}
-    <div class="sl-deck" data-deck="{{ d.id }}">
+    <div class="sl-deck" data-deck="{{ d.id }}" data-cover="{{ d.title[:1] }}">
       <div class="qz-item">
         <div class="qz-item-main">
           <div class="qz-item-title" data-no-i18n>{{ d.title }}</div>
@@ -43,6 +43,7 @@
         <div class="qz-item-actions">
           {% if teacher %}
             <a class="btn qz-btn-gold qz-btn-sm" href="{{ url_for('slides.present', deck_id=d.id) }}">Present</a>
+            <a class="btn bgh qz-btn-sm" href="{{ url_for('slides.images', deck_id=d.id) }}" data-no-i18n>🖼 Gambar</a>
             <button type="button" class="btn bgh qz-btn-sm sl-share-btn">Share</button>
             <button type="button" class="btn bgh qz-btn-sm sl-del" data-url="{{ url_for('slides.api_delete', deck_id=d.id) }}">Delete</button>
           {% else %}
@@ -89,4 +90,4 @@
 </div>
 {% endblock %}
 
-{% block page_scripts %}<script src="{{ url_for('static', filename='js/slides-teacher.js') + '?v=3' }}"></script>{% endblock %}
+{% block page_scripts %}<script src="{{ url_for('static', filename='js/slides-teacher.js') + '?v=5' }}"></script>{% endblock %}

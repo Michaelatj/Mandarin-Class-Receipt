@@ -60,6 +60,14 @@
 - A recap or homework: a material slide.`
       : `STRUCTURE: start with a title slide: {"type": "title", "title": "Indonesian title", "zh": "Chinese title", "pinyin": "pinyin of the Chinese title", "subtitle": "Indonesian subtitle"}. Then use only these slide types, in a sensible teaching order.`;
 
+    const pictures = o.images ? `
+PICTURES (the teacher adds the picture files herself)
+- Most slides need NO picture. Add one only when the slide is about something concrete that students should SEE to understand it: a famous place (天安门广场), a food (饺子), a festival or custom, an unfamiliar object. Never for grammar patterns, time words, summaries, homework, or just for decoration.
+- To add one, put on that TITLE, VOCAB, MATERIAL, PATTERN, CONVERSATION, STORY or QUESTION slide: "image": {"name": "lapangan-tiananmen", "position": "kanan", "desc": "Foto Lapangan Tiananmen"}.
+- "name": short, unique, lowercase Indonesian words joined with "-". It says what is in the picture, never the slide number. "desc": in Indonesian, which picture to look for. "position": "kanan" (beside the text), "bawah" (under it) or "penuh" (the picture is the focus).
+- A question may be about its picture, for example "图片里是什么？". Usually 0 to 3 pictures in the whole deck; none is fine.
+` : '';
+
     return `You are a Mandarin teacher in Indonesia. Turn the TEACHING MATERIAL at the bottom into presentation slides for HSK ${o.hsk} students. The slides are shown on a shared screen and the teacher reveals them step by step, so every slide must be short, big and easy to read.
 
 OUTPUT: reply with ONE JSON object and nothing else (no explanation, no markdown fence). Shape:
@@ -71,14 +79,14 @@ ${structure}
 
 SLIDE TYPES (exact fields):
 ${list}
-
+${pictures}
 RULES
 - Simplified Chinese (简体字). Pinyin always with tone marks (nǐ hǎo, not ni3 hao3), spaced by word.
 - Keep every kind of text in its own field. The Chinese fields ("zh", "question", "chunks") contain Chinese only: never put pinyin or a translation in brackets inside them. The teacher can switch pinyin and meanings off, so they must stay separate.
 - If a "title" is Chinese, add "titlePinyin".
 - Everything that explains or translates is in Indonesian. Chinese appears only in the Chinese fields.
 - Use only vocabulary and grammar that fit HSK ${o.hsk}, plus the words in the teaching material.
-- Do not invent extra fields. Valid JSON only: double quotes, no trailing commas.
+- Do not invent extra fields${o.images ? ' (only "image" as described above)' : ''}. Valid JSON only: double quotes, no trailing commas.
 
 TEACHING MATERIAL:
 [PASTE YOUR LESSON MATERIAL HERE]`;
@@ -123,6 +131,7 @@ TEACHING MATERIAL:
       lengthBox.hidden = !auto;
       promptBox.value = buildPrompt({
         hsk: hsk.value,
+        images: document.getElementById('sl-images').checked,
         mode: mode(),
         length: length.value,
         count: Math.max(6, Math.min(40, parseInt(count.value, 10) || 14)),
@@ -131,6 +140,7 @@ TEACHING MATERIAL:
     }
     [hsk, length, count].forEach((el) => el.addEventListener('input', refresh));
     kindsBox.addEventListener('change', refresh);
+    document.getElementById('sl-images').addEventListener('change', refresh);
     document.querySelectorAll('input[name="sl-mode"]').forEach((r) => r.addEventListener('change', refresh));
     refresh();
 

@@ -14,7 +14,8 @@ from flask import (Blueprint, render_template, redirect, url_for, request,
                    session, jsonify, abort)
 
 from .. import db
-from ..models import User, SlideDeck, SlideShare, SlideShareStudent
+from ..models import User, SlideDeck, SlideShare, SlideShareStudent, SlideImage
+from ..services import slides_images as pics
 from ..services import slides_logic as sl
 from ..services import slides_share as share
 from ..services.pinyin_hints import add_hints
@@ -98,7 +99,7 @@ def present(user, deck_id):
     deck = _own_deck(user, deck_id)
     if not deck:
         abort(404)
-    resp = render_template("slides/present.html", deck=deck, slides=add_hints(deck.slides), student=False,
+    resp = render_template("slides/present.html", deck=deck, slides=pics.with_urls(deck.id, add_hints(deck.slides), False), student=False,
                            cfg={"student": False, "pinyin": True, "mean": True}, back=url_for("slides.index"))
     return resp, 200, {"Cache-Control": "no-store"}
 
@@ -115,6 +116,7 @@ def view(user, deck_id):
     meaning = True if sh is None else bool(sh.show_meaning)
     answers = False if sh is None else bool(sh.show_answers)
     slides = sl.for_student(deck.slides, pinyin=pinyin, meaning=meaning, answers=answers, seed=deck.id)
+    slides = pics.with_urls(deck.id, slides, True)
     resp = render_template("slides/present.html", deck=deck, slides=slides, student=True,
                            cfg={"student": True, "pinyin": pinyin, "mean": meaning}, back=url_for("slides.index"))
     return resp, 200, {"Cache-Control": "no-store"}
@@ -180,6 +182,104 @@ def api_delete(user, deck_id):
         return jsonify(ok=False, msg="Deck not found."), 404
     SlideShareStudent.query.filter_by(deck_id=deck.id).delete(synchronize_session=False)
     SlideShare.query.filter_by(deck_id=deck.id).delete(synchronize_session=False)
+    SlideImage.query.filter_by(deck_id=deck.id).delete(synchronize_session=False)
     db.session.delete(deck)
     db.session.commit()
     return jsonify(ok=True)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Pictures
+# ---------------------------------------------------------------------------------------------------------------
+@slides_bp.route("/slides/<int:deck_id>/images")
+@guard(teacher=True)
+def images(user, deck_id):
+    deck = _own_deck(user, deck_id)
+    if not deck:
+        abort(404)
+    have = pics.by_name(deck.id)
+    rows = []
+    for i, s in enumerate(deck.slides):
+        if s.get("type") not in sl.IMAGE_TYPES:
+            continue
+        pic = s.get("image") or {}
+        row = have.get(pic.get("name"))
+        label = s.get("question") or s.get("title") or s.get("formula") or ""
+        rows.append({"index": i, "number": i + 1, "type": s["type"], "label": label, "name": pic.get("name", ""),
+                     "desc": pic.get("desc", ""), "position": pic.get("position", "kanan"),
+                     "url": pics.url_of(row) if row else ""})
+    resp = render_template("slides/images.html", deck=deck, rows=rows, positions=sl.IMAGE_POSITIONS,
+                           home=url_for("slides.index"), active_nav="slides")
+    return resp, 200, {"Cache-Control": "no-store"}
+
+
+@slides_bp.route("/slides/api/<int:deck_id>/images", methods=["POST"])
+@guard(api=True, teacher=True)
+def api_image_upload(user, deck_id):
+    """One picture. With "index" it goes to that slide; without, it goes to every slide that asks for its name."""
+    bad = lambda msg, code=400: (jsonify(ok=False, msg=msg), code)
+    deck = _own_deck(user, deck_id)
+    if not deck:
+        return bad("Deck not found.", 404)
+    if (request.content_length or 0) > pics.MAX_IMAGE_BYTES + 20_000:
+        return bad("Gambar terlalu besar.", 413)
+    upload = request.files.get("file")
+    data = upload.read() if upload else b""
+    mime = pics.sniff(data)
+    if not mime or len(data) > pics.MAX_IMAGE_BYTES:
+        return bad("File harus gambar JPG, PNG, atau WEBP.")
+
+    slides = [dict(s) for s in deck.slides]
+    index = request.form.get("index", "")
+    file_name = sl.image_name(upload.filename)
+    if index:
+        if not index.isdigit() or int(index) >= len(slides) or slides[int(index)].get("type") not in sl.IMAGE_TYPES:
+            return bad("Slide ini tidak bisa diberi gambar.")
+        s = slides[int(index)]
+        name = (s.get("image") or {}).get("name") or file_name or f"slide-gambar-{int(index) + 1}"
+        if not s.get("image"):
+            s["image"] = {"name": name, "position": "kanan", "desc": ""}
+    else:
+        name = file_name
+        if name not in {s["image"]["name"] for s in slides if s.get("image")}:
+            return bad(f'Tidak ada slide yang meminta gambar bernama "{name or upload.filename}".', 404)
+    have = pics.by_name(deck.id)
+    if name not in have and len(have) >= pics.MAX_IMAGES_PER_DECK:
+        return bad("Gambar di deck ini sudah terlalu banyak.", 429)
+    pics.save(deck.id, name, data, mime)
+    deck.slides = slides
+    db.session.commit()
+    return jsonify(ok=True, name=name)
+
+
+@slides_bp.route("/slides/api/<int:deck_id>/slide-image", methods=["POST"])
+@guard(api=True, teacher=True)
+def api_slide_image(user, deck_id):
+    """Move the picture of a slide ("position") or take it off the slide ("remove")."""
+    deck = _own_deck(user, deck_id)
+    data = request.get_json(silent=True) or {}
+    index = data.get("index")
+    if not deck or not isinstance(index, int) or not 0 <= index < len(deck.slides) or not deck.slides[index].get("image"):
+        return jsonify(ok=False, msg="Slide tidak ditemukan."), 404
+    slides = [dict(s) for s in deck.slides]
+    if data.get("remove"):
+        del slides[index]["image"]
+        pics.drop_unused(deck.id, slides)
+    elif data.get("position") in sl.IMAGE_POSITIONS:
+        slides[index]["image"] = dict(slides[index]["image"], position=data["position"])
+    else:
+        return jsonify(ok=False, msg="Posisi tidak dikenal."), 400
+    deck.slides = slides
+    db.session.commit()
+    return jsonify(ok=True)
+
+
+@slides_bp.route("/slides/<int:deck_id>/image/<int:image_id>")
+@guard()
+def image(user, deck_id, image_id):
+    deck = db.session.get(SlideDeck, deck_id)
+    row = db.session.get(SlideImage, image_id)
+    if not deck or not row or row.deck_id != deck.id or not share.can_view(user, deck):
+        abort(404)
+    return row.data, 200, {"Content-Type": row.mime, "Cache-Control": "private, max-age=86400",
+                           "X-Content-Type-Options": "nosniff"}

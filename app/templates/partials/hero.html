@@ -1,0 +1,33 @@
+{% set zh = get_lang() == 'zh' %}
+<div class="home">
+  <section class="hero">
+    <div>
+      <p>{{ '你好' if zh else 'Halo' }},</p>
+      <h2 data-no-i18n>{{ user.name() }}</h2>
+      <p class="hero-sub">{{ ('今天也一起学中文吧' if zh else 'Yuk, lanjut belajar Mandarin hari ini.') if user.role != 'teacher' else ('今天的课堂都在这里' if zh else 'Semua urusan kelas ada di sini.') }}</p>
+    </div>
+    <svg viewBox="0 0 220 160" aria-hidden="true">
+      <circle cx="120" cy="92" r="74" fill="#ffcf7a"/>
+      <rect x="6" y="22" width="52" height="40" rx="10" fill="#fff"/><text x="32" y="51" font-size="24" text-anchor="middle" fill="#d9634a">中</text>
+      <rect x="170" y="8" width="44" height="34" rx="9" fill="#3f2a4d"/><text x="192" y="32" font-size="19" text-anchor="middle" fill="#fff">文</text>
+      <g fill="#2a1a14"><circle cx="90" cy="42" r="17"/><circle cx="152" cy="42" r="17"/></g>
+      <circle cx="121" cy="76" r="44" fill="#fffaf2"/>
+      <g fill="#2a1a14"><ellipse cx="103" cy="72" rx="11" ry="13" transform="rotate(25 103 72)"/><ellipse cx="139" cy="72" rx="11" ry="13" transform="rotate(-25 139 72)"/><ellipse cx="121" cy="91" rx="6" ry="4"/></g>
+      <g fill="#fff"><circle cx="105" cy="71" r="3.5"/><circle cx="137" cy="71" r="3.5"/></g>
+      <path d="M113 99q8 7 16 0" fill="none" stroke="#2a1a14" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M62 118q30-12 59 6 29-18 59-6v34q-30-10-59 6-29-16-59-6z" fill="#d9634a"/><path d="M121 124v34" stroke="#fff" stroke-width="3"/>
+      <g fill="#2a1a14"><circle cx="70" cy="128" r="12"/><circle cx="172" cy="128" r="12"/></g>
+    </svg>
+  </section>
+  <nav class="tiles" aria-label="{{ '快捷入口' if zh else 'Menu cepat' }}">
+    {% if user.role == 'teacher' %}
+    <button type="button" data-go="students"><b lang="zh">生</b>{{ tr('nav_students') }}</button>
+    <a href="{{ url_for('slides.index') }}"><b lang="zh">课</b>{{ tr('nav_slides') }}</a>
+    {% else %}
+    <button type="button" data-go="progress"><b lang="zh">进</b>{{ tr('nav_progress') }}</button>
+    <button type="button" data-go="receipts"><b lang="zh">单</b>{{ tr('nav_receipts') }}</button>
+    {% endif %}
+    <a href="{{ url_for('quiz.index') }}"><b lang="zh">考</b>{{ tr('nav_quiz') }}</a>
+    <a href="{{ url_for('hsk.lobby') }}"><b lang="zh">汉</b>{{ tr('nav_hsk') }}</a>
+  </nav>
+</div>

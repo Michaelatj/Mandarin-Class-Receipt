@@ -1,0 +1,162 @@
+[
+ {
+  "title": "是 (adalah)",
+  "pattern": "A + 是 + B",
+  "explain": "Menghubungkan dua kata benda. Negatifnya 不是. Tidak dipakai sebelum kata sifat.",
+  "zh": "我是学生。",
+  "py": "Wǒ shì xuésheng.",
+  "id": "Aku murid."
+ },
+ {
+  "title": "很 + kata sifat",
+  "pattern": "S + 很 + sifat",
+  "explain": "Kata sifat biasanya didahului 很, bukan 是.",
+  "zh": "他很忙。",
+  "py": "Tā hěn máng.",
+  "id": "Dia sibuk."
+ },
+ {
+  "title": "Negasi 不 dan 没",
+  "pattern": "不 + verba / 没 + verba",
+  "explain": "不 untuk kebiasaan atau masa depan, 没 untuk yang belum atau tidak terjadi. 有 selalu 没有.",
+  "zh": "我没有钱。",
+  "py": "Wǒ méiyǒu qián.",
+  "id": "Aku tidak punya uang."
+ },
+ {
+  "title": "Pertanyaan 吗",
+  "pattern": "Kalimat + 吗？",
+  "explain": "Mengubah pernyataan jadi pertanyaan ya/tidak.",
+  "zh": "你是老师吗？",
+  "py": "Nǐ shì lǎoshī ma?",
+  "id": "Apakah kamu guru?"
+ },
+ {
+  "title": "Kata tanya",
+  "pattern": "什么 / 谁 / 哪儿 / 几",
+  "explain": "Kata tanya menempati posisi jawabannya. Tidak perlu 吗.",
+  "zh": "你去哪儿？",
+  "py": "Nǐ qù nǎr?",
+  "id": "Kamu mau ke mana?"
+ },
+ {
+  "title": "Partikel 呢",
+  "pattern": "A, B 呢？",
+  "explain": "Menanyakan balik hal yang sama.",
+  "zh": "我很好，你呢？",
+  "py": "Wǒ hěn hǎo, nǐ ne?",
+  "id": "Aku baik, kalau kamu?"
+ },
+ {
+  "title": "Kepemilikan 的",
+  "pattern": "pemilik + 的 + benda",
+  "explain": "的 sering dihilangkan untuk keluarga dan hubungan dekat (我妈妈).",
+  "zh": "这是我的书。",
+  "py": "Zhè shì wǒ de shū.",
+  "id": "Ini bukuku."
+ },
+ {
+  "title": "Kata bantu bilangan",
+  "pattern": "angka + 个/本/件 + benda",
+  "explain": "Angka butuh penghitung. Untuk \"dua benda\" pakai 两, bukan 二.",
+  "zh": "我有两本书。",
+  "py": "Wǒ yǒu liǎng běn shū.",
+  "id": "Aku punya dua buku."
+ },
+ {
+  "title": "在 (di / sedang)",
+  "pattern": "S + 在 + tempat + verba",
+  "explain": "Keterangan tempat diletakkan sebelum kata kerja.",
+  "zh": "我在家看书。",
+  "py": "Wǒ zài jiā kàn shū.",
+  "id": "Aku membaca di rumah."
+ },
+ {
+  "title": "Urutan waktu",
+  "pattern": "S + waktu + verba",
+  "explain": "Keterangan waktu diletakkan sebelum kata kerja.",
+  "zh": "我七点起床。",
+  "py": "Wǒ qī diǎn qǐchuáng.",
+  "id": "Aku bangun jam tujuh."
+ },
+ {
+  "title": "正在 (sedang)",
+  "pattern": "S + 正在 + verba",
+  "explain": "Menyatakan kegiatan yang sedang berlangsung.",
+  "zh": "我正在吃饭。",
+  "py": "Wǒ zhèngzài chī fàn.",
+  "id": "Aku sedang makan."
+ },
+ {
+  "title": "了",
+  "pattern": "verba + 了 / kalimat + 了",
+  "explain": "Menandai tindakan selesai atau keadaan yang berubah. Bukan sekadar bentuk lampau.",
+  "zh": "下雨了。",
+  "py": "Xià yǔ le.",
+  "id": "Hujan turun (sekarang)."
+ },
+ {
+  "title": "Kata modal",
+  "pattern": "想 / 要 / 会 / 能 / 可以 + verba",
+  "explain": "想 ingin, 要 mau, 会 bisa karena belajar, 能 mampu, 可以 boleh.",
+  "zh": "我会说汉语。",
+  "py": "Wǒ huì shuō Hànyǔ.",
+  "id": "Aku bisa berbahasa Mandarin."
+ },
+ {
+  "title": "Ajakan 吧",
+  "pattern": "kalimat + 吧",
+  "explain": "Membuat saran atau ajakan lebih halus.",
+  "zh": "我们走吧。",
+  "py": "Wǒmen zǒu ba.",
+  "id": "Ayo kita pergi."
+ },
+ {
+  "title": "Kalimat 有",
+  "pattern": "S / tempat + 有 + benda",
+  "explain": "Menyatakan punya atau ada. Negatifnya 没有.",
+  "zh": "桌子上有一本书。",
+  "py": "Zhuōzi shang yǒu yì běn shū.",
+  "id": "Di atas meja ada sebuah buku."
+ },
+ {
+  "title": "Tanya A不A",
+  "pattern": "verba + 不 + verba",
+  "explain": "Pertanyaan ya/tidak tanpa 吗.",
+  "zh": "你想不想学中文？",
+  "py": "Nǐ xiǎng bu xiǎng xué Zhōngwén?",
+  "id": "Kamu mau belajar Mandarin tidak?"
+ },
+ {
+  "title": "Dua kata kerja",
+  "pattern": "去 + tempat + verba",
+  "explain": "Kata kerja kedua bisa menyatakan tujuan.",
+  "zh": "我去商店买东西。",
+  "py": "Wǒ qù shāngdiàn mǎi dōngxi.",
+  "id": "Aku ke toko untuk belanja."
+ },
+ {
+  "title": "也 dan 还",
+  "pattern": "S + 也 / 还 + verba",
+  "explain": "也 = juga. 还 = masih, atau menambahkan hal lain.",
+  "zh": "我也喜欢唱歌。",
+  "py": "Wǒ yě xǐhuan chàng gē.",
+  "id": "Aku juga suka menyanyi."
+ },
+ {
+  "title": "Verba + 一下",
+  "pattern": "verba + 一下",
+  "explain": "Membuat permintaan lebih ringan: sebentar, coba.",
+  "zh": "请等一下。",
+  "py": "Qǐng děng yíxià.",
+  "id": "Tunggu sebentar."
+ },
+ {
+  "title": "Tanggal dan jam",
+  "pattern": "年 + 月 + 日 / 点 + 分",
+  "explain": "Urutan dari satuan besar ke kecil.",
+  "zh": "今天五月一号。",
+  "py": "Jīntiān wǔ yuè yī hào.",
+  "id": "Hari ini 1 Mei."
+ }
+]

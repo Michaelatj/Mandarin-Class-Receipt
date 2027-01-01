@@ -55,6 +55,28 @@ def split_pinyin(text):
     return text, ""
 
 
+IMAGE_TYPES = ("title", "vocab", "material", "pattern", "conversation", "story", "question")     # the slide types that may carry a picture
+IMAGE_POSITIONS = ("kanan", "bawah", "penuh")
+
+
+def image_name(text):
+    """'HP di Meja.JPG' -> 'hp-di-meja', so a file name and the name in the slide always match."""
+    text = re.sub(r"\.(jpe?g|png|webp|gif)$", "", (text or "").strip(), flags=re.I)
+    return re.sub(r"[\W_]+", "-", text.lower()).strip("-")[:60].strip("-")
+
+
+def _image(raw):
+    """{"name", "position", "desc"} or None. A plain string is the name."""
+    raw = {"name": raw} if isinstance(raw, str) else raw
+    if not isinstance(raw, dict):
+        return None
+    name = image_name(_s(raw.get("name"), 100))
+    if not name:
+        return None
+    pos = _s(raw.get("position"), 10).lower()
+    return {"name": name, "position": pos if pos in IMAGE_POSITIONS else "kanan", "desc": _s(raw.get("desc"), 200)}
+
+
 def _zh_item(raw, keys=("zh", "pinyin", "id")):
     raw = raw if isinstance(raw, dict) else {}
     return {k: _s(raw.get(k), 400) for k in keys}
@@ -235,6 +257,8 @@ def _clean_slide(raw, n):
                 if not item["zh"] or not item["id"]:
                     errs.append(f'{where}, pair {i}: needs "zh" and "id" (the meaning).')
                 out["pairs"].append(item)
+    if kind in IMAGE_TYPES and _image(raw.get("image")):
+        out["image"] = _image(raw.get("image"))
     return (None if errs else out), errs
 
 

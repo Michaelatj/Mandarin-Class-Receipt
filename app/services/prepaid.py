@@ -16,7 +16,7 @@ from datetime import datetime, timedelta
 from werkzeug.security import generate_password_hash
 
 from .. import db
-from ..models import (Attendance, QuizAttempt, Receipt, ScheduleAbsent, ScheduleInvite, ScheduleJoin,
+from ..models import (InactiveStudent, Attendance, QuizAttempt, Receipt, ScheduleAbsent, ScheduleInvite, ScheduleJoin,
                       StudentFee, User)
 
 WIB = timedelta(hours=7)
@@ -124,8 +124,14 @@ def record_prepayment(teacher, student, *, mode, amount, paid_on=None, method=""
 
 
 SESSIONS_PER_INVOICE = 8      # a pay-first session packet is invoiced 8 classes at a time
-INVOICE_AHEAD_DAYS = 7        # a monthly packet is invoiced this many days before the month ends
+INVOICE_AHEAD_DAYS = 0        # a monthly packet is invoiced from the 1st (WIB) of the new month, not earlier
 ACTIVE_DAYS = 60              # a student with no class for this long is not invoiced again by itself
+
+
+def inactive_ids(teacher_id):
+    """Students this teacher switched off. The table is created on first use."""
+    InactiveStudent.__table__.create(db.engine, checkfirst=True)
+    return {r.student_id for r in InactiveStudent.query.filter_by(teacher_id=teacher_id)}
 
 
 def ensure_upfront_invoice(student_id, teacher_id, force_first=False, now=None):
@@ -140,13 +146,21 @@ def ensure_upfront_invoice(student_id, teacher_id, force_first=False, now=None):
         return None
     now = now or datetime.utcnow()
 
+    if student_id in inactive_ids(teacher_id):
+        return None                                   # switched off by the teacher
+    monthly_plan = fee.packet_type == "monthly"
+
     q = Receipt.query.filter_by(student_id=student_id, teacher_id=teacher_id, kind="prepaid")
-    if q.filter_by(paid=False).first():
+    # a monthly packet gets one invoice per calendar month, even if an older one is still unpaid
+    if monthly_plan and q.filter(Receipt.packet_type == "monthly",
+                                 Receipt.period_start <= now, Receipt.period_end > now).first():
+        return None
+    if not monthly_plan and q.filter_by(paid=False).first():
         return None                                   # one is already waiting for payment
     paid = q.filter_by(paid=True).order_by(Receipt.period_start.asc(), Receipt.id.asc()).all()
-    if not paid and not force_first:
+    if not monthly_plan and not paid and not force_first:
         return None
-    if paid and not force_first:
+    if not monthly_plan and paid and not force_first:
         last_class = (db.session.query(db.func.max(Attendance.date))
                       .filter(Attendance.student_id == student_id, Attendance.teacher_id == teacher_id).scalar())
         if not last_class or last_class < now - timedelta(days=ACTIVE_DAYS):
@@ -158,14 +172,7 @@ def ensure_upfront_invoice(student_id, teacher_id, force_first=False, now=None):
         return None
 
     if fee.packet_type == "monthly":
-        monthly = [r for r in paid if r.packet_type == "monthly" and r.period_end]
-        latest_end = max((r.period_end for r in monthly), default=None)
-        if latest_end and latest_end > now:
-            if latest_end - now > timedelta(days=INVOICE_AHEAD_DAYS):
-                return None                           # this month is still paid for
-            local = latest_end + WIB                  # the month after the paid one
-        else:
-            local = now + WIB                         # nothing paid for the current month
+        local = now + WIB                             # always the current month (WIB)
         year, month = local.year, local.month
         start = month_start_utc(year, month)
         ey, em = _add_months(year, month, 1)

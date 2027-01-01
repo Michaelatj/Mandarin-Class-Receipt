@@ -210,3 +210,25 @@ body.no-mean .bubble .zhbox { margin-top: 0; padding-top: 0; border-top: 0; }   
 .hud-title { flex: 0 1 auto; min-width: 0; }
 select.hud-btn { width: auto; margin: 0; }
 select.hud-btn option { background: var(--panel); color: var(--text); }
+
+/* ---------- pictures ---------- */
+.pic { margin: 0; text-align: center; }
+.pic img { max-width: 100%; max-height: calc(62vh * var(--ph, 1)); border-radius: .7em; object-fit: contain; vertical-align: middle; }
+.pos-kanan { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.4em; align-items: center; }
+.pos-bawah .pic { margin-top: .8em; }
+.pos-bawah .pic img { max-height: calc(36vh * var(--ph, 1)); }
+.pic-big { margin: .2em 0 .8em; }
+.pic-big img { height: calc(48vh * var(--ph, 1)); max-height: none; }
+.pic-missing { border: 2px dashed var(--line); border-radius: .7em; padding: 2.5em 1em; color: var(--text2); overflow-wrap: anywhere; }
+@media (max-width: 700px), (orientation: portrait) {
+  .pos-kanan { grid-template-columns: minmax(0, 1fr); }
+  .pic img, .pos-bawah .pic img { max-height: calc(34vh * var(--ph, 1)); }
+  .pic-big img { height: auto; max-height: calc(34vh * var(--ph, 1)); }
+}
+
+/* presentation stage polish */
+body.pz { background-image: radial-gradient(90% 70% at 50% 0, color-mix(in srgb, var(--gold) 14%, transparent), transparent 70%); background-attachment: fixed; }
+.hud { padding: .7rem 1rem; }
+.hud-btn { border-radius: 999px; padding: .4rem .9rem; }
+.ov-card { border-radius: 22px; box-shadow: 0 30px 70px -30px rgba(0,0,0,.5); }
+.opt { border-radius: 16px; }
