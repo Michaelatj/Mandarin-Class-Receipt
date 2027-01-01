@@ -114,13 +114,7 @@
     "theme": "waktu",
     "parts": "白 (bái, putih/terang) + 天 (tiān, langit/hari)",
     "trick": "Saat langit (天) terang benderang (白), itulah siang hari.",
-    "words": [
-      [
-        "晚上",
-        "wǎnshang",
-        "malam (lawan kata 白天)"
-      ]
-    ],
+    "words": [["白天黑夜", "báitiān hēiyè", "siang dan malam"]],
     "sentence": [
       "我白天学习汉语。",
       "Wǒ báitiān xuéxí Hànyǔ.",
@@ -234,7 +228,7 @@
     "n": 10,
     "hanzi": "本",
     "pinyin": "běn",
-    "arti": "penghitung buku; akar",
+    "arti": "penghitung buku; akar, asal (tergantung konteks)",
     "theme": "tatabahasa",
     "parts": "木 (mù, pohon) + 一 (yī, garis penanda di bagian bawah)",
     "trick": "Garis kecil menandai akar pohon (木). Akar ilmu = buku, jadi 本 dipakai untuk menghitung buku.",
@@ -256,7 +250,7 @@
       "Wǒ yǒu yì běn shū.",
       "Aku punya satu buku."
     ],
-    "note": "Penghitung buku/majalah/kamus: 一本书."
+    "note": "Penghitung buku/majalah/kamus: 一本书. Arti lain tergantung konteks: 本子 běnzi = buku tulis; 本来 běnlái = pada awalnya; 根本 gēnběn = akar, dasar."
   },
   {
     "n": 11,
@@ -1110,7 +1104,7 @@
       "Nǐ shuō de duì.",
       "Katamu benar."
     ],
-    "note": "Tiga pemakaian: 'benar' (对!), 'terhadap' (他对我很好), dan di 对不起 (maaf).",
+    "note": "Tiga pemakaian: 'benar' (对!), 'terhadap' (他对我很好), dan di 对不起 (maaf). Arti lain tergantung konteks: 对 = benar (你说得对) atau kepada (对我很好).",
     "history": "Bentuk tradisional 對. Pada 对, bagian kiri yang rumit diganti 又 (tangan), sehingga menjadi 又 + 寸."
   },
   {
@@ -2070,7 +2064,7 @@
       "Wǒ huì shuō Hànyǔ.",
       "Aku bisa berbahasa Mandarin."
     ],
-    "note": "Tiga kata 'bisa/boleh' yang sering tertukar:\n• 会 (huì): bisa karena sudah belajar. 我会说汉语 = aku bisa berbahasa Mandarin. Juga berarti 'akan' (明天会下雨 = besok akan hujan).\n• 能 (néng): mampu / ada kesempatan atau kondisinya memungkinkan. 我今天能来 = hari ini aku bisa datang.\n• 可以 (kěyǐ): boleh (izin). 我可以进来吗? = Bolehkah aku masuk?\nContoh: Kamu 会 berenang (punya keterampilan), tetapi hari ini sakit sehingga tidak 能 berenang, dan kolamnya tutup sehingga tidak 可以 berenang."
+    "note": "Tiga kata 'bisa/boleh' yang sering tertukar:\n• 会 (huì): bisa karena sudah belajar. 我会说汉语 = aku bisa berbahasa Mandarin. Juga berarti 'akan' (明天会下雨 = besok akan hujan).\n• 能 (néng): mampu / ada kesempatan atau kondisinya memungkinkan. 我今天能来 = hari ini aku bisa datang.\n• 可以 (kěyǐ): boleh (izin). 我可以进来吗? = Bolehkah aku masuk?\nContoh: Kamu 会 berenang (punya keterampilan), tetapi hari ini sakit sehingga tidak 能 berenang, dan kolamnya tutup sehingga tidak 可以 berenang. Arti lain tergantung konteks: 会 = bisa (我会说中文), akan (明天会下雨), atau rapat (开会)."
   },
   {
     "n": 83,
@@ -2458,7 +2452,7 @@
       "Qǐng kāi mén.",
       "Tolong buka pintu."
     ],
-    "note": "开 juga dipakai untuk mengemudikan kendaraan (开车 kāichē) dan menyalakan alat (开灯 kāi dēng, menyalakan lampu)."
+    "note": "开 juga dipakai untuk mengemudikan kendaraan (开车 kāichē) dan menyalakan alat (开灯 kāi dēng, menyalakan lampu). Arti lain tergantung konteks: 开 = membuka (开门), menyalakan (开电视), mengemudi (开车)."
   },
   {
     "n": 98,
@@ -2512,7 +2506,7 @@
       "Wǒ zài kàn shū.",
       "Aku sedang membaca buku."
     ],
-    "note": "Arti luas: melihat, menonton (看电视), membaca (看书), memeriksa (看病). Tergantung objek yang mengikuti.",
+    "note": "Arti luas: melihat, menonton (看电视), membaca (看书), memeriksa (看病). Tergantung objek yang mengikuti. Arti lain tergantung konteks: 看 = melihat, menonton (看电视), membaca (看书), menjenguk (看朋友).",
     "history": "手 (tangan) di atas 目 (mata): menaruh tangan di atas mata untuk melihat lebih jelas."
   },
   {
@@ -2678,7 +2672,7 @@
       "Apel ini lima yuan."
     ],
     "note": "块 (kuài, lisan) dan 元 (yuán, tulisan) nilainya sama. Di toko orang bilang 块, di label harga tertulis 元.",
-    "history": "土 (tanah) + 夬 (kuài, bunyi). Makna awal 'gumpalan tanah', lalu menjadi penghitung 'potong' dan 'yuan' dalam lisan."
+    "history": "土 (tanah) + 夬 (guài, bunyi). Makna awal 'gumpalan tanah', lalu menjadi penghitung 'potong' dan 'yuan' dalam lisan."
   },
   {
     "n": 106,
@@ -4016,7 +4010,7 @@
     "pinyin": "piányi",
     "arti": "murah",
     "theme": "belanja",
-    "parts": "便 (pián, praktis) + 宜 (yí, cocok)",
+    "parts": "便 (dibaca pián di kata ini; dibaca biàn saat berarti praktis) + 宜 (yí, cocok)",
     "trick": "Harga yang praktis (便) dan cocok (宜) di dompet = murah.",
     "words": [
       [
@@ -4507,7 +4501,7 @@
       "Shū zài zhuōzi shàng.",
       "Buku ada di atas meja."
     ],
-    "note": "Banyak fungsi: 上课, 上班, 上学 (mulai/pergi), 桌子上 (di atas meja), 上午, 上个星期 (minggu lalu)."
+    "note": "Banyak fungsi: 上课, 上班, 上学 (mulai/pergi), 桌子上 (di atas meja), 上午, 上个星期 (minggu lalu). Arti lain tergantung konteks: 上 = di atas (桌子上), masuk/mengikuti (上课), yang lalu (上个星期)."
   },
   {
     "n": 176,
@@ -5633,11 +5627,7 @@
         "halo (di telepon)"
       ]
     ],
-    "sentence": [
-      "喂，请问你是谁？",
-      "Wèi, qǐngwèn nǐ shì shéi?",
-      "Halo, permisi, kamu siapa?"
-    ],
+    "sentence": ["喂，你好！", "Wèi, nǐ hǎo!", "Halo! (saat mengangkat telepon)"],
     "note": "喂 dipakai saat menelepon atau memanggil seseorang dari jauh. Jangan dipakai untuk menyapa orang di hadapanmu karena terdengar kurang sopan. Kadang dilafalkan wéi (nada 2) di telepon.",
     "history": "口 (mulut, ucapan) + 畏 (wèi, bunyi). Seruan memanggil orang."
   },
@@ -6039,7 +6029,7 @@
       "Wǒ xiǎng hē shuǐ.",
       "Aku ingin minum air."
     ],
-    "note": "想 punya tiga arti: 想 + kata kerja = ingin (我想吃), 想 + orang/tempat = rindu (我想家), dan 想 sendiri = berpikir (我想一想).",
+    "note": "想 punya tiga arti: 想 + kata kerja = ingin (我想吃), 想 + orang/tempat = rindu (我想家), dan 想 sendiri = berpikir (我想一想). Arti lain tergantung konteks: 想 = ingin (我想喝水), berpikir (我想想), rindu (我想你).",
     "history": "相 (xiāng, bunyi; juga 'memandang') + 心 (hati): hati yang memandang sesuatu, yaitu 'memikirkan/ingin'."
   },
   {
@@ -6545,7 +6535,7 @@
       "Wǒ yào yì bēi shuǐ.",
       "Aku mau segelas air."
     ],
-    "note": "要 berarti 'mau', 'perlu', atau 'akan' (我明天要去学校 = besok aku akan ke sekolah). Negatif 'tidak mau' = 不想, sedangkan 不要 = 'jangan / tidak usah'."
+    "note": "要 berarti 'mau', 'perlu', atau 'akan' (我明天要去学校 = besok aku akan ke sekolah). Negatif 'tidak mau' = 不想, sedangkan 不要 = 'jangan / tidak usah'. Arti lain tergantung konteks: 要 = mau (我要茶), harus (你要休息), atau akan (要下雨了)."
   },
   {
     "n": 253,

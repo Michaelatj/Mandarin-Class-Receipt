@@ -1,0 +1,23 @@
+{% extends "quiz/layout.html" %}
+{% block qz_title %}Grammar HSK {{ level }}{% endblock %}
+{% block qz_back %}Back to themes{% endblock %}
+{% block qz_attrs %}data-page="hsk-grammar"{% endblock %}
+{% block qz_body %}
+<h1>Grammar HSK {{ level }}</h1>
+<p>{{ points|length }} pola dasar, masing-masing dengan contoh.</p>
+<div class="gr">
+  {% for g in points %}
+  <article>
+    <h2>{{ g.title }}</h2>
+    <code>{{ g.pattern }}</code>
+    <p>{{ g.explain }}</p>
+    <div class="gr-ex"><b lang="zh">{{ g.zh }}</b><i lang="zh-Latn">{{ g.py }}</i><span>{{ g.id }}</span></div>
+  </article>
+  {% endfor %}
+</div>
+<h2 class="gr-h">Daftar poin silabus HSK {{ level }}</h2>
+<p>Nama poin grammar menurut silabus HSK 2025 (data: github.com/ofou/hsk).</p>
+{% for group, items in syllabus.items() %}
+<details class="gr-s"><summary>{{ group }} ({{ items|length }})</summary><ul lang="zh">{% for x in items %}<li>{{ x }}</li>{% endfor %}</ul></details>
+{% endfor %}
+{% endblock %}

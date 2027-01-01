@@ -337,7 +337,7 @@
       "Zhè tiáo lù hěn cháng.",
       "Jalan ini panjang sekali."
     ],
-    "note": "Karakter 长 punya dua bunyi: cháng (panjang) dan zhǎng (tumbuh; ketua; 长大 zhǎngdà 'tumbuh besar'). Di entri ini bunyinya cháng.",
+    "note": "Karakter 长 punya dua bunyi: cháng (panjang) dan zhǎng (tumbuh; ketua; 长大 zhǎngdà 'tumbuh besar'). Di entri ini bunyinya cháng. Arti lain tergantung konteks: 长 dibaca cháng = panjang; dibaca zhǎng = tumbuh atau kepala (校长).",
     "history": "Bentuk tradisional 長: gambar orang berambut panjang. Makna 'panjang' dan 'tua/pemimpin' (zhǎng) berasal dari sumber yang sama."
   },
   {
@@ -382,11 +382,7 @@
         "keluar (mendekat)"
       ]
     ],
-    "sentence": [
-      "他出了教室。",
-      "Tā chū le jiàoshì.",
-      "Dia keluar dari kelas."
-    ],
+    "sentence": ["他走出了教室。", "Tā zǒuchūle jiàoshì.", "Dia berjalan keluar dari kelas."],
     "note": "出 jarang berdiri sendiri. Biasanya muncul di kata majemuk (出国, 出门) atau sebagai arah di belakang kata kerja: 走出, 说出, 拿出.",
     "history": "Bentuk kuno menggambarkan kaki (止) melangkah keluar dari gua atau lubang (凵)."
   },
@@ -650,7 +646,7 @@
       "Tā xǐhuan dǎ lánqiú.",
       "Dia suka main basket."
     ],
-    "note": "打 sangat serbaguna: 打电话 (menelepon), 打车 (naik taksi), 打球 (main bola), 打开 (membuka). Hafal sebagai kombinasi kata, bukan satu arti saja.",
+    "note": "打 sangat serbaguna: 打电话 (menelepon), 打车 (naik taksi), 打球 (main bola), 打开 (membuka). Hafal sebagai kombinasi kata, bukan satu arti saja. Arti lain tergantung konteks: 打 = memukul (打人), bermain bola tangan (打篮球), menelepon (打电话), naik taksi (打车).",
     "history": "扌 (tangan) + 丁 (dīng, bunyi). Tangan melakukan pukulan."
   },
   {
@@ -762,7 +758,7 @@
       "Tā shuō Hànyǔ shuō de hěn hǎo.",
       "Dia berbicara bahasa Mandarin dengan sangat baik."
     ],
-    "note": "Tiga 'de': 的 (milik; bentuk kata sifat sebelum benda), 得 (setelah kata kerja untuk menjelaskan hasil/derajat), 地 (no. 33, sebelum kata kerja untuk menjelaskan cara). 得 juga bisa dibaca dé (mendapat) dan děi (harus).",
+    "note": "Tiga 'de': 的 (milik; bentuk kata sifat sebelum benda), 得 (setelah kata kerja untuk menjelaskan hasil/derajat), 地 (no. 33, sebelum kata kerja untuk menjelaskan cara). 得 juga bisa dibaca dé (mendapat) dan děi (harus). Arti lain tergantung konteks: 得 dibaca de = partikel (跑得快), dé = memperoleh, děi = harus.",
     "history": "Bentuk kuno: tangan memegang kerang (uang kuno) sambil melangkah: memperoleh. Dari sini muncul makna 'dapat/boleh' dan partikel hasil."
   },
   {
@@ -853,7 +849,7 @@
       "Wǒmen diǎn liǎng ge cài ba.",
       "Ayo kita pesan dua hidangan."
     ],
-    "note": "Di HSK 1 kamu belajar 点 sebagai 'jam' dan 一点儿 'sedikit'. Di sini 点 adalah kata kerja: 点菜 (pesan makanan), 点头 (mengangguk).",
+    "note": "Di HSK 1 kamu belajar 点 sebagai 'jam' dan 一点儿 'sedikit'. Di sini 点 adalah kata kerja: 点菜 (pesan makanan), 点头 (mengangguk). Beda dengan HSK 1: di HSK 1, 点 berarti titik, pukul (三点 = pukul tiga), atau sedikit. Di HSK 2 dipakai sebagai kata kerja: memesan (点菜).",
     "history": "Bentuk tradisional 點: 黑 (hitam) + 占 (zhān, bunyi). Makna awal 'bintik hitam' atau titik."
   },
   {
@@ -1225,7 +1221,7 @@
       "Wǒ qùguo Běijīng.",
       "Aku pernah pergi ke Beijing."
     ],
-    "note": "Karakter sama dengan 过 (no. 47), tetapi arti dan bunyinya beda (guò vs guo). Pola: kata kerja + 过 = pernah. Negatif: 没 + kata kerja + 过 (我没去过). Bandingkan 了: 过 = pengalaman, tanpa peduli kapan (我去过北京, aku pernah ke Beijing), sedangkan 了 = kejadian tertentu sudah selesai (我昨天去了北京, kemarin aku pergi ke Beijing).",
+    "note": "Karakter sama dengan 过 (no. 47), tetapi arti dan bunyinya beda (guò vs guo). Pola: kata kerja + 过 = pernah. Negatif: 没 + kata kerja + 过 (我没去过). Bandingkan 了: 过 = pengalaman, tanpa peduli kapan (我去过北京, aku pernah ke Beijing), sedangkan 了 = kejadian tertentu sudah selesai (我昨天去了北京, kemarin aku pergi ke Beijing). 过 (guo, nada netral) = pernah. Berbeda dengan 过 (guò) = melewati.",
     "history": "Karakter yang sama dengan 过 (guò). Partikel pengalaman guo berkembang dari makna kata kerja 'melewati'."
   },
   {
@@ -1248,7 +1244,7 @@
       "Nǐ hē chá háishi hē kāfēi?",
       "Kamu mau minum teh atau kopi?"
     ],
-    "note": "还是 = 'atau' hanya dalam PERTANYAAN pilihan. Dalam pernyataan pakai 或者 (huòzhě): 我喝茶或者咖啡. Juga berarti 'masih' (他还是学生) atau 'sebaiknya' (还是你去吧). Bandingkan 还 (hái, masih; juga) dengan 再 (zài, lagi nanti): 我还想吃 (aku masih mau makan) vs 我明天再来 (besok aku datang lagi)."
+    "note": "还是 = 'atau' hanya dalam PERTANYAAN pilihan. Dalam pernyataan pakai 或者 (huòzhě): 我喝茶或者咖啡. Juga berarti 'masih' (他还是学生) atau 'sebaiknya' (还是你去吧). Bandingkan 还 (hái, masih; juga) dengan 再 (zài, lagi nanti): 我还想吃 (aku masih mau makan) vs 我明天再来 (besok aku datang lagi). Bandingkan HSK 1: 还 (hái) berarti masih/juga, sedangkan 还是 dalam pertanyaan berarti \"atau\"."
   },
   {
     "n": 53,
@@ -1363,7 +1359,7 @@
       "Wǒ huā le hěn duō qián.",
       "Aku menghabiskan banyak uang."
     ],
-    "note": "Dua 花: 花 (no. 57) kata kerja 'menghabiskan' dan 花 (no. 58) kata benda 'bunga'. Bunyi dan tulisan sama, arti beda. Cek konteks: ada 钱/时间 = menghabiskan.",
+    "note": "Dua 花: 花 (no. 57) kata kerja 'menghabiskan' dan 花 (no. 58) kata benda 'bunga'. Bunyi dan tulisan sama, arti beda. Cek konteks: ada 钱/时间 = menghabiskan. 花 ini kata kerja (menghabiskan). Ada juga 花 yang berarti bunga.",
     "history": "Karakter yang sama dengan 花 'bunga'. Makna 'menghabiskan' adalah perluasan yang muncul belakangan."
   },
   {
@@ -1608,7 +1604,7 @@
       "Tā jiāo wǒmen Hànyǔ.",
       "Dia mengajar kami bahasa Mandarin."
     ],
-    "note": "Dibaca jiāo (mengajar), tetapi dalam 教室 dibaca jiào (arti 'pendidikan'). Perhatikan bunyinya.",
+    "note": "Dibaca jiāo (mengajar), tetapi dalam 教室 dibaca jiào (arti 'pendidikan'). Perhatikan bunyinya. Arti lain tergantung konteks: 教 dibaca jiāo = mengajar; jiào dalam 教室 (ruang kelas).",
     "history": "Bentuk kuno: tangan memegang tongkat (攵) mengajar seorang anak (子). Bagian kiri 孝 mengandung unsur belajar."
   },
   {
@@ -2586,13 +2582,7 @@
     "theme": "orang",
     "parts": "奶 (nǎi) = 女 (nǚ, perempuan) + 乃 (nǎi, memberi bunyi); diulang dua kali",
     "trick": "Cara mengingat saja: 女 menandai perempuan, 乃 memberi bunyi nǎi. Pengulangan seperti panggilan akrab 'Nek, Nek'.",
-    "words": [
-      [
-        "爷爷",
-        "yéye",
-        "kakek"
-      ]
-    ],
+    "words": [["爷爷奶奶", "yéye nǎinai", "kakek dan nenek"]],
     "sentence": [
       "奶奶今年七十岁。",
       "Nǎinai jīnnián qīshí suì.",
@@ -3129,11 +3119,7 @@
         "jam"
       ]
     ],
-    "sentence": [
-      "我小时候住在中国。",
-      "Wǒ xiǎo shíhou zhù zài Zhōngguó.",
-      "Waktu kecil aku tinggal di Tiongkok."
-    ],
+    "sentence": ["上课时请不要说话。", "Shàngkè shí qǐng búyào shuōhuà.", "Saat pelajaran, tolong jangan berbicara."],
     "note": "时 tidak berdiri sendiri di lisan; biasanya 时候 (shíhou), 小时 (jam), 有时 (kadang). 时 setelah klausa = 'ketika': 下雨时.",
     "history": "Bentuk tradisional 時: 日 (matahari) + 寺 (sì, bunyi). Waktu dihitung dari pergerakan matahari."
   },
@@ -4122,13 +4108,7 @@
     "theme": "orang",
     "parts": "爷 (yé) = 父 (fù, ayah) + 卩 (bentuk sederhana dari 耶 pada 爺); diulang dua kali",
     "trick": "Cara mengingat saja: 爷 punya 父 (ayah) di atas, karena kakek adalah 'ayahnya ayah'.",
-    "words": [
-      [
-        "奶奶",
-        "nǎinai",
-        "nenek"
-      ]
-    ],
+    "words": [["爷爷奶奶", "yéye nǎinai", "kakek dan nenek"]],
     "sentence": [
       "爷爷每天早上跑步。",
       "Yéye měitiān zǎoshang pǎobù.",
@@ -4638,7 +4618,7 @@
       "Wǒ zhèngzài kàn shū ne.",
       "Aku sedang membaca buku."
     ],
-    "note": "正 + verba = sedang. Bandingkan: 着 untuk keadaan, 正在/正 untuk aksi yang berlangsung; 呢 boleh di akhir kalimat. Contoh: 我正看书呢.",
+    "note": "正 + verba = sedang. Bandingkan: 着 untuk keadaan, 正在/正 untuk aksi yang berlangsung; 呢 boleh di akhir kalimat. Contoh: 我正看书呢. Arti lain tergantung konteks: 正 = sedang (正在), tepat (正好), lurus.",
     "history": "Bentuk kuno: kaki (止) bergerak lurus menuju sasaran atau kota. Dari sini makna 'lurus/tepat'."
   },
   {

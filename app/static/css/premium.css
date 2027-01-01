@@ -281,3 +281,13 @@ body.hk-lock{overflow:auto !important}
 }
 @keyframes sheet{from{transform:translateY(100%)}}
 @media(prefers-reduced-motion:reduce){body.hk-lock .app-shell .app-content{transition:none}}
+/* ── grammar ── */
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:16px;margin-top:18px}
+.gr article{--c:#ff9a7f;display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:22px;background:var(--surface);color:var(--text);box-shadow:inset 0 6px 0 var(--c),var(--shadow)}
+.gr article:nth-child(4n+2){--c:#ffc94d}.gr article:nth-child(4n+3){--c:#6fd3a6}.gr article:nth-child(4n){--c:#b79cf5}
+.gr h2{font-size:1.1rem}.gr code{align-self:flex-start;padding:5px 12px;border-radius:10px;background:var(--surface2);font:700 .85rem var(--font-body)}
+.gr-ex{display:grid;gap:2px;margin-top:auto;padding:12px 14px;border-radius:14px;background:var(--surface2)}
+.gr-ex b{font:600 1.35rem var(--font-zh)}.gr-ex span{color:var(--text3);font-size:.9rem}
+.gr-h{margin:30px 0 4px;font-size:1.25rem}
+.gr-s{margin-top:10px;padding:14px 18px;border-radius:18px;background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.gr-s summary{font-weight:800;cursor:pointer}.gr-s ul{margin:10px 0 0 18px;line-height:1.9}

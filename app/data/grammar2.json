@@ -1,0 +1,178 @@
+[
+ {
+  "title": "Perbandingan 比",
+  "pattern": "A + 比 + B + sifat",
+  "explain": "Jangan menambah 很 sebelum kata sifat.",
+  "zh": "今天比昨天冷。",
+  "py": "Jīntiān bǐ zuótiān lěng.",
+  "id": "Hari ini lebih dingin dari kemarin."
+ },
+ {
+  "title": "Pengalaman 过",
+  "pattern": "verba + 过",
+  "explain": "Pernah melakukan. Negatifnya 没 + verba + 过.",
+  "zh": "我去过北京。",
+  "py": "Wǒ qùguo Běijīng.",
+  "id": "Aku pernah ke Beijing."
+ },
+ {
+  "title": "Keadaan 着",
+  "pattern": "verba + 着",
+  "explain": "Keadaan yang terus berlangsung.",
+  "zh": "他拿着一杯水。",
+  "py": "Tā názhe yì bēi shuǐ.",
+  "id": "Dia memegang segelas air."
+ },
+ {
+  "title": "Pelengkap derajat 得",
+  "pattern": "verba + 得 + sifat",
+  "explain": "Menilai cara atau hasil suatu tindakan.",
+  "zh": "他跑得很快。",
+  "py": "Tā pǎo de hěn kuài.",
+  "id": "Dia berlari dengan cepat."
+ },
+ {
+  "title": "Keterangan 地",
+  "pattern": "sifat + 地 + verba",
+  "explain": "Menjelaskan cara melakukan.",
+  "zh": "请慢慢地说。",
+  "py": "Qǐng mànmàn de shuō.",
+  "id": "Tolong bicara pelan-pelan."
+ },
+ {
+  "title": "Akan segera",
+  "pattern": "快要 + verba + 了",
+  "explain": "Sesuatu hampir terjadi.",
+  "zh": "快要下雨了。",
+  "py": "Kuàiyào xià yǔ le.",
+  "id": "Sebentar lagi hujan."
+ },
+ {
+  "title": "Pelengkap arah",
+  "pattern": "verba + 来 / 去",
+  "explain": "来 mendekati pembicara, 去 menjauh.",
+  "zh": "你进来吧。",
+  "py": "Nǐ jìnlái ba.",
+  "id": "Masuklah ke sini."
+ },
+ {
+  "title": "因为…所以…",
+  "pattern": "因为 + sebab，所以 + akibat",
+  "explain": "Dalam bahasa Mandarin keduanya boleh dipakai bersamaan.",
+  "zh": "因为下雨，所以我们不去。",
+  "py": "Yīnwèi xià yǔ, suǒyǐ wǒmen bú qù.",
+  "id": "Karena hujan, kami tidak pergi."
+ },
+ {
+  "title": "虽然…但是…",
+  "pattern": "虽然 + A，但是 + B",
+  "explain": "Meskipun A, tetapi B.",
+  "zh": "虽然很累，但是我很高兴。",
+  "py": "Suīrán hěn lèi, dànshì wǒ hěn gāoxìng.",
+  "id": "Meskipun lelah, aku senang."
+ },
+ {
+  "title": "Pilihan 还是",
+  "pattern": "A 还是 B？",
+  "explain": "\"Atau\" dalam pertanyaan.",
+  "zh": "你喝茶还是喝咖啡？",
+  "py": "Nǐ hē chá háishi hē kāfēi?",
+  "id": "Kamu minum teh atau kopi?"
+ },
+ {
+  "title": "Larangan 别",
+  "pattern": "别 + verba (+ 了)",
+  "explain": "Jangan.",
+  "zh": "别说话了。",
+  "py": "Bié shuōhuà le.",
+  "id": "Jangan bicara lagi."
+ },
+ {
+  "title": "让 (menyuruh)",
+  "pattern": "A + 让 + B + verba",
+  "explain": "A meminta atau membiarkan B melakukan sesuatu.",
+  "zh": "妈妈让我早点儿睡觉。",
+  "py": "Māma ràng wǒ zǎo diǎnr shuìjiào.",
+  "id": "Ibu menyuruhku tidur lebih awal."
+ },
+ {
+  "title": "离 (jarak)",
+  "pattern": "A + 离 + B + 远/近",
+  "explain": "Menyatakan jarak antara dua tempat.",
+  "zh": "我家离学校很近。",
+  "py": "Wǒ jiā lí xuéxiào hěn jìn.",
+  "id": "Rumahku dekat dari sekolah."
+ },
+ {
+  "title": "最 (paling)",
+  "pattern": "最 + sifat / verba perasaan",
+  "explain": "Tingkat tertinggi.",
+  "zh": "我最喜欢吃鱼。",
+  "py": "Wǒ zuì xǐhuan chī yú.",
+  "id": "Aku paling suka makan ikan."
+ },
+ {
+  "title": "是…的",
+  "pattern": "是 + waktu/tempat/cara + verba + 的",
+  "explain": "Menekankan kapan, di mana, atau bagaimana sesuatu sudah terjadi.",
+  "zh": "我是去年来的。",
+  "py": "Wǒ shì qùnián lái de.",
+  "id": "Aku datang tahun lalu."
+ },
+ {
+  "title": "一…就…",
+  "pattern": "一 + A，就 + B",
+  "explain": "Begitu A, langsung B.",
+  "zh": "他一下课就回家。",
+  "py": "Tā yí xiàkè jiù huí jiā.",
+  "id": "Selesai kelas dia langsung pulang."
+ },
+ {
+  "title": "Pengulangan verba",
+  "pattern": "看看 / 看一看",
+  "explain": "Terdengar santai: coba sebentar.",
+  "zh": "你看看。",
+  "py": "Nǐ kànkan.",
+  "id": "Coba lihat."
+ },
+ {
+  "title": "Pelengkap hasil",
+  "pattern": "verba + 完 / 懂 / 错 / 好",
+  "explain": "Menyatakan hasil tindakan.",
+  "zh": "我听懂了。",
+  "py": "Wǒ tīngdǒng le.",
+  "id": "Aku sudah mengerti."
+ },
+ {
+  "title": "都…了",
+  "pattern": "都 + keadaan + 了",
+  "explain": "Sudah sampai begitu, biasanya bernada heran.",
+  "zh": "都十二点了。",
+  "py": "Dōu shí'èr diǎn le.",
+  "id": "Sudah jam dua belas lho."
+ },
+ {
+  "title": "还是…吧",
+  "pattern": "还是 + saran + 吧",
+  "explain": "Lebih baik begini saja.",
+  "zh": "你还是去医院吧。",
+  "py": "Nǐ háishi qù yīyuàn ba.",
+  "id": "Sebaiknya kamu ke rumah sakit."
+ },
+ {
+  "title": "有 / 没有 (banding)",
+  "pattern": "A + 没有 + B + sifat",
+  "explain": "A tidak se-(sifat) B.",
+  "zh": "今天没有昨天冷。",
+  "py": "Jīntiān méiyǒu zuótiān lěng.",
+  "id": "Hari ini tidak sedingin kemarin."
+ },
+ {
+  "title": "Perkiraan 多",
+  "pattern": "angka + 多 + penghitung",
+  "explain": "Lebih dari sekian.",
+  "zh": "二十多个学生。",
+  "py": "Èrshí duō ge xuésheng.",
+  "id": "Dua puluh lebih murid."
+ }
+]

@@ -270,6 +270,17 @@ def flashcards(user, level):
     return _page("hsk/flashcards.html", user, level, back=url_for("hsk.index", level=level), items=_entries(level))
 
 
+@hsk_bp.route("/hsk<int:level>/grammar")
+@guard()
+def grammar(user, level):
+    path = Path(__file__).resolve().parent.parent / "data" / f"grammar{level}.json"
+    if not path.exists():
+        abort(404)
+    return render_template("hsk/grammar.html", level=level, shell_user=user, home=url_for("hsk.index", level=level),
+                           points=json.loads(path.read_text(encoding="utf-8")),
+                           syllabus=json.loads(path.with_name(f"syllabus{level}.json").read_text(encoding="utf-8")))
+
+
 @hsk_bp.route("/hsk<int:level>/<theme_id>")
 @guard()
 def theme(user, level, theme_id):
