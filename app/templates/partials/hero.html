@@ -1,10 +1,10 @@
-{% set zh = get_lang() == 'zh' %}
+{% set zh = get_lang() == 'zh' %}{% set en = get_lang() == 'en' %}
 <div class="home">
   <section class="hero">
     <div>
-      <p>{{ '你好' if zh else 'Halo' }},</p>
+      <p>{{ '你好' if zh else ('Hello' if en else 'Halo') }},</p>
       <h2 data-no-i18n>{{ user.name() }}</h2>
-      <p class="hero-sub">{{ ('今天也一起学中文吧' if zh else 'Yuk, lanjut belajar Mandarin hari ini.') if user.role != 'teacher' else ('今天的课堂都在这里' if zh else 'Semua urusan kelas ada di sini.') }}</p>
+      <p class="hero-sub">{{ ('今天也一起学中文吧' if zh else ('Let’s keep learning Mandarin today.' if en else 'Yuk, lanjut belajar Mandarin hari ini.')) if user.role != 'teacher' else ('今天的课堂都在这里' if zh else ('Everything for your class is here.' if en else 'Semua urusan kelas ada di sini.')) }}</p>
     </div>
     <svg viewBox="0 0 220 160" aria-hidden="true">
       <circle cx="120" cy="92" r="74" fill="#ffcf7a"/>

@@ -1,5 +1,5 @@
 {% from 'partials/theme_picker.html' import theme_picker %}<!DOCTYPE html>
-<html lang="{{ get_lang() }}" data-theme="light">
+<html lang="{{ {'zh':'zh','id':'id'}.get(get_lang(),'en') }}" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Noto+Serif+SC:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="{{ url_for("static", filename="css/main.css") + "?v=50" }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/ui-kit.css') }}?v=1">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/premium.css') }}?v=21">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/premium.css') }}?v=22">
 {% block head_extra %}{% endblock %}
 <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='pandu.svg') }}">
 </head>
@@ -69,6 +69,7 @@
       <div class="lang-seg" role="group" aria-label="Language / 语言">
         <span class="lang-seg-ico" aria-hidden="true">🌐</span>
         <a href="{{ url_for('auth.set_lang', code='en') }}" class="{% if get_lang()=='en' %}on{% endif %}" hreflang="en" lang="en">English</a>
+        <a href="{{ url_for('auth.set_lang', code='id') }}" class="{% if get_lang()=='id' %}on{% endif %}" hreflang="id" lang="id">Indonesia</a>
         <a href="{{ url_for('auth.set_lang', code='zh') }}" class="{% if get_lang()=='zh' %}on{% endif %}" hreflang="zh" lang="zh">中文</a>
       </div>
       <div class="auth-theme">{{ theme_picker('auth', 'center') }}</div>
@@ -198,14 +199,15 @@ document.addEventListener('click', function(e) {
   };
 })();
 </script>
+{% if get_lang() == 'id' %}<script type="application/json" id="idDict">{{ id_words|tojson }}</script>{% endif %}
 <script src="{{ url_for('auth.i18n_data') }}?v={{ i18n_version }}"></script>
 <script src="{{ url_for('static', filename='js/audio-kit.js') }}?v=6"></script>
-<script src="{{ url_for('static', filename='js/i18n-live.js') }}?v=1"></script>
+<script src="{{ url_for('static', filename='js/i18n-live.js') }}?v=2"></script>
 <script src="{{ url_for('static', filename='js/theme-picker.js') }}?v=2"></script>
 <script src="{{ url_for('static', filename='js/nav-drawer.js') }}?v=2" defer></script>
 <script src="{{ url_for('static', filename='js/ui-kit.js') }}?v=3" defer></script>
 <script src="{{ url_for('static', filename='js/title-tip.js') }}?v=2" defer></script>
-<script src="{{ url_for('static', filename='js/premium.js') }}?v=8" defer></script>
+<script src="{{ url_for('static', filename='js/premium.js') }}?v=10" defer></script>
 {% block page_scripts %}{% endblock %}
 </body>
 </html>

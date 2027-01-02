@@ -208,7 +208,7 @@
     set,
   };
 
-  document.addEventListener('click', (e) => {
+  document.addEventListener('click', (e) => { if (document.documentElement.lang === 'id') return;   /* leaving Indonesian needs a reload */
     const a = e.target.closest && e.target.closest('a[href*="/lang/"]');
     if (!a) return;
     const m = /\/lang\/(en|zh)$/.exec(a.getAttribute('href') || '');

@@ -33,7 +33,7 @@ def _finish_login(user, ip, remember):
 
 @auth_bp.route("/lang/<code>")
 def set_lang(code: str):
-    if code in ("en", "zh"):
+    if code in ("en", "zh", "id"):
         session["lang"] = code
     # The page switches language on its own; it only needs the choice saved.
     if request.headers.get("X-Requested-With") == "XMLHttpRequest":

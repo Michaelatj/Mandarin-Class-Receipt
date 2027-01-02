@@ -47,6 +47,8 @@
   const src = document.getElementById('pxData');
   if (!src) return;
   const { level, words } = JSON.parse(src.textContent);
+  const L = { en: 0, zh: 1 }[document.documentElement.lang];
+  const say = (id, en, zh) => (L === 0 ? en : L === 1 ? zh : id);
   const dlg = document.querySelector('.px-dlg'), body = dlg.querySelector('.px-body');
   const mix = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
   const make = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls, textContent: text || '' });
@@ -54,8 +56,8 @@
   function show() {
     body.textContent = '';
     if (pos === queue.length) {
-      const a = make('a', 'btn', 'Lanjut ke flashcards'); a.href = `/hsk${level}/flashcards`;
-      body.append(make('p', 'px-big', `${score}/${queue.length}`), make('p', '', 'jawaban benar'), a);
+      const a = make('a', 'btn', say('Lanjut ke flashcards', 'Go to flashcards', '去练卡片')); a.href = `/hsk${level}/flashcards`;
+      body.append(make('p', 'px-big', `${score}/${queue.length}`), make('p', '', say('jawaban benar', 'correct answers', '答对')), a);
       return;
     }
     const { w, key } = queue[pos];
@@ -66,13 +68,13 @@
         const ok = o[key] === w[key]; score += ok;
         opts.querySelectorAll('button').forEach(x => { x.disabled = true; if (x.textContent === w[key]) x.classList.add('ok'); });
         if (!ok) b.classList.add('no');
-        const next = make('button', 'btn', 'Lanjut'); next.type = 'button'; next.onclick = () => { pos++; show(); };
+        const next = make('button', 'btn', say('Lanjut', 'Next', '下一题')); next.type = 'button'; next.onclick = () => { pos++; show(); };
         after.append(make('p', '', `${w.sentence[0]} ${w.sentence[2]}`), next); next.focus();
       };
       opts.append(b);
     });
-    body.append(make('p', 'px-step', `${pos + 1} dari ${queue.length}`), make('p', 'px-big', w.hanzi),
-      make('p', '', key === 'arti' ? 'Apa artinya?' : 'Bagaimana pinyinnya?'), opts, after);
+    body.append(make('p', 'px-step', `${pos + 1} / ${queue.length}`), make('p', 'px-big', w.hanzi),
+      make('p', '', key === 'arti' ? say('Apa artinya?', 'What does it mean?', '是什么意思？') : say('Bagaimana pinyinnya?', 'What is the pinyin?', '拼音是什么？')), opts, after);
   }
   document.querySelectorAll('[data-px]').forEach(t => t.addEventListener('click', () => {
     const first = words[+t.dataset.px] || words[0];
@@ -130,20 +132,22 @@
 (function () {
   const courses = document.querySelector('.co-list');
   if (!courses && !document.querySelector('.home')) return;
-  const zh = document.documentElement.lang === 'zh';
-  const tips = courses
+  const zh = document.documentElement.lang === 'zh', en = document.documentElement.lang === 'en';
+  let tips = courses
     ? (zh ? ['选一个级别开始学习吧！', '每天学几个词就很棒了。'] : ['Pilih level yang sudah terbuka, yuk!', 'Tandai kata yang sudah hafal, nanti progresmu naik.', 'Level abu-abu dibuka oleh guru.'])
     : document.querySelector('.px')
       ? (zh ? ['点一个汉字来练习吧！'] : ['Klik salah satu hanzi buat latihan!', 'Sedikit tiap hari lebih ampuh daripada sekali banyak.', '加油! (jiāyóu), semangat!'])
       : (zh ? ['今天也加油！'] : ['Halo! Pilih kotak di atas untuk mulai.', '加油! (jiāyóu), semangat!']);
+  if (en) tips = courses ? ['Pick an unlocked level!', 'Mark words you know to raise your progress.'] : ['Hi! Pick a box above to start.', '加油! (jiāyóu), keep going!'];
   const box = document.createElement('div');
   box.className = 'pd';
   box.innerHTML = `<div class="pd-bubble" role="status"><span></span><button type="button" aria-label="${zh ? '关闭' : 'Tutup'}">&times;</button></div><button type="button" class="pd-face" aria-label="Bao, ${zh ? '下一条提示' : 'tips berikutnya'}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g class="pd-ear" fill="#2a1a14"><circle cx="23" cy="24" r="14"/><circle cx="77" cy="24" r="14"/></g><ellipse cx="50" cy="55" rx="41" ry="37" fill="#fffaf2" stroke="#2a1a14" stroke-width="2.5"/><g fill="#2a1a14"><ellipse cx="33" cy="52" rx="10" ry="12" transform="rotate(28 33 52)"/><ellipse cx="67" cy="52" rx="10" ry="12" transform="rotate(-28 67 52)"/></g><g class="pd-eye" fill="#fff"><circle cx="35" cy="50" r="4.2"/><circle cx="65" cy="50" r="4.2"/></g><g fill="#f4a08a"><ellipse cx="21" cy="68" rx="7" ry="4.5"/><ellipse cx="79" cy="68" rx="7" ry="4.5"/></g><ellipse cx="50" cy="65" rx="5" ry="3.5" fill="#2a1a14"/><path d="M42 72q4 5 8 0 4 5 8 0" fill="none" stroke="#2a1a14" stroke-width="2.5" stroke-linecap="round"/></svg></button>`;
   const bubble = box.querySelector('.pd-bubble'), text = bubble.firstChild, face = box.querySelector('.pd-face');
-  const words = [...tips.slice(1),
+  let words = [...tips.slice(1),
     '加油 (jiāyóu): semangat!', '你很棒 (nǐ hěn bàng): kamu hebat!', '慢慢来 (mànmàn lái): pelan-pelan saja.',
     '做得好 (zuò de hǎo): kerja bagus!', '别放弃 (bié fàngqì): jangan menyerah.', '熟能生巧 (shú néng shēng qiǎo): latihan bikin mahir.',
     'Satu kata hari ini tetap kemajuan.', 'Salah itu bagian dari belajar, kok.', 'Sudah latihan hari ini? Yuk, sebentar saja!'];
+  if (en) words = [...tips, '你很棒 (nǐ hěn bàng): you’re great!', '慢慢来 (mànmàn lái): take it slowly.', '做得好 (zuò de hǎo): well done!', '别放弃 (bié fàngqì): don’t give up.'];
   let i = 0, timer;
   const say = () => {
     if (i++ === 0) text.textContent = tips[0];
@@ -160,4 +164,36 @@
   bubble.hidden = true;
   document.body.appendChild(box);
   setTimeout(say, 900);
+})();
+
+/* Indonesian for text written straight into templates and scripts. */
+(function () {
+  const src = document.getElementById('idDict');
+  if (!src) return;
+  const D = new Map(Object.entries(JSON.parse(src.textContent)));
+  const SKIP = 'script,style,textarea,svg,[data-no-i18n],[lang^="zh"],[contenteditable],.hk-modal,.gs-panel';
+  const RULES = [
+    [/^(\d+)\/(\d+) words · (\d+)%$/, '$1/$2 kata · $3%'], [/^All (\d+) words$/, 'Semua $1 kata'],
+    [/^Mastered (\d+) of (\d+) words$/, 'Hafal $1 dari $2 kata'], [/^Card (\d+) of (\d+)$/, 'Kartu $1 dari $2'],
+    [/^(\d+) words$/, '$1 kata'], [/^words ·$/, 'kata ·'], [/^(HSK \d) · all (\d+) words$/, '$1 · semua $2 kata'],
+    [/^([\d,]+) (?:new )?words (?:grouped by theme|that continue HSK \d).*$/, '$1 kata dikelompokkan per tema, lengkap dengan contoh kalimat.'],
+    [/^(HSK \d) · (\d+) words · (\d+) mastered$/, '$1 · $2 kata · $3 sudah hafal']];
+  const one = n => {
+    const t = n.data.trim();
+    let v = D.get(t);
+    if (!v) for (const [re, out] of RULES) if (re.test(t)) { v = t.replace(re, out); break; }
+    if (v && v !== t && n.parentElement && !n.parentElement.closest(SKIP)) n.data = n.data.replace(t, v);
+  };
+  const walk = root => {
+    if (root.nodeType === 3) return one(root);
+    if (root.nodeType !== 1) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) one(w.currentNode);
+    [root, ...root.querySelectorAll('[placeholder]')].forEach(el => {
+      const v = D.get(el.getAttribute?.('placeholder'));
+      if (v) el.setAttribute('placeholder', v);
+    });
+  };
+  walk(document.body);
+  new MutationObserver(list => list.forEach(r => r.addedNodes.forEach(walk))).observe(document.body, { childList: true, subtree: true });
 })();

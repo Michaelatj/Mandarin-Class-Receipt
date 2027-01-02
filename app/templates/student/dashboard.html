@@ -56,7 +56,7 @@
       {% include 'partials/hero.html' %}
       {% if practice %}
       <section class="px" aria-label="Latihan hari ini">
-        <div class="px-head"><h2>Latihan hari ini, HSK {{ practice.level }}</h2><button type="button" class="btn" data-px="0">Mulai latihan</button></div>
+        <div class="px-head"><h2>{{ {'zh':'今日练习','en':'Today’s practice'}.get(get_lang(),'Latihan hari ini') }}, HSK {{ practice.level }}</h2><button type="button" class="btn" data-px="0">{{ {'zh':'开始练习','en':'Start practice'}.get(get_lang(),'Mulai latihan') }}</button></div>
         <div class="px-words">
           {% for w in practice.words %}<button type="button" data-px="{{ loop.index0 }}"><b lang="zh">{{ w.hanzi }}</b><span>{{ w.pinyin }}</span></button>{% endfor %}
         </div>
@@ -246,6 +246,7 @@
             <div class="card-title"><span class="card-title-icon">🌐</span> {{ tr('language_lbl') }}</div>
             <div class="lang-switch">
               <a href="{{ url_for('auth.set_lang', code='en') }}" class="lb {% if get_lang()=='en' %}on{% endif %}">EN</a>
+              <a href="{{ url_for('auth.set_lang', code='id') }}" class="lb {% if get_lang()=='id' %}on{% endif %}">ID</a>
               <a href="{{ url_for('auth.set_lang', code='zh') }}" class="lb {% if get_lang()=='zh' %}on{% endif %}">中文</a>
             </div>
           </div>

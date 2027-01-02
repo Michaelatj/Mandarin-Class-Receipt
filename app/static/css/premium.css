@@ -312,3 +312,9 @@ html[data-skin="china"]{--k1:#d3202a;--k2:#e0a526;--k3:#9c0f17;--k4:#ee6a3c}
 html[data-skin="forest"]{--k1:#3f8a57;--k2:#8db84a;--k3:#2c6b4c;--k4:#5fae8b}
 html[data-skin="night"]{--k1:#6f94ee;--k2:#9d8cf2;--k3:#4566c4;--k4:#66c2e0}
 #hsk-app .hk-zh{background:color-mix(in srgb,var(--c) 16%,var(--surface));color:var(--text);box-shadow:inset 0 0 0 2px var(--c),0 4px 0 var(--c)}
+/* ── raised hanzi: lit from above, solid edge, soft shadow, presses down ── */
+#hsk-app .hk-tile,.tiles>*,.tiles>:nth-child(n){border-radius:22px;background:linear-gradient(180deg,color-mix(in srgb,#fff 55%,var(--surface)),var(--surface) 55%,color-mix(in srgb,var(--c) 10%,var(--surface)));box-shadow:inset 0 6px 0 var(--c),inset 0 8px 1px rgba(255,255,255,.65),inset 0 0 0 1px color-mix(in srgb,var(--c) 28%,transparent),0 6px 0 color-mix(in srgb,var(--c) 45%,#6b5647),0 16px 22px -10px rgba(50,25,10,.45)}
+html[data-skin="night"] #hsk-app .hk-tile,html[data-skin="night"] .tiles>*,html[data-theme="dark"] #hsk-app .hk-tile{background:linear-gradient(180deg,color-mix(in srgb,#fff 10%,var(--surface)),var(--surface));box-shadow:inset 0 6px 0 var(--c),inset 0 8px 1px rgba(255,255,255,.12),0 6px 0 color-mix(in srgb,var(--c) 45%,#000),0 16px 22px -10px #000}
+#hsk-app .hk-tile-zh,.tiles b,.tiles>:nth-child(n) b,#hsk-app .hk-zh{text-shadow:0 1px 0 rgba(255,255,255,.7),0 2px 0 color-mix(in srgb,var(--c,var(--k1)) 35%,transparent),0 5px 7px rgba(50,25,10,.22)}
+#hsk-app .hk-tile:active,.tiles>:active{transform:translateY(4px);box-shadow:inset 0 6px 0 var(--c),0 2px 0 color-mix(in srgb,var(--c) 45%,#6b5647),0 6px 10px -6px rgba(50,25,10,.4)}
+#hsk-app .hk-tiles{gap:18px 14px;padding-bottom:8px}

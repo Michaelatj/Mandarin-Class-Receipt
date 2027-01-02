@@ -53,6 +53,7 @@ def create_app(config_class=None):
         return {
             'notif_unread': unread,
             'lang': getattr(g, 'lang', 'en'),
+            'id_words': __import__('app.services.ui_id', fromlist=['ID']).ID,
             'i18n_version': __import__('app.services.i18n_live', fromlist=['version']).version(),
             'get_lang': get_lang,
             'tr': lambda key, default=None: get_translations(getattr(g, 'lang', 'en')).get(key, default or key),

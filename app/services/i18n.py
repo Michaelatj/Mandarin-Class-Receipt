@@ -266,6 +266,10 @@ _DAY_KEYS   = ["mon","tue","wed","thu","fri","sat","sun"]
 
 # ── Public helpers ────────────────────────────────────────────────────────────
 
+from .ui_id import ID
+TRANSLATIONS["id"] = {k: ID.get(v, v) if isinstance(v, str) else v for k, v in TRANSLATIONS["en"].items()}
+
+
 def get_lang() -> str:
     return session.get("lang", "en")
 
