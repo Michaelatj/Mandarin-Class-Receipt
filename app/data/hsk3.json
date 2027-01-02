@@ -1997,7 +1997,7 @@
       "Tā dé le dì yī míng.",
       "Dia meraih juara pertama."
     ],
-    "note": "得 punya tiga bunyi: dé (mendapat), děi (harus), de (partikel hasil, mis. 跑得快). Di sini dibaca dé, biasanya muncul dalam kata gabung seperti 得到 dan 得分.",
+    "note": "得 punya tiga bunyi: dé (mendapat), děi (harus), de (partikel hasil, mis. 跑得快). Di sini dibaca dé, biasanya muncul dalam kata gabung seperti 得到 dan 得分. Beda dengan HSK 2: di HSK 2, 得 (de) adalah partikel (跑得快). Di sini dibaca dé: mendapatkan.",
     "history": "Bentuk kuno: tangan memegang kerang (uang kuno) sambil melangkah: memperoleh."
   },
   {
@@ -2091,7 +2091,7 @@
       "Wǒ děi zǒu le.",
       "Aku harus pergi."
     ],
-    "note": "得 děi = harus, wajib (ragam lisan). Bentuk negatifnya 不用 atau 不必 (bukan 不得, yang berarti 'dilarang'). Bunyi 'de' untuk partikel hasil (跑得快).",
+    "note": "得 děi = harus, wajib (ragam lisan). Bentuk negatifnya 不用 atau 不必 (bukan 不得, yang berarti 'dilarang'). Bunyi 'de' untuk partikel hasil (跑得快). Bacaan ketiga: děi = harus. Bandingkan dé (mendapat) dan de (partikel, HSK 2).",
     "history": "Karakter sama dengan 得 (dé). Bacaan děi 'harus' berkembang dari 'perlu mendapatkan'."
   },
   {
@@ -2147,7 +2147,7 @@
       "Dìshàng yǒu yì běn shū.",
       "Di tanah ada sebuah buku."
     ],
-    "note": "地 dibaca dì sebagai 'tanah' atau 'tempat'. Sebagai partikel keterangan (慢慢地走) dibaca de.",
+    "note": "地 dibaca dì sebagai 'tanah' atau 'tempat'. Sebagai partikel keterangan (慢慢地走) dibaca de. Beda dengan HSK 2: 地 (de) adalah partikel keterangan cara. Di sini dibaca dì: tanah.",
     "history": "土 (tanah) + 也 (yě, bunyi). Bumi sebagai tempat berpijak."
   },
   {
@@ -3902,7 +3902,7 @@
       "Tā guòqù zhù zài Běijīng.",
       "Dulu dia tinggal di Beijing."
     ],
-    "note": "过去 sebagai kata benda waktu = 'masa lalu' (过去我住在北京), setara 以前. Sebagai kata kerja (guòqu, 去 dibaca ringan) = 'pergi ke sana/menyeberang ke sana': 你过去吧. Lawan 过来 (guòlai, ke sini)."
+    "note": "过去 sebagai kata benda waktu = 'masa lalu' (过去我住在北京), setara 以前. Sebagai kata kerja (guòqu, 去 dibaca ringan) = 'pergi ke sana/menyeberang ke sana': 你过去吧. Lawan 过来 (guòlai, ke sini). Beda dengan HSK 2: 过去 (guòqu) = pergi ke sana. Di sini 过去 (guòqù) = masa lalu."
   },
   {
     "n": 161,
@@ -4360,7 +4360,7 @@
       "Wǒ míngtiān bǎ shū huán gěi nǐ.",
       "Besok aku kembalikan bukunya padamu."
     ],
-    "note": "还 dibaca huán (mengembalikan), beda dari hái (masih; juga). Pola: 把 + benda + 还给 + orang. Bandingkan dengan 借 (meminjam). Awas: 我还没吃 (hái, aku masih belum makan) vs 我还你钱 (huán, aku kembalikan uangmu). Untuk 'lagi' di masa depan pakai 再 (zài), bukan 还.",
+    "note": "还 dibaca huán (mengembalikan), beda dari hái (masih; juga). Pola: 把 + benda + 还给 + orang. Bandingkan dengan 借 (meminjam). Awas: 我还没吃 (hái, aku masih belum makan) vs 我还你钱 (huán, aku kembalikan uangmu). Untuk 'lagi' di masa depan pakai 再 (zài), bukan 还. Beda dengan HSK 1: 还 (hái) = masih, juga. Di sini dibaca huán: mengembalikan.",
     "history": "Bentuk tradisional 還: 辶 (langkah) + 睘 (huán, bunyi). Makna awal 'kembali', maka 'mengembalikan'."
   },
   {
@@ -4487,7 +4487,7 @@
       "Wǒ jīntiān xiàwǔ yào kāihuì.",
       "Sore ini aku harus rapat."
     ],
-    "note": "Kata benda 会 = rapat, perkumpulan: 开会 (mengadakan rapat). Berbeda dari 会 (bisa/akan) di HSK 1. Karakter sama, fungsi beda.",
+    "note": "Kata benda 会 = rapat, perkumpulan: 开会 (mengadakan rapat). Berbeda dari 会 (bisa/akan) di HSK 1. Karakter sama, fungsi beda. Di HSK 1, 会 = bisa atau akan. Di sini kata benda: rapat.",
     "history": "Bentuk tradisional 會: makna asal 'berkumpul/bertemu', kemudian 'rapat'. Makna 'bisa' muncul belakangan."
   },
   {
@@ -4678,7 +4678,7 @@
     "pinyin": "jí",
     "arti": "mendesak; cemas",
     "theme": "sifat",
-    "parts": "刍 (chú, rumput) + 心 (xīn, hati)",
+    "parts": "⺈ + 彐 (bentuk lama 及 jí, memberi bunyi) + 心 (xīn, hati)",
     "trick": "Hati (心) yang terburu-buru. 急 = cemas atau mendesak. 别急！ = 'jangan buru-buru'.",
     "words": [
       [
@@ -4748,11 +4748,7 @@
         "empat musim"
       ]
     ],
-    "sentence": [
-      "一年有四个季节。",
-      "Yì nián yǒu sì ge jìjié.",
-      "Dalam setahun ada empat musim."
-    ],
+    "sentence": ["一年有四季。", "Yì nián yǒu sì jì.", "Dalam setahun ada empat musim."],
     "note": "季 jarang dipakai sendiri. Lebih sering dalam kata gabungan: 季节, 四季, 雨季 (yǔjì, musim hujan). Indonesia punya dua musim: 雨季 dan 旱季 (hànjì, musim kemarau).",
     "history": "禾 (padi) + 子 (anak). Awalnya 'yang termuda', lalu 'bulan terakhir musim', dan akhirnya 'musim'."
   },
@@ -6202,7 +6198,7 @@
     "pinyin": "liàn",
     "arti": "berlatih",
     "theme": "kerja",
-    "parts": "纟 (sī, benang, sutra) + 东 (dōng, timur)",
+    "parts": "纟 (sī, benang, sutra) + 东 (di sini bentuk ringkas 柬 jiǎn)",
     "trick": "Mengolah benang (纟) berulang kali supaya halus = berlatih.",
     "words": [
       [
@@ -10588,7 +10584,7 @@
     "n": 434,
     "hanzi": "一直",
     "pinyin": "yìzhí",
-    "arti": "terus; langsung",
+    "arti": "terus; lurus",
     "theme": "tatabahasa",
     "parts": "一 (yī, satu) + 直 (zhí, lurus)",
     "trick": "Satu (一) garis lurus (直): terus tanpa berhenti.",
@@ -11167,7 +11163,7 @@
       "Cuaca semakin dingin."
     ],
     "note": "Dua pola penting: 越来越 + sifat (semakin ...) dan 越……越……: 越吃越胖 (makin makan makin gemuk).",
-    "history": "走 (berjalan) + 戊 (wù, bunyi). Makna 'melampaui', lalu 'semakin'."
+    "history": "走 (berjalan) + 戉 (yuè, bunyi). Makna 'melampaui', lalu 'semakin'."
   },
   {
     "n": 459,
@@ -11354,7 +11350,7 @@
       "Tā zhàn zài ménkǒu děng nǐ.",
       "Dia berdiri di pintu menunggumu."
     ],
-    "note": "站 sebagai kata kerja = berdiri; sebagai kata benda = stasiun atau pemberhentian: 公共汽车站 (gōnggòng qìchēzhàn, halte bus).",
+    "note": "站 sebagai kata kerja = berdiri; sebagai kata benda = stasiun atau pemberhentian: 公共汽车站 (gōnggòng qìchēzhàn, halte bus). Di HSK 2, 站 terutama stasiun atau halte. Di sini juga kata kerja: berdiri.",
     "history": "立 (berdiri) + 占 (zhàn, bunyi). Berdiri di satu tempat."
   },
   {
@@ -11410,7 +11406,7 @@
       "Háizi zhǎnggāo le.",
       "Anak itu bertambah tinggi."
     ],
-    "note": "长 dibaca zhǎng (tumbuh; kepala, ketua) atau cháng (panjang). Contoh: 长大 (zhǎngdà, tumbuh besar), 很长 (hěn cháng, panjang). Jangan tertukar.",
+    "note": "长 dibaca zhǎng (tumbuh; kepala, ketua) atau cháng (panjang). Contoh: 长大 (zhǎngdà, tumbuh besar), 很长 (hěn cháng, panjang). Jangan tertukar. Beda dengan HSK 2: 长 (cháng) = panjang. Di sini dibaca zhǎng: tumbuh.",
     "history": "Karakter sama dengan 长 (cháng). Bacaan zhǎng berarti 'tumbuh' atau 'pemimpin' (yang sudah tumbuh dewasa)."
   },
   {
@@ -11566,7 +11562,7 @@
       "Wǒ zhǐyǒu yí gè jiějie.",
       "Aku hanya punya satu kakak perempuan."
     ],
-    "note": "只 dibaca zhǐ sebagai 'hanya'. Sebagai penghitung hewan dibaca zhī: 一只猫 (yì zhī māo, seekor kucing). Contoh: 我只喝茶，不喝咖啡 (wǒ zhǐ hē chá, bù hē kāfēi, aku hanya minum teh, tidak minum kopi).",
+    "note": "只 dibaca zhǐ sebagai 'hanya'. Sebagai penghitung hewan dibaca zhī: 一只猫 (yì zhī māo, seekor kucing). Contoh: 我只喝茶，不喝咖啡 (wǒ zhǐ hē chá, bù hē kāfēi, aku hanya minum teh, tidak minum kopi). Beda dengan HSK 1: 只 (zhī) = penghitung hewan. Di sini dibaca zhǐ: hanya.",
     "history": "Pada penyederhanaan, 只 juga menggantikan 隻 (zhī, penghitung hewan). 只 (zhǐ, 'hanya') adalah karakter asalnya."
   },
   {

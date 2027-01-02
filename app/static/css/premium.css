@@ -203,8 +203,8 @@ a.co:hover .co-bao{transform:translateY(-4px) rotate(-4deg) scale(1.04)}
 #hsk-app .hk-head-ico{display:grid;place-items:center;width:68px;height:68px;flex:none;border-radius:20px;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.14)}
 /* word list: a grid of cards, the open one takes the whole row */
 #hsk-app #hk-list:not(.hk-tiles){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px;align-items:start}
-#hsk-app .hk-item{--c:#ff9a7f;margin:0;border-radius:20px;background:var(--surface);box-shadow:var(--shadow);transition:transform .2s var(--ease)}
-#hsk-app .hk-item:nth-child(4n+2){--c:#ffc94d}#hsk-app .hk-item:nth-child(4n+3){--c:#6fd3a6}#hsk-app .hk-item:nth-child(4n){--c:#b79cf5}
+#hsk-app .hk-item{--c:var(--k1);margin:0;border-radius:20px;background:var(--surface);box-shadow:var(--shadow);transition:transform .2s var(--ease)}
+#hsk-app .hk-item:nth-child(4n+2){--c:var(--k2)}#hsk-app .hk-item:nth-child(4n+3){--c:var(--k3)}#hsk-app .hk-item:nth-child(4n){--c:var(--k4)}
 #hsk-app .hk-item[hidden]{display:none}
 #hsk-app .hk-item:hover{transform:translateY(-3px)}
 #hsk-app .hk-item:has(.hk-row[aria-expanded=true]){grid-column:1/-1;transform:none}
@@ -213,8 +213,8 @@ a.co:hover .co-bao{transform:translateY(-4px) rotate(-4deg) scale(1.04)}
 #hsk-app .hk-mid{flex:1;min-width:0}
 /* all words: roomy tiles, one line per word */
 #hsk-app .hk-tiles{grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:14px}
-#hsk-app .hk-tile{--c:#ff9a7f;position:relative;min-height:112px;padding:16px 6px 12px;border:0;border-radius:20px;background:var(--surface);color:var(--text);box-shadow:inset 0 6px 0 var(--c),0 5px 0 rgba(0,0,0,.14);transition:transform .2s var(--ease)}
-#hsk-app .hk-tile:nth-child(4n+2){--c:#ffc94d}#hsk-app .hk-tile:nth-child(4n+3){--c:#6fd3a6}#hsk-app .hk-tile:nth-child(4n){--c:#b79cf5}
+#hsk-app .hk-tile{--c:var(--k1);position:relative;min-height:112px;padding:16px 6px 12px;border:0;border-radius:20px;background:var(--surface);color:var(--text);box-shadow:inset 0 6px 0 var(--c),0 5px 0 rgba(0,0,0,.14);transition:transform .2s var(--ease)}
+#hsk-app .hk-tile:nth-child(4n+2){--c:var(--k2)}#hsk-app .hk-tile:nth-child(4n+3){--c:var(--k3)}#hsk-app .hk-tile:nth-child(4n){--c:var(--k4)}
 #hsk-app .hk-tile[hidden]{display:none}
 #hsk-app .hk-tile:hover{transform:translateY(-4px)}
 #hsk-app .hk-tile-zh{font-size:1.65rem;white-space:nowrap}
@@ -283,11 +283,32 @@ body.hk-lock{overflow:auto !important}
 @media(prefers-reduced-motion:reduce){body.hk-lock .app-shell .app-content{transition:none}}
 /* ── grammar ── */
 .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:16px;margin-top:18px}
-.gr article{--c:#ff9a7f;display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:22px;background:var(--surface);color:var(--text);box-shadow:inset 0 6px 0 var(--c),var(--shadow)}
-.gr article:nth-child(4n+2){--c:#ffc94d}.gr article:nth-child(4n+3){--c:#6fd3a6}.gr article:nth-child(4n){--c:#b79cf5}
+.gr article{--c:var(--k1);display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:22px;background:var(--surface);color:var(--text);box-shadow:inset 0 6px 0 var(--c),var(--shadow)}
+.gr article:nth-child(4n+2){--c:var(--k2)}.gr article:nth-child(4n+3){--c:var(--k3)}.gr article:nth-child(4n){--c:var(--k4)}
 .gr h2{font-size:1.1rem}.gr code{align-self:flex-start;padding:5px 12px;border-radius:10px;background:var(--surface2);font:700 .85rem var(--font-body)}
 .gr-ex{display:grid;gap:2px;margin-top:auto;padding:12px 14px;border-radius:14px;background:var(--surface2)}
 .gr-ex b{font:600 1.35rem var(--font-zh)}.gr-ex span{color:var(--text3);font-size:.9rem}
 .gr-h{margin:30px 0 4px;font-size:1.25rem}
 .gr-s{margin-top:10px;padding:14px 18px;border-radius:18px;background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
 .gr-s summary{font-weight:800;cursor:pointer}.gr-s ul{margin:10px 0 0 18px;line-height:1.9}
+/* ── home follows the theme: banner takes the skin colour, boxes look like the word tiles ── */
+:root{--hero-a:#4a2417;--hero-b:#1c0d07}
+html[data-skin="china"]{--hero-a:#d3202a;--hero-b:#8f0f16}
+html[data-skin="forest"]{--hero-a:#47704f;--hero-b:#24442f}
+html[data-skin="night"]{--hero-a:#3b5488;--hero-b:#1c2a52}
+.hero,.px,#hsk-app[data-page=theme] .hk-head{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:#fff8ec;box-shadow:inset 0 0 0 1px rgba(255,214,140,.4),var(--shadow)}
+#hsk-app[data-page=theme] .hk-head :is(h1,p){color:#fff8ec}
+.hero .hero-sub{opacity:.9}
+.tiles>*,.tiles>:nth-child(n){--c:var(--k1);justify-items:center;text-align:center;gap:10px;background:var(--surface);color:var(--text);box-shadow:inset 0 7px 0 var(--c),0 5px 0 rgba(0,0,0,.14)}
+.tiles>:nth-child(2){--c:var(--k2)}.tiles>:nth-child(3){--c:var(--k3)}.tiles>:nth-child(4){--c:var(--k4)}
+.tiles b,.tiles>:nth-child(n) b{width:auto;height:auto;padding:6px 0 0;background:none;box-shadow:none;text-shadow:none;font:600 2.4rem var(--font-zh);color:var(--text)}
+.px .btn{background:#ffcf7a;color:#3a1a0a}
+/* lanterns stay behind the page content, never over controls */
+.app-content{position:relative;z-index:1}
+body:has(#hsk-app) .orn-lanterns{display:none !important}
+/* ── accent colours of every hanzi box follow the theme ── */
+:root{--k1:#d9634a;--k2:#e8a23c;--k3:#a8503a;--k4:#f08a6a}
+html[data-skin="china"]{--k1:#d3202a;--k2:#e0a526;--k3:#9c0f17;--k4:#ee6a3c}
+html[data-skin="forest"]{--k1:#3f8a57;--k2:#8db84a;--k3:#2c6b4c;--k4:#5fae8b}
+html[data-skin="night"]{--k1:#6f94ee;--k2:#9d8cf2;--k3:#4566c4;--k4:#66c2e0}
+#hsk-app .hk-zh{background:color-mix(in srgb,var(--c) 16%,var(--surface));color:var(--text);box-shadow:inset 0 0 0 2px var(--c),0 4px 0 var(--c)}
