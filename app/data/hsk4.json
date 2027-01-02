@@ -3404,7 +3404,7 @@
       "Tā huì shuō Hànyǔ, Rìyǔ, Fǎyǔ děng.",
       "Dia bisa berbahasa Mandarin, Jepang, Prancis, dan lain-lain."
     ],
-    "note": "等 di akhir daftar = 'dan lain-lain'. Beda dengan 等 (děng) 'menunggu' di HSK 1.",
+    "note": "Beda dengan HSK 2: 等 = menunggu. Di sini berarti \"dan lain-lain\". 等 di akhir daftar = 'dan lain-lain'. Beda dengan 等 (děng) 'menunggu' di HSK 1.",
     "history": "Karakter sama dengan 等 (děng, menunggu). Makna 'tingkat/golongan' berkembang menjadi 'dan sebagainya'."
   },
   {
@@ -4538,12 +4538,8 @@
         "membayar uang sewa"
       ]
     ],
-    "sentence": [
-      "我这个月的房租还没交。",
-      "Wǒ zhège yuè de fángzū hái méi jiāo.",
-      "Kata kerja yang cocok: 交 (menyerahkan), 付 (membayar)."
-    ],
-    "note": "房 + 租 (sewa). 交房租 (bayar sewa), 房租很贵. Penyewa: 租房子 (menyewa rumah)."
+    "sentence": ["我这个月的房租还没交。", "Wǒ zhège yuè de fángzū hái méi jiāo.", "Uang sewa rumah bulan ini belum kubayar."],
+    "note": "房 + 租 (sewa). 交房租 (bayar sewa), 房租很贵. Penyewa: 租房子 (menyewa rumah). Kata kerja yang cocok: 交 (menyerahkan), 付 (membayar)."
   },
   {
     "n": 197,
@@ -4770,12 +4766,8 @@
         "kalau tidak, maka"
       ]
     ],
-    "sentence": [
-      "快点儿，否则我们会迟到。",
-      "Kuài diǎnr, fǒuzé wǒmen huì chídào.",
-      "否则 memperkenalkan akibat jika syarat sebelumnya tidak terpenuhi."
-    ],
-    "note": "Lebih formal dari 不然 / 要不然 (lisan). Pola: 快点儿，否则会迟到 (cepat, kalau tidak akan terlambat)."
+    "sentence": ["快点儿，否则我们会迟到。", "Kuài diǎnr, fǒuzé wǒmen huì chídào.", "Cepat sedikit, kalau tidak kita akan terlambat."],
+    "note": "Lebih formal dari 不然 / 要不然 (lisan). Pola: 快点儿，否则会迟到 (cepat, kalau tidak akan terlambat). 否则 memperkenalkan akibat jika syarat sebelumnya tidak terpenuhi."
   },
   {
     "n": 207,
@@ -4792,12 +4784,8 @@
         "satu lukisan"
       ]
     ],
-    "sentence": [
-      "他买了一幅很大的画。",
-      "Tā mǎile yì fú hěn dà de huà.",
-      "Penghitung benda tipis dan lebar seperti lukisan, foto, poster."
-    ],
-    "note": "Penghitung benda datar yang dipajang: 一幅画 (sebuah lukisan), 一幅照片, 一幅地图.",
+    "sentence": ["他买了一幅很大的画。", "Tā mǎile yì fú hěn dà de huà.", "Dia membeli sebuah lukisan yang besar."],
+    "note": "Penghitung benda datar yang dipajang: 一幅画 (sebuah lukisan), 一幅照片, 一幅地图. Penghitung benda tipis dan lebar seperti lukisan, foto, poster.",
     "history": "巾 (kain) + 畐 (fú, bunyi). Lebar sehelai kain, lalu penghitung benda datar."
   },
   {
@@ -4865,12 +4853,8 @@
         "orang tua"
       ]
     ],
-    "sentence": [
-      "我的父母都是老师。",
-      "Wǒ de fùmǔ dōu shì lǎoshī.",
-      "父母 lebih formal daripada 爸爸妈妈."
-    ],
-    "note": "父 (ayah) + 母 (ibu). Lisan: 爸爸妈妈. 父母 lebih umum/formal: 我的父母."
+    "sentence": ["我的父母都是老师。", "Wǒ de fùmǔ dōu shì lǎoshī.", "Kedua orang tuaku guru."],
+    "note": "父 (ayah) + 母 (ibu). Lisan: 爸爸妈妈. 父母 lebih umum/formal: 我的父母. 父母 lebih formal daripada 爸爸妈妈."
   },
   {
     "n": 211,
@@ -4887,12 +4871,8 @@
         "ayah dan anak perempuannya"
       ]
     ],
-    "sentence": [
-      "他们父女俩长得很像。",
-      "Tāmen fùnǚ liǎ zhǎng de hěn xiàng.",
-      "Pasangan serupa: 父子, 母女, 母子."
-    ],
-    "note": "Pola 父/母 + 子/女: 父子 (ayah dan anak lelaki), 父女, 母子, 母女."
+    "sentence": ["他们父女俩长得很像。", "Tāmen fùnǚ liǎ zhǎng de hěn xiàng.", "Ayah dan anak perempuan itu sangat mirip."],
+    "note": "Pola 父/母 + 子/女: 父子 (ayah dan anak lelaki), 父女, 母子, 母女. Pasangan serupa: 父子, 母女, 母子."
   },
   {
     "n": 212,
@@ -4909,12 +4889,8 @@
         "ayahku"
       ]
     ],
-    "sentence": [
-      "我的父亲在工厂工作。",
-      "Wǒ de fùqīn zài gōngchǎng gōngzuò.",
-      "父亲 lebih formal dan tertulis daripada 爸爸. Pasangannya 母亲."
-    ],
-    "note": "Bentuk formal dari 爸爸. Pasangannya 母亲 (ibu). Dipakai untuk menyebut, bukan memanggil."
+    "sentence": ["我的父亲在工厂工作。", "Wǒ de fùqīn zài gōngchǎng gōngzuò.", "Ayahku bekerja di pabrik."],
+    "note": "Bentuk formal dari 爸爸. Pasangannya 母亲 (ibu). Dipakai untuk menyebut, bukan memanggil. 父亲 lebih formal dan tertulis daripada 爸爸. Pasangannya 母亲."
   },
   {
     "n": 213,
@@ -4931,12 +4907,8 @@
         "memfotokopi dokumen"
       ]
     ],
-    "sentence": [
-      "请帮我复印一下身份证。",
-      "Qǐng bāng wǒ fùyìn yíxià shēnfènzhèng.",
-      "复印 = fotokopi. 打印 = mencetak dari komputer."
-    ],
-    "note": "复印文件 (memfotokopi dokumen). Mesinnya 复印机. 打印 = mencetak dari komputer."
+    "sentence": ["请帮我复印一下身份证。", "Qǐng bāng wǒ fùyìn yíxià shēnfènzhèng.", "Tolong fotokopikan KTP ini."],
+    "note": "复印文件 (memfotokopi dokumen). Mesinnya 复印机. 打印 = mencetak dari komputer. 复印 = fotokopi. 打印 = mencetak dari komputer."
   },
   {
     "n": 214,
@@ -4953,12 +4925,8 @@
         "sangat rumit"
       ]
     ],
-    "sentence": [
-      "这个问题很复杂。",
-      "Zhège wèntí hěn fùzá.",
-      "Lawan kata: 简单."
-    ],
-    "note": "Lawan 简单. 事情很复杂 (urusannya rumit), 关系复杂 (hubungannya rumit)."
+    "sentence": ["这个问题很复杂。", "Zhège wèntí hěn fùzá.", "Masalah ini sangat rumit."],
+    "note": "Lawan 简单. 事情很复杂 (urusannya rumit), 关系复杂 (hubungannya rumit). Lawan kata: 简单."
   },
   {
     "n": 215,
@@ -4975,12 +4943,8 @@
         "penanggung jawab"
       ]
     ],
-    "sentence": [
-      "他负责打扫教室。",
-      "Tā fùzé dǎsǎo jiàoshì.",
-      "负责 bisa kata kerja (bertugas) atau kata sifat (bertanggung jawab: 很负责)."
-    ],
-    "note": "Pola: 谁负责? / 我负责这个项目 (saya bertugas atas proyek ini). 对…负责 = bertanggung jawab atas…"
+    "sentence": ["他负责打扫教室。", "Tā fùzé dǎsǎo jiàoshì.", "Dia bertugas membersihkan kelas."],
+    "note": "Pola: 谁负责? / 我负责这个项目 (saya bertugas atas proyek ini). 对…负责 = bertanggung jawab atas… 负责 bisa kata kerja (bertugas) atau kata sifat (bertanggung jawab: 很负责)."
   },
   {
     "n": 216,
@@ -4997,12 +4961,8 @@
         "mencari penanggung jawab"
       ]
     ],
-    "sentence": [
-      "请找一下这里的负责人。",
-      "Qǐng zhǎo yíxià zhèlǐ de fùzérén.",
-      "负责人 = penanggung jawab atau pimpinan suatu urusan."
-    ],
-    "note": "负责 + 人 (orang). 项目负责人 (penanggung jawab proyek)."
+    "sentence": ["请找一下这里的负责人。", "Qǐng zhǎo yíxià zhèlǐ de fùzérén.", "Tolong carikan penanggung jawab di sini."],
+    "note": "负责 + 人 (orang). 项目负责人 (penanggung jawab proyek). 负责人 = penanggung jawab atau pimpinan suatu urusan."
   },
   {
     "n": 217,
@@ -5019,12 +4979,8 @@
         "ayah dan anak laki-lakinya"
       ]
     ],
-    "sentence": [
-      "他们父子都爱踢足球。",
-      "Tāmen fùzǐ dōu ài tī zúqiú.",
-      "Pasangan serupa: 父女, 母女, 母子."
-    ],
-    "note": "Lihat juga 父女, 母子, 母女. Hubungan antar dua orang: 父子关系."
+    "sentence": ["他们父子都爱踢足球。", "Tāmen fùzǐ dōu ài tī zúqiú.", "Ayah dan anak laki-laki itu sama-sama suka sepak bola."],
+    "note": "Lihat juga 父女, 母子, 母女. Hubungan antar dua orang: 父子关系. Pasangan serupa: 父女, 母女, 母子."
   },
   {
     "n": 218,
@@ -5046,12 +5002,8 @@
         "membetulkan kesalahan"
       ]
     ],
-    "sentence": [
-      "这句话要改一下。",
-      "Zhè jù huà yào gǎi yíxià.",
-      "改 = mengubah atau membetulkan. 改变 (HSK 4) lebih ke perubahan yang besar."
-    ],
-    "note": "改作业 (memeriksa PR), 改时间 (ubah jadwal), 改正错误 (memperbaiki kesalahan). Lebih konkret dari 改变.",
+    "sentence": ["这句话要改一下。", "Zhè jù huà yào gǎi yíxià.", "Kalimat ini perlu diubah sedikit."],
+    "note": "改作业 (memeriksa PR), 改时间 (ubah jadwal), 改正错误 (memperbaiki kesalahan). Lebih konkret dari 改变. 改 = mengubah atau membetulkan. 改变 (HSK 4) lebih ke perubahan yang besar.",
     "history": "己 (diri) + 攵 (tangan memegang tongkat): mengoreksi kesalahan."
   },
   {
@@ -5069,12 +5021,8 @@
         "mengubah rencana"
       ]
     ],
-    "sentence": [
-      "他的想法改变了。",
-      "Tā de xiǎngfǎ gǎibiàn le.",
-      "改变 bisa kata kerja berobjek atau tanpa objek (想法改变了)."
-    ],
-    "note": "改变 untuk perubahan yang lebih besar/abstrak: 改变想法, 改变生活. 改 lebih ke perbaikan atau ubahan kecil."
+    "sentence": ["他的想法改变了。", "Tā de xiǎngfǎ gǎibiàn le.", "Pikirannya sudah berubah."],
+    "note": "改变 untuk perubahan yang lebih besar/abstrak: 改变想法, 改变生活. 改 lebih ke perbaikan atau ubahan kecil. 改变 bisa kata kerja berobjek atau tanpa objek (想法改变了)."
   },
   {
     "n": 220,
@@ -5096,12 +5044,8 @@
         "sudah kering"
       ]
     ],
-    "sentence": [
-      "衣服已经干了。",
-      "Yīfu yǐjīng gān le.",
-      "干 (gān) = kering. 干 (gàn) = mengerjakan, di 干活儿."
-    ],
-    "note": "Hati-hati: 干 (gān, 'kering') berbeda nada dengan 干 (gàn, 'mengerjakan'): 干活儿. 干 juga dalam 干净 (bersih).",
+    "sentence": ["衣服已经干了。", "Yīfu yǐjīng gān le.", "Bajunya sudah kering."],
+    "note": "Beda dengan HSK 3: 干 (gàn) = mengerjakan. Di sini dibaca gān: kering. Hati-hati: 干 (gān, 'kering') berbeda nada dengan 干 (gàn, 'mengerjakan'): 干活儿. 干 juga dalam 干净 (bersih). 干 (gān) = kering. 干 (gàn) = mengerjakan, di 干活儿.",
     "history": "Karakter sama dengan 干 (gàn). Bacaan gān 'kering' berasal dari 乾 pada bentuk tradisional."
   },
   {
@@ -5119,12 +5063,8 @@
         "bersulang untuk…"
       ]
     ],
-    "sentence": [
-      "来，我们干杯！",
-      "Lái, wǒmen gānbēi!",
-      "干杯 = bersulang (ucapan di meja makan)."
-    ],
-    "note": "Bersulang saat acara. Tidak harus minuman keras; bisa dengan jus atau teh: 我们干杯!"
+    "sentence": ["来，我们干杯！", "Lái, wǒmen gānbēi!", "Ayo, kita bersulang!"],
+    "note": "Bersulang saat acara. Tidak harus minuman keras; bisa dengan jus atau teh: 我们干杯! 干杯 = bersulang (ucapan di meja makan)."
   },
   {
     "n": 222,
@@ -5146,12 +5086,8 @@
         "mengejar pesawat"
       ]
     ],
-    "sentence": [
-      "我得赶最后一班车。",
-      "Wǒ děi gǎn zuìhòu yì bān chē.",
-      "赶 = mengejar waktu atau kendaraan. Juga 'mengusir'."
-    ],
-    "note": "赶时间 (mengejar waktu), 赶火车 (mengejar kereta), 赶作业 (buru-buru menyelesaikan tugas).",
+    "sentence": ["我得赶最后一班车。", "Wǒ děi gǎn zuìhòu yì bān chē.", "Aku harus mengejar bus terakhir."],
+    "note": "赶时间 (mengejar waktu), 赶火车 (mengejar kereta), 赶作业 (buru-buru menyelesaikan tugas). 赶 = mengejar waktu atau kendaraan. Juga 'mengusir'.",
     "history": "走 (berjalan) + 干 (gān, bunyi). Bentuk tradisional 趕 memakai 旱. Berjalan cepat untuk mengejar."
   },
   {
@@ -5169,12 +5105,8 @@
         "tidak berani"
       ]
     ],
-    "sentence": [
-      "他不敢一个人晚上出去。",
-      "Tā bù gǎn yí ge rén wǎnshang chūqù.",
-      "敢 + kata kerja = berani melakukan."
-    ],
-    "note": "你敢吗? (berani?) / 我不敢 (aku tidak berani). 敢 + kata kerja: 敢说 (berani berkata).",
+    "sentence": ["他不敢一个人晚上出去。", "Tā bù gǎn yí ge rén wǎnshang chūqù.", "Dia tidak berani keluar sendirian di malam hari."],
+    "note": "你敢吗? (berani?) / 我不敢 (aku tidak berani). 敢 + kata kerja: 敢说 (berani berkata). 敢 + kata kerja = berani melakukan.",
     "history": "Bentuk kuno diduga menggambarkan tangan memegang alat menghadapi hewan buas: berani."
   },
   {
@@ -5197,12 +5129,8 @@
         "rasa bahagia"
       ]
     ],
-    "sentence": [
-      "他很有责任感。",
-      "Tā hěn yǒu zérèngǎn.",
-      "感 di belakang kata benda atau kata sifat membentuk nama perasaan: 安全感, 幸福感."
-    ],
-    "note": "Dipakai sebagai akhiran 'rasa': 感觉, 感情, 感动, 安全感 (rasa aman), 幸福感 (rasa bahagia).",
+    "sentence": ["他很有责任感。", "Tā hěn yǒu zérèngǎn.", "Dia sangat punya rasa tanggung jawab."],
+    "note": "Dipakai sebagai akhiran 'rasa': 感觉, 感情, 感动, 安全感 (rasa aman), 幸福感 (rasa bahagia). 感 di belakang kata benda atau kata sifat membentuk nama perasaan: 安全感, 幸福感.",
     "history": "咸 (xián, bunyi; juga 'semua') + 心 (hati): perasaan yang menggugah hati."
   },
   {
@@ -5220,12 +5148,8 @@
         "sangat terharu"
       ]
     ],
-    "sentence": [
-      "这个故事让我很感动。",
-      "Zhège gùshi ràng wǒ hěn gǎndòng.",
-      "感动 bisa untuk diri sendiri (我很感动) atau membuat orang lain terharu (让人感动)."
-    ],
-    "note": "我很感动 (saya sangat tersentuh), 被…感动 (tersentuh oleh…). Bisa juga memuji: 真让人感动."
+    "sentence": ["这个故事让我很感动。", "Zhège gùshi ràng wǒ hěn gǎndòng.", "Cerita ini membuatku sangat terharu."],
+    "note": "我很感动 (saya sangat tersentuh), 被…感动 (tersentuh oleh…). Bisa juga memuji: 真让人感动. 感动 bisa untuk diri sendiri (我很感动) atau membuat orang lain terharu (让人感动)."
   },
   {
     "n": 226,
@@ -5242,12 +5166,8 @@
         "segera pergi"
       ]
     ],
-    "sentence": [
-      "你赶紧去吧，要迟到了。",
-      "Nǐ gǎnjǐn qù ba, yào chídào le.",
-      "赶紧 dipakai saat ada waktu mendesak. Mirip 赶快."
-    ],
-    "note": "赶紧 + kata kerja (menggambarkan tindakan cepat): 他赶紧跑过去. Mirip 赶快."
+    "sentence": ["你赶紧去吧，要迟到了。", "Nǐ gǎnjǐn qù ba, yào chídào le.", "Cepatlah pergi, nanti terlambat."],
+    "note": "赶紧 + kata kerja (menggambarkan tindakan cepat): 他赶紧跑过去. Mirip 赶快. 赶紧 dipakai saat ada waktu mendesak. Mirip 赶快."
   },
   {
     "n": 227,
@@ -5264,12 +5184,8 @@
         "merasa enak"
       ]
     ],
-    "sentence": [
-      "我感觉有点儿冷。",
-      "Wǒ gǎnjué yǒudiǎnr lěng.",
-      "感觉 bisa kata kerja (merasa) atau kata benda (perasaan). Mirip 觉得 tetapi lebih ke kesan fisik."
-    ],
-    "note": "Kata kerja dan kata benda: 感觉很好 (rasanya baik), 我感觉不舒服 (aku merasa tidak enak badan)."
+    "sentence": ["我感觉有点儿冷。", "Wǒ gǎnjué yǒudiǎnr lěng.", "Aku merasa agak dingin."],
+    "note": "Kata kerja dan kata benda: 感觉很好 (rasanya baik), 我感觉不舒服 (aku merasa tidak enak badan). 感觉 bisa kata kerja (merasa) atau kata benda (perasaan). Mirip 觉得 tetapi lebih ke kesan fisik."
   },
   {
     "n": 228,
@@ -5286,12 +5202,8 @@
         "cepat pergi"
       ]
     ],
-    "sentence": [
-      "赶快起床，要上课了。",
-      "Gǎnkuài qǐchuáng, yào shàngkè le.",
-      "赶快 dipakai dalam perintah atau saran."
-    ],
-    "note": "赶快 sering untuk menyuruh: 赶快走! (cepat pergi!). 赶紧 lebih sering menceritakan tindakan."
+    "sentence": ["赶快起床，要上课了。", "Gǎnkuài qǐchuáng, yào shàngkè le.", "Cepat bangun, sudah mau pelajaran."],
+    "note": "赶快 sering untuk menyuruh: 赶快走! (cepat pergi!). 赶紧 lebih sering menceritakan tindakan. 赶快 dipakai dalam perintah atau saran."
   },
   {
     "n": 229,
@@ -5308,12 +5220,8 @@
         "punya ikatan perasaan"
       ]
     ],
-    "sentence": [
-      "他们俩的感情很好。",
-      "Tāmen liǎ de gǎnqíng hěn hǎo.",
-      "感情 = ikatan perasaan antar orang atau terhadap sesuatu (bukan hanya cinta)."
-    ],
-    "note": "感情 = ikatan batin: 感情很好 (hubungannya akrab). Berbeda dari 感觉 (perasaan sesaat)."
+    "sentence": ["他们俩的感情很好。", "Tāmen liǎ de gǎnqíng hěn hǎo.", "Hubungan mereka berdua sangat baik."],
+    "note": "感情 = ikatan batin: 感情很好 (hubungannya akrab). Berbeda dari 感觉 (perasaan sesaat). 感情 = ikatan perasaan antar orang atau terhadap sesuatu (bukan hanya cinta)."
   },
   {
     "n": 230,
@@ -5330,12 +5238,8 @@
         "cerita mengharukan"
       ]
     ],
-    "sentence": [
-      "这部电影非常感人。",
-      "Zhè bù diànyǐng fēicháng gǎnrén.",
-      "感人 = bisa menggerakkan hati orang. Berbeda dengan 感动 yang menggambarkan perasaan orangnya."
-    ],
-    "note": "感人 + 的 + kata benda: 感人的故事 (cerita mengharukan). 感人 = membuat orang terharu."
+    "sentence": ["这部电影非常感人。", "Zhè bù diànyǐng fēicháng gǎnrén.", "Film ini sangat mengharukan."],
+    "note": "感人 + 的 + kata benda: 感人的故事 (cerita mengharukan). 感人 = membuat orang terharu. 感人 = bisa menggerakkan hati orang. Berbeda dengan 感动 yang menggambarkan perasaan orangnya."
   },
   {
     "n": 231,
@@ -5352,12 +5256,8 @@
         "sempat naik kereta"
       ]
     ],
-    "sentence": [
-      "我们跑着去，终于赶上了火车。",
-      "Wǒmen pǎozhe qù, zhōngyú gǎnshàngle huǒchē.",
-      "赶上 = berhasil mengejar. Lawan: 赶不上."
-    ],
-    "note": "赶上火车 (sempat naik kereta), 没赶上 (tidak sempat). Juga 'menyusul': 他赶上了我们."
+    "sentence": ["我们跑着去，终于赶上了火车。", "Wǒmen pǎozhe qù, zhōngyú gǎnshàngle huǒchē.", "Kami berlari dan akhirnya sempat naik kereta."],
+    "note": "赶上火车 (sempat naik kereta), 没赶上 (tidak sempat). Juga 'menyusul': 他赶上了我们. 赶上 = berhasil mengejar. Lawan: 赶不上."
   },
   {
     "n": 232,
@@ -5374,12 +5274,8 @@
         "kesan mendalam"
       ]
     ],
-    "sentence": [
-      "说说你对这个地方的感受。",
-      "Shuōshuo nǐ duì zhège dìfang de gǎnshòu.",
-      "感受 bisa kata benda (kesan) atau kata kerja (merasakan)."
-    ],
-    "note": "感受 = kesan/rasa setelah mengalami: 我的感受 (kesan saya). Bisa juga kata kerja: 感受生活."
+    "sentence": ["说说你对这个地方的感受。", "Shuōshuo nǐ duì zhège dìfang de gǎnshòu.", "Ceritakan kesanmu tentang tempat ini."],
+    "note": "感受 = kesan/rasa setelah mengalami: 我的感受 (kesan saya). Bisa juga kata kerja: 感受生活. 感受 bisa kata benda (kesan) atau kata kerja (merasakan)."
   },
   {
     "n": 233,
@@ -5396,12 +5292,8 @@
         "berterima kasih padamu"
       ]
     ],
-    "sentence": [
-      "非常感谢你的帮助。",
-      "Fēicháng gǎnxiè nǐ de bāngzhù.",
-      "感谢 lebih formal dan kuat daripada 谢谢."
-    ],
-    "note": "Lebih formal dari 谢谢: 感谢您的帮助 (terima kasih atas bantuan Anda). Cocok untuk surat atau pidato."
+    "sentence": ["非常感谢你的帮助。", "Fēicháng gǎnxiè nǐ de bāngzhù.", "Terima kasih banyak atas bantuanmu."],
+    "note": "Lebih formal dari 谢谢: 感谢您的帮助 (terima kasih atas bantuan Anda). Cocok untuk surat atau pidato. 感谢 lebih formal dan kuat daripada 谢谢."
   },
   {
     "n": 234,
@@ -5418,12 +5310,8 @@
         "bekerja"
       ]
     ],
-    "sentence": [
-      "他在院子里干活儿。",
-      "Tā zài yuànzi lǐ gànhuór.",
-      "干活儿 khas lisan dan Beijing, untuk kerja tangan atau pekerjaan fisik."
-    ],
-    "note": "干 di sini dibaca gàn. 干活儿 = mengerjakan pekerjaan (biasanya fisik). 儿 dibaca menyatu: gànhuór."
+    "sentence": ["他在院子里干活儿。", "Tā zài yuànzi lǐ gànhuór.", "Dia sedang bekerja di halaman."],
+    "note": "干 di sini dibaca gàn. 干活儿 = mengerjakan pekerjaan (biasanya fisik). 儿 dibaca menyatu: gànhuór. 干活儿 khas lisan dan Beijing, untuk kerja tangan atau pekerjaan fisik."
   },
   {
     "n": 235,
@@ -5440,12 +5328,8 @@
         "bermain piano"
       ]
     ],
-    "sentence": [
-      "她每天练一个小时钢琴。",
-      "Tā měitiān liàn yí ge xiǎoshí gāngqín.",
-      "Kata kerja yang cocok: 弹 (memainkan alat berdawai/piano)."
-    ],
-    "note": "弹钢琴 (bermain piano, 弹 = memetik/menekan). Penghitung: 架 (一架钢琴)."
+    "sentence": ["她每天练一个小时钢琴。", "Tā měitiān liàn yí ge xiǎoshí gāngqín.", "Dia berlatih piano satu jam setiap hari."],
+    "note": "弹钢琴 (bermain piano, 弹 = memetik/menekan). Penghitung: 架 (一架钢琴). Kata kerja yang cocok: 弹 (memainkan alat berdawai/piano)."
   },
   {
     "n": 236,
@@ -5462,12 +5346,8 @@
         "membeli dengan harga tinggi"
       ]
     ],
-    "sentence": [
-      "他花高价买了这块表。",
-      "Tā huā gāojià mǎile zhè kuài biǎo.",
-      "Lawan kata: 低价."
-    ],
-    "note": "Lawannya 低价. 高价买 (membeli dengan harga mahal), 高价出售 (dijual mahal)."
+    "sentence": ["他花高价买了这块表。", "Tā huā gāojià mǎile zhè kuài biǎo.", "Dia membeli jam tangan ini dengan harga mahal."],
+    "note": "Lawannya 低价. 高价买 (membeli dengan harga mahal), 高价出售 (dijual mahal). Lawan kata: 低价."
   },
   {
     "n": 237,
@@ -5484,12 +5364,8 @@
         "mengikuti gaokao"
       ]
     ],
-    "sentence": [
-      "明年六月他要参加高考。",
-      "Míngnián liùyuè tā yào cānjiā gāokǎo.",
-      "高考 adalah ujian masuk perguruan tinggi di Tiongkok, biasanya awal Juni."
-    ],
-    "note": "Ujian masuk universitas nasional di Tiongkok, berlangsung awal Juni setiap tahun; 高 dari 高中 (SMA)."
+    "sentence": ["明年六月他要参加高考。", "Míngnián liùyuè tā yào cānjiā gāokǎo.", "Juni tahun depan dia akan ikut gaokao."],
+    "note": "Ujian masuk universitas nasional di Tiongkok, berlangsung awal Juni setiap tahun; 高 dari 高中 (SMA). 高考 adalah ujian masuk perguruan tinggi di Tiongkok, biasanya awal Juni."
   },
   {
     "n": 238,
@@ -5506,12 +5382,8 @@
         "jalan tol"
       ]
     ],
-    "sentence": [
-      "高速公路上的车很多。",
-      "Gāosù gōnglù shang de chē hěn duō.",
-      "高速 bisa kata sifat atau singkatan 高速公路 (jalan tol)."
-    ],
-    "note": "高速公路 = jalan tol; 高速铁路 (disingkat 高铁) = kereta cepat. 高速 = berkecepatan tinggi."
+    "sentence": ["高速公路上的车很多。", "Gāosù gōnglù shang de chē hěn duō.", "Banyak mobil di jalan tol."],
+    "note": "高速公路 = jalan tol; 高速铁路 (disingkat 高铁) = kereta cepat. 高速 = berkecepatan tinggi. 高速 bisa kata sifat atau singkatan 高速公路 (jalan tol)."
   },
   {
     "n": 239,
@@ -5528,12 +5400,8 @@
         "cuaca panas"
       ]
     ],
-    "sentence": [
-      "夏天常常有高温天气。",
-      "Xiàtiān chángcháng yǒu gāowēn tiānqì.",
-      "Lawan kata: 低温."
-    ],
-    "note": "高温天气 (cuaca panas ekstrem). Lawannya 低温. Prakiraan cuaca: 高温预警 (peringatan suhu tinggi)."
+    "sentence": ["夏天常常有高温天气。", "Xiàtiān chángcháng yǒu gāowēn tiānqì.", "Musim panas sering bersuhu tinggi."],
+    "note": "高温天气 (cuaca panas ekstrem). Lawannya 低温. Prakiraan cuaca: 高温预警 (peringatan suhu tinggi). Lawan kata: 低温."
   },
   {
     "n": 240,
@@ -5550,12 +5418,8 @@
         "di atas rata-rata"
       ]
     ],
-    "sentence": [
-      "这里的房价高于别的城市。",
-      "Zhèlǐ de fángjià gāoyú bié de chéngshì.",
-      "Lawan kata: 低于. Formal."
-    ],
-    "note": "Bahasa formal: A 高于 B (A lebih tinggi dari B). Lawannya 低于. Lisan: 比 B 高."
+    "sentence": ["这里的房价高于别的城市。", "Zhèlǐ de fángjià gāoyú bié de chéngshì.", "Harga rumah di sini lebih tinggi daripada di kota lain."],
+    "note": "Bahasa formal: A 高于 B (A lebih tinggi dari B). Lawannya 低于. Lisan: 比 B 高. Lawan kata: 低于. Formal."
   },
   {
     "n": 241,
@@ -5572,12 +5436,8 @@
         "lengan sakit"
       ]
     ],
-    "sentence": [
-      "他的胳膊受伤了。",
-      "Tā de gēbo shòushāng le.",
-      "胳膊 = lengan atas dan bawah, dibaca gēbo (膊 netral)."
-    ],
-    "note": "胳膊 = lengan. Suku kedua dibaca ringan: gēbo. Tangan: 手; bahu: 肩膀."
+    "sentence": ["他的胳膊受伤了。", "Tā de gēbo shòushāng le.", "Lengannya cedera."],
+    "note": "胳膊 = lengan. Suku kedua dibaca ringan: gēbo. Tangan: 手; bahu: 肩膀. 胳膊 = lengan atas dan bawah, dibaca gēbo (膊 netral)."
   },
   {
     "n": 242,
@@ -5594,12 +5454,8 @@
         "suara nyanyian yang indah"
       ]
     ],
-    "sentence": [
-      "她的歌声很好听。",
-      "Tā de gēshēng hěn hǎotīng.",
-      "歌声 = suara orang bernyanyi. Lagu sendiri: 歌."
-    ],
-    "note": "声 = suara: 歌声 (suara nyanyian), 笑声 (suara tawa), 雨声 (suara hujan)."
+    "sentence": ["她的歌声很好听。", "Tā de gēshēng hěn hǎotīng.", "Suara nyanyiannya sangat merdu."],
+    "note": "声 = suara: 歌声 (suara nyanyian), 笑声 (suara tawa), 雨声 (suara hujan). 歌声 = suara orang bernyanyi. Lagu sendiri: 歌."
   },
   {
     "n": 243,
@@ -5616,12 +5472,8 @@
         "penyanyi terkenal"
       ]
     ],
-    "sentence": [
-      "他想成为一名歌手。",
-      "Tā xiǎng chéngwéi yì míng gēshǒu.",
-      "手 di belakang kata kerja/benda sering berarti ahli: 歌手, 选手, 水手."
-    ],
-    "note": "Akhiran 手 menunjuk orang yang ahli/berprofesi: 歌手 (penyanyi), 选手 (atlet/peserta)."
+    "sentence": ["他想成为一名歌手。", "Tā xiǎng chéngwéi yì míng gēshǒu.", "Dia ingin menjadi penyanyi."],
+    "note": "Akhiran 手 menunjuk orang yang ahli/berprofesi: 歌手 (penyanyi), 选手 (atlet/peserta). 手 di belakang kata kerja/benda sering berarti ahli: 歌手, 选手, 水手."
   },
   {
     "n": 244,
@@ -5643,12 +5495,8 @@
         "setiap negara"
       ]
     ],
-    "sentence": [
-      "各班都有二十个学生。",
-      "Gè bān dōu yǒu èrshí ge xuésheng.",
-      "各 + kata benda = masing-masing."
-    ],
-    "note": "各 + kata benda: 各国 (berbagai negara), 各位 (hadirin). 各 tidak berdiri sendiri.",
+    "sentence": ["各班都有二十个学生。", "Gè bān dōu yǒu èrshí ge xuésheng.", "Setiap kelas punya dua puluh siswa."],
+    "note": "各 + kata benda: 各国 (berbagai negara), 各位 (hadirin). 各 tidak berdiri sendiri. 各 + kata benda = masing-masing.",
     "history": "Bentuk kuno: kaki (夂) menuju sebuah tempat (口): tiba. Makna 'masing-masing' berkembang belakangan."
   },
   {
@@ -5666,12 +5514,8 @@
         "berasal dari berbagai tempat"
       ]
     ],
-    "sentence": [
-      "游客来自各地。",
-      "Yóukè láizì gèdì.",
-      "各地 = berbagai daerah di suatu negara atau dunia."
-    ],
-    "note": "各 + 地: 各地的人 (orang dari berbagai tempat). Dipakai di berita."
+    "sentence": ["游客来自各地。", "Yóukè láizì gèdì.", "Wisatawan datang dari berbagai daerah."],
+    "note": "各 + 地: 各地的人 (orang dari berbagai tempat). Dipakai di berita. 各地 = berbagai daerah di suatu negara atau dunia."
   },
   {
     "n": 246,
@@ -5688,12 +5532,8 @@
         "setiap aspek"
       ]
     ],
-    "sentence": [
-      "各个国家都有自己的文化。",
-      "Gègè guójiā dōu yǒu zìjǐ de wénhuà.",
-      "各个 menekankan semua yang ada, satu per satu."
-    ],
-    "note": "各个 menekankan satu per satu: 各个国家 (tiap-tiap negara). Bisa kata sifat atau kata keterangan."
+    "sentence": ["各个国家都有自己的文化。", "Gègè guójiā dōu yǒu zìjǐ de wénhuà.", "Setiap negara punya budayanya sendiri."],
+    "note": "各个 menekankan satu per satu: 各个国家 (tiap-tiap negara). Bisa kata sifat atau kata keterangan. 各个 menekankan semua yang ada, satu per satu."
   },
   {
     "n": 247,
@@ -5710,12 +5550,8 @@
         "teman-teman sekalian"
       ]
     ],
-    "sentence": [
-      "各位同学，请坐。",
-      "Gèwèi tóngxué, qǐng zuò.",
-      "各位 = sapaan sopan untuk banyak orang."
-    ],
-    "note": "Sapaan untuk hadirin: 各位老师, 各位同学, 各位朋友. Lebih formal dari 大家."
+    "sentence": ["各位同学，请坐。", "Gèwèi tóngxué, qǐng zuò.", "Teman-teman sekalian, silakan duduk."],
+    "note": "Sapaan untuk hadirin: 各位老师, 各位同学, 各位朋友. Lebih formal dari 大家. 各位 = sapaan sopan untuk banyak orang."
   },
   {
     "n": 248,
@@ -5732,12 +5568,8 @@
         "beraneka ragam"
       ]
     ],
-    "sentence": [
-      "超市里有各种各样的水果。",
-      "Chāoshì lǐ yǒu gèzhǒng gèyàng de shuǐguǒ.",
-      "各种 + kata benda. 各种各样 menekankan keberagaman."
-    ],
-    "note": "各种各样 = aneka ragam. 各种 + kata benda: 各种颜色 (berbagai warna)."
+    "sentence": ["超市里有各种各样的水果。", "Chāoshì lǐ yǒu gèzhǒng gèyàng de shuǐguǒ.", "Di supermarket ada berbagai macam buah."],
+    "note": "各种各样 = aneka ragam. 各种 + kata benda: 各种颜色 (berbagai warna). 各种 + kata benda. 各种各样 menekankan keberagaman."
   },
   {
     "n": 249,
@@ -5754,12 +5586,8 @@
         "lebih giat lagi"
       ]
     ],
-    "sentence": [
-      "今天比昨天更加冷。",
-      "Jīntiān bǐ zuótiān gèngjiā lěng.",
-      "更加 dipakai sebelum kata sifat atau kata kerja psikologis."
-    ],
-    "note": "更加 + kata sifat (lebih formal dari 更): 更加努力 (lebih giat lagi)."
+    "sentence": ["今天比昨天更加冷。", "Jīntiān bǐ zuótiān gèngjiā lěng.", "Hari ini lebih dingin daripada kemarin."],
+    "note": "更加 + kata sifat (lebih formal dari 更): 更加努力 (lebih giat lagi). 更加 dipakai sebelum kata sifat atau kata kerja psikologis."
   },
   {
     "n": 250,
@@ -5776,12 +5604,8 @@
         "pabrik mobil"
       ]
     ],
-    "sentence": [
-      "这家工厂做汽车。",
-      "Zhè jiā gōngchǎng zuò qìchē.",
-      "工厂 = pabrik. 厂 sendiri juga bisa berarti pabrik."
-    ],
-    "note": "工 (kerja) + 厂 (pabrik). 在工厂工作. Pekerjanya: 工人."
+    "sentence": ["这家工厂做汽车。", "Zhè jiā gōngchǎng zuò qìchē.", "Pabrik ini membuat mobil."],
+    "note": "工 (kerja) + 厂 (pabrik). 在工厂工作. Pekerjanya: 工人. 工厂 = pabrik. 厂 sendiri juga bisa berarti pabrik."
   },
   {
     "n": 251,
@@ -5798,12 +5622,8 @@
         "berlatih kungfu"
       ]
     ],
-    "sentence": [
-      "他会打中国功夫。",
-      "Tā huì dǎ Zhōngguó gōngfu.",
-      "功夫 bisa berarti kungfu, atau keahlian yang diperoleh dengan waktu dan usaha."
-    ],
-    "note": "Dua arti: 'kungfu' (gōngfu) dan 'waktu/usaha' (下功夫 = berusaha keras). Kadang ditulis 工夫."
+    "sentence": ["他会打中国功夫。", "Tā huì dǎ Zhōngguó gōngfu.", "Dia bisa kungfu Tiongkok."],
+    "note": "Dua arti: 'kungfu' (gōngfu) dan 'waktu/usaha' (下功夫 = berusaha keras). Kadang ditulis 工夫. 功夫 bisa berarti kungfu, atau keahlian yang diperoleh dengan waktu dan usaha."
   },
   {
     "n": 252,
@@ -5820,12 +5640,8 @@
         "bus umum"
       ]
     ],
-    "sentence": [
-      "请不要在公共场所大声说话。",
-      "Qǐng búyào zài gōnggòng chǎngsuǒ dàshēng shuōhuà.",
-      "公共 + tempat/transportasi/fasilitas: bersifat umum."
-    ],
-    "note": "公共汽车 (bus), 公共场所 (tempat umum), 公共交通 (transportasi umum)."
+    "sentence": ["请不要在公共场所大声说话。", "Qǐng búyào zài gōnggòng chǎngsuǒ dàshēng shuōhuà.", "Tolong jangan bicara keras di tempat umum."],
+    "note": "公共汽车 (bus), 公共场所 (tempat umum), 公共交通 (transportasi umum). 公共 + tempat/transportasi/fasilitas: bersifat umum."
   },
   {
     "n": 253,
@@ -5842,12 +5658,8 @@
         "mengerjakan PR"
       ]
     ],
-    "sentence": [
-      "孩子正在做功课。",
-      "Háizi zhèngzài zuò gōngkè.",
-      "功课 lebih lisan daripada 作业 dan juga berarti 'mata pelajaran'."
-    ],
-    "note": "功课 = PR atau pelajaran. Di Tiongkok daratan lebih umum 作业; 功课 lebih sering di Taiwan/Hong Kong."
+    "sentence": ["孩子正在做功课。", "Háizi zhèngzài zuò gōngkè.", "Anak itu sedang mengerjakan PR."],
+    "note": "功课 = PR atau pelajaran. Di Tiongkok daratan lebih umum 作业; 功课 lebih sering di Taiwan/Hong Kong. 功课 lebih lisan daripada 作业 dan juga berarti 'mata pelajaran'."
   },
   {
     "n": 254,
@@ -5864,12 +5676,8 @@
         "tiga kilometer"
       ]
     ],
-    "sentence": [
-      "学校离我家三公里。",
-      "Xuéxiào lí wǒ jiā sān gōnglǐ.",
-      "公里 = kilometer. Singkatannya km."
-    ],
-    "note": "一公里 (1 km). Kecepatan: 每小时六十公里. Jarak: 离这儿三公里."
+    "sentence": ["学校离我家三公里。", "Xuéxiào lí wǒ jiā sān gōnglǐ.", "Sekolah berjarak tiga kilometer dari rumahku."],
+    "note": "一公里 (1 km). Kecepatan: 每小时六十公里. Jarak: 离这儿三公里. 公里 = kilometer. Singkatannya km."
   },
   {
     "n": 255,
@@ -5886,12 +5694,8 @@
         "jalan tol"
       ]
     ],
-    "sentence": [
-      "这条公路通到海边。",
-      "Zhè tiáo gōnglù tōngdào hǎibiān.",
-      "公路 = jalan raya antar kota, beda dengan 街 (jalan kota)."
-    ],
-    "note": "公 (umum) + 路 (jalan). 高速公路 = jalan tol. 公路 = jalan antar kota."
+    "sentence": ["这条公路通到海边。", "Zhè tiáo gōnglù tōngdào hǎibiān.", "Jalan raya ini menuju ke pantai."],
+    "note": "公 (umum) + 路 (jalan). 高速公路 = jalan tol. 公路 = jalan antar kota. 公路 = jalan raya antar kota, beda dengan 街 (jalan kota)."
   },
   {
     "n": 256,
@@ -5908,12 +5712,8 @@
         "para pekerja"
       ]
     ],
-    "sentence": [
-      "工人们正在工厂里工作。",
-      "Gōngrénmen zhèngzài gōngchǎng lǐ gōngzuò.",
-      "工人 = pekerja pabrik atau bangunan."
-    ],
-    "note": "工人 = pekerja/buruh. 农民 (petani) dan 工人 sering disebut bersama dalam sejarah modern."
+    "sentence": ["工人们正在工厂里工作。", "Gōngrénmen zhèngzài gōngchǎng lǐ gōngzuò.", "Para pekerja sedang bekerja di pabrik."],
+    "note": "工人 = pekerja/buruh. 农民 (petani) dan 工人 sering disebut bersama dalam sejarah modern. 工人 = pekerja pabrik atau bangunan."
   },
   {
     "n": 257,
@@ -5930,12 +5730,8 @@
         "membayar gaji"
       ]
     ],
-    "sentence": [
-      "他的工资不太高。",
-      "Tā de gōngzī bú tài gāo.",
-      "工资 = gaji atau upah. Bonus: 奖金."
-    ],
-    "note": "发工资 (membayar gaji), 工资高 (gajinya tinggi). 月工资 = gaji bulanan."
+    "sentence": ["他的工资不太高。", "Tā de gōngzī bú tài gāo.", "Gajinya tidak terlalu tinggi."],
+    "note": "发工资 (membayar gaji), 工资高 (gajinya tinggi). 月工资 = gaji bulanan. 工资 = gaji atau upah. Bonus: 奖金."
   },
   {
     "n": 258,
@@ -5952,12 +5748,8 @@
         "totalnya"
       ]
     ],
-    "sentence": [
-      "我们一共去了五个人。",
-      "Wǒmen yígòng qùle wǔ ge rén.",
-      "共 + angka = total. Dalam 共同 = bersama."
-    ],
-    "note": "一共 = totalnya: 一共多少钱? 共 sendiri lebih formal: 共有三个人.",
+    "sentence": ["我们一共去了五个人。", "Wǒmen yígòng qùle wǔ ge rén.", "Kami pergi berlima seluruhnya."],
+    "note": "一共 = totalnya: 一共多少钱? 共 sendiri lebih formal: 共有三个人. 共 + angka = total. Dalam 共同 = bersama.",
     "history": "Bentuk kuno menggambarkan dua tangan memegang satu benda bersama-sama."
   },
   {
@@ -5975,12 +5767,8 @@
         "hobi yang sama"
       ]
     ],
-    "sentence": [
-      "我们有共同的爱好。",
-      "Wǒmen yǒu gòngtóng de àihào.",
-      "共同 + kata benda: kesamaan; atau 共同 + kata kerja: bersama-sama."
-    ],
-    "note": "共同 + kata benda: 共同爱好 (hobi yang sama), 共同努力 (berusaha bersama)."
+    "sentence": ["我们有共同的爱好。", "Wǒmen yǒu gòngtóng de àihào.", "Kami punya hobi yang sama."],
+    "note": "共同 + kata benda: 共同爱好 (hobi yang sama), 共同努力 (berusaha bersama). 共同 + kata benda: kesamaan; atau 共同 + kata kerja: bersama-sama."
   },
   {
     "n": 260,
@@ -6002,12 +5790,8 @@
         "cukup dipakai"
       ]
     ],
-    "sentence": [
-      "这些菜够我们吃了。",
-      "Zhèxiē cài gòu wǒmen chī le.",
-      "够 + kata kerja atau 够 + kata sifat (够大). Lawan: 不够."
-    ],
-    "note": "够了 (cukup!), 不够 (tidak cukup). 够 + kata sifat: 够大 (cukup besar).",
+    "sentence": ["这些菜够我们吃了。", "Zhèxiē cài gòu wǒmen chī le.", "Lauk ini cukup untuk kita makan."],
+    "note": "够了 (cukup!), 不够 (tidak cukup). 够 + kata sifat: 够大 (cukup besar). 够 + kata kerja atau 够 + kata sifat (够大). Lawan: 不够.",
     "history": "Bentuk tradisional 夠: 多 (banyak) + 句 (gōu, bunyi). Jumlah yang banyak berarti cukup."
   },
   {
@@ -6025,12 +5809,8 @@
         "membeli tiket kendaraan"
       ]
     ],
-    "sentence": [
-      "你可以在网上购买车票。",
-      "Nǐ kěyǐ zài wǎngshàng gòumǎi chēpiào.",
-      "购买 formal, sering di tulisan. Lisannya 买."
-    ],
-    "note": "Formal untuk 买: 购买商品 (membeli barang). Di toko online: 立即购买."
+    "sentence": ["你可以在网上购买车票。", "Nǐ kěyǐ zài wǎngshàng gòumǎi chēpiào.", "Kamu bisa membeli tiket secara daring."],
+    "note": "Formal untuk 买: 购买商品 (membeli barang). Di toko online: 立即购买. 购买 formal, sering di tulisan. Lisannya 买."
   },
   {
     "n": 262,
@@ -6047,12 +5827,8 @@
         "belanja online"
       ]
     ],
-    "sentence": [
-      "周末她喜欢去购物。",
-      "Zhōumò tā xǐhuan qù gòuwù.",
-      "购物 = berbelanja, bisa daring maupun luring."
-    ],
-    "note": "购 (membeli) + 物. 购物中心 (mal), 网上购物 (belanja online)."
+    "sentence": ["周末她喜欢去购物。", "Zhōumò tā xǐhuan qù gòuwù.", "Akhir pekan dia suka pergi berbelanja."],
+    "note": "购 (membeli) + 物. 购物中心 (mal), 网上购物 (belanja online). 购物 = berbelanja, bisa daring maupun luring."
   },
   {
     "n": 263,
@@ -6069,12 +5845,8 @@
         "diperkirakan akan"
       ]
     ],
-    "sentence": [
-      "我估计他今天不会来。",
-      "Wǒ gūjì tā jīntiān bú huì lái.",
-      "估计 sering dipakai di awal kalimat untuk dugaan: 我估计…"
-    ],
-    "note": "我估计… (saya perkirakan…). Untuk dugaan, bukan fakta: 估计他不来了."
+    "sentence": ["我估计他今天不会来。", "Wǒ gūjì tā jīntiān bú huì lái.", "Kurasa dia tidak akan datang hari ini."],
+    "note": "我估计… (saya perkirakan…). Untuk dugaan, bukan fakta: 估计他不来了. 估计 sering dipakai di awal kalimat untuk dugaan: 我估计…"
   },
   {
     "n": 264,
@@ -6091,12 +5863,8 @@
         "gadis cantik"
       ]
     ],
-    "sentence": [
-      "那个姑娘是我的同学。",
-      "Nàge gūniang shì wǒ de tóngxué.",
-      "姑娘 = gadis muda; dibaca gūniang (娘 netral)."
-    ],
-    "note": "Sebutan lisan untuk gadis muda. Di Utara kadang berarti 'anak perempuan': 他有个姑娘."
+    "sentence": ["那个姑娘是我的同学。", "Nàge gūniang shì wǒ de tóngxué.", "Gadis itu teman sekelasku."],
+    "note": "Sebutan lisan untuk gadis muda. Di Utara kadang berarti 'anak perempuan': 他有个姑娘. 姑娘 = gadis muda; dibaca gūniang (娘 netral)."
   },
   {
     "n": 265,
@@ -6113,12 +5881,8 @@
         "mendorong anak"
       ]
     ],
-    "sentence": [
-      "老师鼓励我们多说汉语。",
-      "Lǎoshī gǔlì wǒmen duō shuō Hànyǔ.",
-      "鼓励 = memberi semangat. Lawan: 打击."
-    ],
-    "note": "鼓励 + orang + kata kerja: 老师鼓励我们多说. Bisa juga kata benda: 谢谢你的鼓励."
+    "sentence": ["老师鼓励我们多说汉语。", "Lǎoshī gǔlì wǒmen duō shuō Hànyǔ.", "Guru mendorong kami untuk banyak berbicara Mandarin."],
+    "note": "鼓励 + orang + kata kerja: 老师鼓励我们多说. Bisa juga kata benda: 谢谢你的鼓励. 鼓励 = memberi semangat. Lawan: 打击."
   },
   {
     "n": 266,
@@ -6135,12 +5899,8 @@
         "pelanggan lama"
       ]
     ],
-    "sentence": [
-      "顾客对这里的服务很满意。",
-      "Gùkè duì zhèlǐ de fúwù hěn mǎnyì.",
-      "顾客 dipakai di toko dan restoran."
-    ],
-    "note": "顾客 = pelanggan di toko/restoran. 客人 = tamu di rumah. Lisan: 客人 untuk tamu restoran di hotel."
+    "sentence": ["顾客对这里的服务很满意。", "Gùkè duì zhèlǐ de fúwù hěn mǎnyì.", "Pelanggan sangat puas dengan pelayanan di sini."],
+    "note": "顾客 = pelanggan di toko/restoran. 客人 = tamu di rumah. Lisan: 客人 untuk tamu restoran di hotel. 顾客 dipakai di toko dan restoran."
   },
   {
     "n": 267,
@@ -6157,12 +5917,8 @@
         "disengaja"
       ]
     ],
-    "sentence": [
-      "他不是故意的，请原谅他。",
-      "Tā bú shì gùyì de, qǐng yuánliàng tā.",
-      "故意 + kata kerja. Lawan: 无意 (tak sengaja)."
-    ],
-    "note": "故意 + kata kerja: 他故意不说. Penolakan: 我不是故意的 (aku tidak sengaja)."
+    "sentence": ["他不是故意的，请原谅他。", "Tā bú shì gùyì de, qǐng yuánliàng tā.", "Dia tidak sengaja, tolong maafkan dia."],
+    "note": "故意 + kata kerja: 他故意不说. Penolakan: 我不是故意的 (aku tidak sengaja). 故意 + kata kerja. Lawan: 无意 (tak sengaja)."
   },
   {
     "n": 268,
@@ -6179,12 +5935,8 @@
         "menutup telepon"
       ]
     ],
-    "sentence": [
-      "请把外套挂在门后面。",
-      "Qǐng bǎ wàitào guà zài mén hòumiàn.",
-      "挂 = menggantung (baju, lukisan) atau menutup telepon."
-    ],
-    "note": "挂电话 (menutup telepon), 挂衣服 (menggantung baju), 挂在墙上 (tergantung di dinding).",
+    "sentence": ["请把外套挂在门后面。", "Qǐng bǎ wàitào guà zài mén hòumiàn.", "Tolong gantung jaketnya di belakang pintu."],
+    "note": "挂电话 (menutup telepon), 挂衣服 (menggantung baju), 挂在墙上 (tergantung di dinding). 挂 = menggantung (baju, lukisan) atau menutup telepon.",
     "history": "Bentuk tradisional 掛: 扌 (tangan) + 圭 (guī, bunyi). Tangan yang menggantungkan sesuatu."
   },
   {
@@ -6202,12 +5954,8 @@
         "saat krusial"
       ]
     ],
-    "sentence": [
-      "这是最关键的一步。",
-      "Zhè shì zuì guānjiàn de yí bù.",
-      "关键 bisa kata benda (kunci) atau kata sifat (krusial)."
-    ],
-    "note": "关键 = kunci: 关键是… (kuncinya adalah…). 关键时刻 (saat penentu). Bisa kata sifat: 很关键."
+    "sentence": ["这是最关键的一步。", "Zhè shì zuì guānjiàn de yí bù.", "Ini langkah yang paling penting."],
+    "note": "关键 = kunci: 关键是… (kuncinya adalah…). 关键时刻 (saat penentu). Bisa kata sifat: 很关键. 关键 bisa kata benda (kunci) atau kata sifat (krusial)."
   },
   {
     "n": 270,
@@ -6224,12 +5972,8 @@
         "menonton pertandingan"
       ]
     ],
-    "sentence": [
-      "很多人在家观看比赛。",
-      "Hěn duō rén zài jiā guānkàn bǐsài.",
-      "观看 lebih formal daripada 看, untuk acara atau pertunjukan."
-    ],
-    "note": "Formal untuk 看: 观看比赛 (menonton pertandingan), 观看表演. Jarang dipakai dalam percakapan."
+    "sentence": ["很多人在家观看比赛。", "Hěn duō rén zài jiā guānkàn bǐsài.", "Banyak orang menonton pertandingan di rumah."],
+    "note": "Formal untuk 看: 观看比赛 (menonton pertandingan), 观看表演. Jarang dipakai dalam percakapan. 观看 lebih formal daripada 看, untuk acara atau pertunjukan."
   },
   {
     "n": 271,
@@ -6246,12 +5990,8 @@
         "para penonton"
       ]
     ],
-    "sentence": [
-      "观众们都站起来了。",
-      "Guānzhòngmen dōu zhàn qǐlái le.",
-      "观众 = penonton acara (film, pertandingan, konser)."
-    ],
-    "note": "观 (menonton) + 众 (khalayak). Pasangan: 演员 (pemain) dan 观众 (penonton)."
+    "sentence": ["观众们都站起来了。", "Guānzhòngmen dōu zhàn qǐlái le.", "Semua penonton berdiri."],
+    "note": "观 (menonton) + 众 (khalayak). Pasangan: 演员 (pemain) dan 观众 (penonton). 观众 = penonton acara (film, pertandingan, konser)."
   },
   {
     "n": 272,
@@ -6273,12 +6013,8 @@
         "mengurusi"
       ]
     ],
-    "sentence": [
-      "别管我，我自己能做。",
-      "Bié guǎn wǒ, wǒ zìjǐ néng zuò.",
-      "管 = mengurus. Juga penghitung benda berbentuk tabung (一管牙膏)."
-    ],
-    "note": "管 + orang/hal: 管孩子 (mengurus anak). 别管我 (jangan pedulikan aku). 不管 = tidak peduli.",
+    "sentence": ["别管我，我自己能做。", "Bié guǎn wǒ, wǒ zìjǐ néng zuò.", "Jangan urusi aku, aku bisa sendiri."],
+    "note": "管 + orang/hal: 管孩子 (mengurus anak). 别管我 (jangan pedulikan aku). 不管 = tidak peduli. 管 = mengurus. Juga penghitung benda berbentuk tabung (一管牙膏).",
     "history": "⺮ (bambu) + 官 (guān, bunyi). Awalnya 'pipa bambu'; makna 'mengurus' berkembang kemudian."
   },
   {
@@ -6296,12 +6032,8 @@
         "bagian manajemen"
       ]
     ],
-    "sentence": [
-      "他在公司管理一个部门。",
-      "Tā zài gōngsī guǎnlǐ yí ge bùmén.",
-      "管理 = mengelola orang atau barang, kata benda dan kata kerja."
-    ],
-    "note": "管理 + kata benda: 管理公司, 时间管理. Orangnya: 管理员 (petugas)."
+    "sentence": ["他在公司管理一个部门。", "Tā zài gōngsī guǎnlǐ yí ge bùmén.", "Dia mengelola sebuah departemen di perusahaan."],
+    "note": "管理 + kata benda: 管理公司, 时间管理. Orangnya: 管理员 (petugas). 管理 = mengelola orang atau barang, kata benda dan kata kerja."
   },
   {
     "n": 274,
@@ -6318,12 +6050,8 @@
         "hanya bicara tanpa berbuat"
       ]
     ],
-    "sentence": [
-      "他光说不做。",
-      "Tā guāng shuō bú zuò.",
-      "光 bisa cahaya, 'habis' (钱花光了), atau kata keterangan 'hanya' (光看)."
-    ],
-    "note": "Tiga arti: 'cahaya' (阳光), 'hanya' (光吃肉 = hanya makan daging), 'habis' (用光了 = sudah habis).",
+    "sentence": ["他光说不做。", "Tā guāng shuō bú zuò.", "Dia hanya bicara, tidak bertindak."],
+    "note": "Tiga arti: 'cahaya' (阳光), 'hanya' (光吃肉 = hanya makan daging), 'habis' (用光了 = sudah habis). 光 bisa cahaya, 'habis' (钱花光了), atau kata keterangan 'hanya' (光看).",
     "history": "火 (api) di atas 儿 (orang): orang yang membawa api, yaitu cahaya."
   },
   {
@@ -6341,12 +6069,8 @@
         "mendengarkan siaran radio"
       ]
     ],
-    "sentence": [
-      "车站正在广播找人。",
-      "Chēzhàn zhèngzài guǎngbō zhǎo rén.",
-      "广播 bisa kata kerja (menyiarkan) atau kata benda (siaran radio/pengumuman)."
-    ],
-    "note": "听广播 (mendengarkan siaran). Juga kata kerja: 广播通知 (menyiarkan pemberitahuan)."
+    "sentence": ["车站正在广播找人。", "Chēzhàn zhèngzài guǎngbō zhǎo rén.", "Stasiun sedang mencari orang lewat pengeras suara."],
+    "note": "听广播 (mendengarkan siaran). Juga kata kerja: 广播通知 (menyiarkan pemberitahuan). 广播 bisa kata kerja (menyiarkan) atau kata benda (siaran radio/pengumuman)."
   },
   {
     "n": 276,
@@ -6363,12 +6087,8 @@
         "memasang iklan"
       ]
     ],
-    "sentence": [
-      "电视里的广告太多了。",
-      "Diànshì lǐ de guǎnggào tài duō le.",
-      "广告 = iklan. 广告牌 = papan reklame."
-    ],
-    "note": "做广告 (beriklan), 看广告 (melihat iklan). Penghitung: 个/条."
+    "sentence": ["电视里的广告太多了。", "Diànshì lǐ de guǎnggào tài duō le.", "Iklan di televisi terlalu banyak."],
+    "note": "做广告 (beriklan), 看广告 (melihat iklan). Penghitung: 个/条. 广告 = iklan. 广告牌 = papan reklame."
   },
   {
     "n": 277,
@@ -6390,12 +6110,8 @@
         "keliling toko"
       ]
     ],
-    "sentence": [
-      "周末我们去逛街吧。",
-      "Zhōumò wǒmen qù guàngjiē ba.",
-      "逛 = jalan santai, sering ke toko atau pasar."
-    ],
-    "note": "逛街 (jalan-jalan menelusuri toko), 逛商场 (keliling mal). Santai tanpa tujuan membeli.",
+    "sentence": ["周末我们去逛街吧。", "Zhōumò wǒmen qù guàngjiē ba.", "Akhir pekan ayo kita jalan-jalan ke pertokoan."],
+    "note": "逛街 (jalan-jalan menelusuri toko), 逛商场 (keliling mal). Santai tanpa tujuan membeli. 逛 = jalan santai, sering ke toko atau pasar.",
     "history": "辶 (langkah) + 狂 (kuáng, bunyi). Berjalan ke sana-sini tanpa tujuan pasti."
   },
   {
@@ -6413,12 +6129,8 @@
         "sesuai aturan"
       ]
     ],
-    "sentence": [
-      "学校规定八点前必须到。",
-      "Xuéxiào guīdìng bā diǎn qián bìxū dào.",
-      "规定 bisa kata kerja (menetapkan) atau kata benda (peraturan)."
-    ],
-    "note": "Kata kerja dan benda: 学校规定… (sekolah menetapkan…), 按规定 (menurut peraturan)."
+    "sentence": ["学校规定八点前必须到。", "Xuéxiào guīdìng bā diǎn qián bìxū dào.", "Sekolah menetapkan harus tiba sebelum jam delapan."],
+    "note": "Kata kerja dan benda: 学校规定… (sekolah menetapkan…), 按规定 (menurut peraturan). 规定 bisa kata kerja (menetapkan) atau kata benda (peraturan)."
   },
   {
     "n": 279,
@@ -6435,12 +6147,8 @@
         "warga negara Tiongkok"
       ]
     ],
-    "sentence": [
-      "请问您是什么国籍？",
-      "Qǐngwèn nín shì shénme guójí?",
-      "国籍 = kewarganegaraan di dokumen resmi."
-    ],
-    "note": "Pertanyaan formal: 你是什么国籍? (apa kewarganegaraanmu?). 籍 = status kependudukan."
+    "sentence": ["请问您是什么国籍？", "Qǐngwèn nín shì shénme guójí?", "Boleh tahu kewarganegaraan Anda?"],
+    "note": "Pertanyaan formal: 你是什么国籍? (apa kewarganegaraanmu?). 籍 = status kependudukan. 国籍 = kewarganegaraan di dokumen resmi."
   },
   {
     "n": 280,
@@ -6457,12 +6165,8 @@
         "bandara internasional"
       ]
     ],
-    "sentence": [
-      "北京有一个很大的国际机场。",
-      "Běijīng yǒu yí ge hěn dà de guójì jīchǎng.",
-      "国际 + kata benda = internasional."
-    ],
-    "note": "国际 + kata benda: 国际航班 (penerbangan internasional), 国际学校. Lawannya 国内 (dalam negeri)."
+    "sentence": ["北京有一个很大的国际机场。", "Běijīng yǒu yí ge hěn dà de guójì jīchǎng.", "Beijing punya bandara internasional yang sangat besar."],
+    "note": "国际 + kata benda: 国际航班 (penerbangan internasional), 国际学校. Lawannya 国内 (dalam negeri). 国际 + kata benda = internasional."
   },
   {
     "n": 281,
@@ -6479,12 +6183,8 @@
         "segelas jus"
       ]
     ],
-    "sentence": [
-      "我想喝一杯果汁。",
-      "Wǒ xiǎng hē yì bēi guǒzhī.",
-      "果汁 = jus buah. 汽水 (HSK 4) = minuman bersoda."
-    ],
-    "note": "果 (buah) + 汁 (cairan): 橙汁 (jus jeruk), 苹果汁. Penghitung: 杯, 瓶."
+    "sentence": ["我想喝一杯果汁。", "Wǒ xiǎng hē yì bēi guǒzhī.", "Aku ingin minum segelas jus."],
+    "note": "果 (buah) + 汁 (cairan): 橙汁 (jus jeruk), 苹果汁. Penghitung: 杯, 瓶. 果汁 = jus buah. 汽水 (HSK 4) = minuman bersoda."
   },
   {
     "n": 282,
@@ -6501,12 +6201,8 @@
         "proses belajar"
       ]
     ],
-    "sentence": [
-      "学习的过程比结果更重要。",
-      "Xuéxí de guòchéng bǐ jiéguǒ gèng zhòngyào.",
-      "过程 dipasangkan dengan 结果 (hasil)."
-    ],
-    "note": "过程 (proses) lawan 结果 (hasil): 重要的是过程, 不是结果."
+    "sentence": ["学习的过程比结果更重要。", "Xuéxí de guòchéng bǐ jiéguǒ gèng zhòngyào.", "Proses belajar lebih penting daripada hasilnya."],
+    "note": "过程 (proses) lawan 结果 (hasil): 重要的是过程, 不是结果. 过程 dipasangkan dengan 结果 (hasil)."
   },
   {
     "n": 283,
@@ -6523,12 +6219,8 @@
         "melindungi lautan"
       ]
     ],
-    "sentence": [
-      "海洋里有很多鱼。",
-      "Hǎiyáng lǐ yǒu hěn duō yú.",
-      "海洋 = lautan secara umum. 海 = laut yang lebih dekat."
-    ],
-    "note": "海洋 lebih besar/ilmiah daripada 海: 海洋生物 (makhluk laut), 太平洋 (Samudra Pasifik)."
+    "sentence": ["海洋里有很多鱼。", "Hǎiyáng lǐ yǒu hěn duō yú.", "Di lautan ada banyak ikan."],
+    "note": "海洋 lebih besar/ilmiah daripada 海: 海洋生物 (makhluk laut), 太平洋 (Samudra Pasifik). 海洋 = lautan secara umum. 海 = laut yang lebih dekat."
   },
   {
     "n": 284,
@@ -6545,12 +6237,8 @@
         "sangat pemalu"
       ]
     ],
-    "sentence": [
-      "她一见到老师就害羞。",
-      "Tā yí jiàndào lǎoshī jiù hàixiū.",
-      "害羞 = malu bertemu orang. Berbeda dengan 不好意思 yang lebih umum."
-    ],
-    "note": "很害羞 (sangat pemalu). 别害羞 (jangan malu-malu). 害羞 bisa untuk sifat atau perasaan sesaat."
+    "sentence": ["她一见到老师就害羞。", "Tā yí jiàndào lǎoshī jiù hàixiū.", "Dia langsung malu begitu melihat guru."],
+    "note": "很害羞 (sangat pemalu). 别害羞 (jangan malu-malu). 害羞 bisa untuk sifat atau perasaan sesaat. 害羞 = malu bertemu orang. Berbeda dengan 不好意思 yang lebih umum."
   },
   {
     "n": 285,
@@ -6567,12 +6255,8 @@
         "libur musim dingin"
       ]
     ],
-    "sentence": [
-      "寒假我想去南方旅行。",
-      "Hánjià wǒ xiǎng qù nánfāng lǚxíng.",
-      "Pasangannya 暑假 (libur musim panas), juga ada di HSK 4."
-    ],
-    "note": "Lawannya 暑假 (libur musim panas). Di Tiongkok 寒假 sekitar sebulan dan menjelang Imlek."
+    "sentence": ["寒假我想去南方旅行。", "Hánjià wǒ xiǎng qù nánfāng lǚxíng.", "Libur musim dingin aku ingin berwisata ke selatan."],
+    "note": "Lawannya 暑假 (libur musim panas). Di Tiongkok 寒假 sekitar sebulan dan menjelang Imlek. Pasangannya 暑假 (libur musim panas), juga ada di HSK 4."
   },
   {
     "n": 286,
@@ -6589,12 +6273,8 @@
         "musim dingin yang sangat dingin"
       ]
     ],
-    "sentence": [
-      "北方的冬天非常寒冷。",
-      "Běifāng de dōngtiān fēicháng hánlěng.",
-      "寒冷 lebih kuat dan lebih formal daripada 冷."
-    ],
-    "note": "Lebih sastra dari 冷: 寒冷的冬天 (musim dingin yang sangat dingin). Lisan: cukup 很冷."
+    "sentence": ["北方的冬天非常寒冷。", "Běifāng de dōngtiān fēicháng hánlěng.", "Musim dingin di utara sangat dingin."],
+    "note": "Lebih sastra dari 冷: 寒冷的冬天 (musim dingin yang sangat dingin). Lisan: cukup 很冷. 寒冷 lebih kuat dan lebih formal daripada 冷."
   },
   {
     "n": 287,
@@ -6616,12 +6296,8 @@
         "berteriak keras"
       ]
     ],
-    "sentence": [
-      "他在楼下喊我的名字。",
-      "Tā zài lóu xià hǎn wǒ de míngzi.",
-      "喊 = berteriak atau memanggil dengan suara keras."
-    ],
-    "note": "喊 + nama: 喊他的名字 (memanggil namanya). 大声喊 (berteriak keras). Lebih kuat dari 叫.",
+    "sentence": ["他在楼下喊我的名字。", "Tā zài lóu xià hǎn wǒ de míngzi.", "Dia meneriakkan namaku dari bawah."],
+    "note": "喊 + nama: 喊他的名字 (memanggil namanya). 大声喊 (berteriak keras). Lebih kuat dari 叫. 喊 = berteriak atau memanggil dengan suara keras.",
     "history": "口 (mulut) + 咸 (xián, bunyi). Suara yang diucapkan keras."
   },
   {
@@ -6639,12 +6315,8 @@
         "berkeringat"
       ]
     ],
-    "sentence": [
-      "跑完步，他出了很多汗。",
-      "Pǎowán bù, tā chūle hěn duō hàn.",
-      "汗 dibaca hàn. Gabungan: 出汗, 汗水."
-    ],
-    "note": "出汗 (berkeringat), 流汗 (mengucur keringat). 一身汗 = badan penuh keringat.",
+    "sentence": ["跑完步，他出了很多汗。", "Pǎowán bù, tā chūle hěn duō hàn.", "Selesai berlari, dia banyak berkeringat."],
+    "note": "出汗 (berkeringat), 流汗 (mengucur keringat). 一身汗 = badan penuh keringat. 汗 dibaca hàn. Gabungan: 出汗, 汗水.",
     "history": "氵 (air) + 干 (gān, bunyi). Cairan dari tubuh."
   },
   {
@@ -6662,12 +6334,8 @@
         "nomor penerbangan"
       ]
     ],
-    "sentence": [
-      "你的航班几点起飞？",
-      "Nǐ de hángbān jǐ diǎn qǐfēi?",
-      "航班 = penerbangan terjadwal. Bahasa Inggrisnya 'flight'."
-    ],
-    "note": "航班号 (nomor penerbangan), 航班延误 (penerbangan tertunda), 国际航班 (penerbangan internasional)."
+    "sentence": ["你的航班几点起飞？", "Nǐ de hángbān jǐ diǎn qǐfēi?", "Penerbanganmu berangkat jam berapa?"],
+    "note": "航班号 (nomor penerbangan), 航班延误 (penerbangan tertunda), 国际航班 (penerbangan internasional). 航班 = penerbangan terjadwal. Bahasa Inggrisnya 'flight'."
   },
   {
     "n": 290,
@@ -6684,12 +6352,8 @@
         "bermanfaat"
       ]
     ],
-    "sentence": [
-      "多运动对身体有好处。",
-      "Duō yùndòng duì shēntǐ yǒu hǎochù.",
-      "Lawan kata: 坏处 (kerugian). Dibaca hǎochù."
-    ],
-    "note": "Lawannya 坏处. Pola: 对…有好处 (bermanfaat bagi…): 运动对身体有好处."
+    "sentence": ["多运动对身体有好处。", "Duō yùndòng duì shēntǐ yǒu hǎochù.", "Banyak berolahraga baik untuk tubuh."],
+    "note": "Lawannya 坏处. Pola: 对…有好处 (bermanfaat bagi…): 运动对身体有好处. Lawan kata: 坏处 (kerugian). Dibaca hǎochù."
   },
   {
     "n": 291,
@@ -6706,12 +6370,8 @@
         "belajar dengan baik"
       ]
     ],
-    "sentence": [
-      "你要好好休息。",
-      "Nǐ yào hǎohāo xiūxi.",
-      "好好 + kata kerja: lakukan dengan sungguh-sungguh. Pada pengucapan, suku kedua sering jadi nada 1."
-    ],
-    "note": "好好 + kata kerja: 好好学习 (belajar dengan sungguh-sungguh), 好好休息. Suku kedua sering dibaca nada 1 dalam lisan."
+    "sentence": ["你要好好休息。", "Nǐ yào hǎohāo xiūxi.", "Kamu harus beristirahat dengan baik."],
+    "note": "好好 + kata kerja: 好好学习 (belajar dengan sungguh-sungguh), 好好休息. Suku kedua sering dibaca nada 1 dalam lisan. 好好 + kata kerja: lakukan dengan sungguh-sungguh. Pada pengucapan, suku kedua sering jadi nada 1."
   },
   {
     "n": 292,
@@ -6728,12 +6388,8 @@
         "lucu sekali"
       ]
     ],
-    "sentence": [
-      "这个故事真好笑。",
-      "Zhège gùshi zhēn hǎoxiào.",
-      "好笑 juga bisa bernada menyindir: 'konyol'."
-    ],
-    "note": "Pola 好 + kata kerja: 好笑 = lucu (membuat tertawa). Bukan 'baik tertawa'. Sama dengan 好吃, 好听."
+    "sentence": ["这个故事真好笑。", "Zhège gùshi zhēn hǎoxiào.", "Cerita ini sungguh lucu."],
+    "note": "Pola 好 + kata kerja: 好笑 = lucu (membuat tertawa). Bukan 'baik tertawa'. Sama dengan 好吃, 好听. 好笑 juga bisa bernada menyindir: 'konyol'."
   },
   {
     "n": 293,
@@ -6750,12 +6406,8 @@
         "lulus ujian"
       ]
     ],
-    "sentence": [
-      "他的汉语考试合格了。",
-      "Tā de Hànyǔ kǎoshì hégé le.",
-      "合格 menyatakan memenuhi standar minimum. Lawan: 不合格."
-    ],
-    "note": "合格 / 不合格: 考试合格 (lulus ujian), 质量合格 (kualitas sesuai standar)."
+    "sentence": ["他的汉语考试合格了。", "Tā de Hànyǔ kǎoshì hégé le.", "Dia lulus ujian bahasa Mandarin."],
+    "note": "合格 / 不合格: 考试合格 (lulus ujian), 质量合格 (kualitas sesuai standar). 合格 menyatakan memenuhi standar minimum. Lawan: 不合格."
   },
   {
     "n": 294,
@@ -6772,12 +6424,8 @@
         "sebuah kotak"
       ]
     ],
-    "sentence": [
-      "盒子里有一块蛋糕。",
-      "Hézi lǐ yǒu yí kuài dàngāo.",
-      "盒子 untuk kotak kecil; 箱子 untuk kotak besar."
-    ],
-    "note": "盒 + 子. Sebagai penghitung: 一盒牛奶 (sekotak susu), 一盒饼干."
+    "sentence": ["盒子里有一块蛋糕。", "Hézi lǐ yǒu yí kuài dàngāo.", "Di dalam kotak ada sepotong kue."],
+    "note": "盒 + 子. Sebagai penghitung: 一盒牛奶 (sekotak susu), 一盒饼干. 盒子 untuk kotak kecil; 箱子 untuk kotak besar."
   },
   {
     "n": 295,
@@ -6794,12 +6442,8 @@
         "membagikan angpao"
       ]
     ],
-    "sentence": [
-      "新年时，爷爷给了我一个红包。",
-      "Xīnnián shí, yéye gěile wǒ yí ge hóngbāo.",
-      "红包 juga dipakai untuk angpao digital di aplikasi seperti WeChat."
-    ],
-    "note": "Selain Imlek, kini ada 微信红包 (angpao digital lewat WeChat). Isinya uang, diberikan saat Imlek dan pernikahan."
+    "sentence": ["新年时，爷爷给了我一个红包。", "Xīnnián shí, yéye gěile wǒ yí ge hóngbāo.", "Saat tahun baru, Kakek memberiku angpao."],
+    "note": "Selain Imlek, kini ada 微信红包 (angpao digital lewat WeChat). Isinya uang, diberikan saat Imlek dan pernikahan. 红包 juga dipakai untuk angpao digital di aplikasi seperti WeChat."
   },
   {
     "n": 296,
@@ -6816,12 +6460,8 @@
         "pakaian tebal"
       ]
     ],
-    "sentence": [
-      "冬天要穿厚一点儿的衣服。",
-      "Dōngtiān yào chuān hòu yìdiǎnr de yīfu.",
-      "Lawan kata: 薄 (tipis). 厚 juga 'baik hati/dalam' (perasaan)."
-    ],
-    "note": "Lawan 薄 (tipis). 厚外套 (mantel tebal), 很厚的书 (buku yang tebal).",
+    "sentence": ["冬天要穿厚一点儿的衣服。", "Dōngtiān yào chuān hòu yìdiǎnr de yīfu.", "Musim dingin harus memakai baju yang agak tebal."],
+    "note": "Lawan 薄 (tipis). 厚外套 (mantel tebal), 很厚的书 (buku yang tebal). Lawan kata: 薄 (tipis). 厚 juga 'baik hati/dalam' (perasaan).",
     "history": "Mengandung 厂 (tebing/lereng). Makna 'tebal' berkaitan dengan ketebalan lapisan."
   },
   {
@@ -6839,12 +6479,8 @@
         "sangat menyesal"
       ]
     ],
-    "sentence": [
-      "我很后悔没早点儿告诉他。",
-      "Wǒ hěn hòuhuǐ méi zǎodiǎnr gàosu tā.",
-      "后悔 + kata kerja yang disesali: 后悔说了那句话."
-    ],
-    "note": "后悔 + 没 + kata kerja: 我后悔没去 (aku menyesal tidak pergi). 别后悔 (jangan menyesal)."
+    "sentence": ["我很后悔没早点儿告诉他。", "Wǒ hěn hòuhuǐ méi zǎodiǎnr gàosu tā.", "Aku menyesal tidak memberitahunya lebih awal."],
+    "note": "后悔 + 没 + kata kerja: 我后悔没去 (aku menyesal tidak pergi). 别后悔 (jangan menyesal). 后悔 + kata kerja yang disesali: 后悔说了那句话."
   },
   {
     "n": 298,
@@ -6861,12 +6497,8 @@
         "tiba-tiba teringat"
       ]
     ],
-    "sentence": [
-      "天忽然下起雨来了。",
-      "Tiān hūrán xiàqǐ yǔ lái le.",
-      "忽然 + peristiwa. Mirip 突然 (lebih formal dan bisa jadi kata sifat)."
-    ],
-    "note": "忽然 hanya kata keterangan: 忽然下雨了. Berbeda dengan 突然 yang juga bisa kata sifat: 突然的事."
+    "sentence": ["天忽然下起雨来了。", "Tiān hūrán xiàqǐ yǔ lái le.", "Tiba-tiba hujan turun."],
+    "note": "忽然 hanya kata keterangan: 忽然下雨了. Berbeda dengan 突然 yang juga bisa kata sifat: 突然的事. 忽然 + peristiwa. Mirip 突然 (lebih formal dan bisa jadi kata sifat)."
   },
   {
     "n": 299,
@@ -6883,12 +6515,8 @@
         "mengakses internet"
       ]
     ],
-    "sentence": [
-      "互联网让生活更方便了。",
-      "Hùliánwǎng ràng shēnghuó gèng fāngbiàn le.",
-      "互联网 lebih formal, sehari-hari: 网络, 网上."
-    ],
-    "note": "互 (saling) + 联 (terhubung) + 网 (jaringan). Lisan lebih sering 网络 atau 网: 上网 (mengakses internet)."
+    "sentence": ["互联网让生活更方便了。", "Hùliánwǎng ràng shēnghuó gèng fāngbiàn le.", "Internet membuat hidup lebih praktis."],
+    "note": "互 (saling) + 联 (terhubung) + 网 (jaringan). Lisan lebih sering 网络 atau 网: 上网 (mengakses internet). 互联网 lebih formal, sehari-hari: 网络, 网上."
   },
   {
     "n": 300,
@@ -6905,12 +6533,8 @@
         "menjadi perawat"
       ]
     ],
-    "sentence": [
-      "护士给他量了体温。",
-      "Hùshi gěi tā liángle tǐwēn.",
-      "护士 dibaca hùshi (士 netral)."
-    ],
-    "note": "护 (menjaga) + 士. Suku kedua dibaca ringan: hùshi. Di rumah sakit: 医生 dan 护士."
+    "sentence": ["护士给他量了体温。", "Hùshi gěi tā liángle tǐwēn.", "Perawat mengukur suhu badannya."],
+    "note": "护 (menjaga) + 士. Suku kedua dibaca ringan: hùshi. Di rumah sakit: 医生 dan 护士. 护士 dibaca hùshi (士 netral)."
   },
   {
     "n": 301,
@@ -7363,12 +6987,8 @@
         "pada dasarnya selesai"
       ]
     ],
-    "sentence": [
-      "工作基本上完成了。",
-      "Gōngzuò jīběnshàng wánchéng le.",
-      "基本上 = sebagian besar sudah, belum seratus persen."
-    ],
-    "note": "基本上 + kata kerja/sifat: 基本上同意 (pada dasarnya setuju), 基本上完成 (hampir selesai)."
+    "sentence": ["工作基本上完成了。", "Gōngzuò jīběnshàng wánchéng le.", "Pekerjaannya pada dasarnya sudah selesai."],
+    "note": "基本上 + kata kerja/sifat: 基本上同意 (pada dasarnya setuju), 基本上完成 (hampir selesai). 基本上 = sebagian besar sudah, belum seratus persen."
   },
   {
     "n": 321,
@@ -7656,12 +7276,8 @@
         "menjadi wartawan"
       ]
     ],
-    "sentence": [
-      "这位记者写了很多好文章。",
-      "Zhè wèi jìzhě xiěle hěn duō hǎo wénzhāng.",
-      "记者 = wartawan atau reporter."
-    ],
-    "note": "记 (mencatat) + 者 (orang). 记者会 (konferensi pers). Akhiran 者: 作者 (penulis), 学者."
+    "sentence": ["这位记者写了很多好文章。", "Zhè wèi jìzhě xiěle hěn duō hǎo wénzhāng.", "Wartawan ini menulis banyak artikel bagus."],
+    "note": "记 (mencatat) + 者 (orang). 记者会 (konferensi pers). Akhiran 者: 作者 (penulis), 学者. 记者 = wartawan atau reporter."
   },
   {
     "n": 334,
@@ -8556,12 +8172,8 @@
         "transportasinya mudah"
       ]
     ],
-    "sentence": [
-      "这个城市的交通很方便。",
-      "Zhège chéngshì de jiāotōng hěn fāngbiàn.",
-      "交通 mencakup lalu lintas dan angkutan umum."
-    ],
-    "note": "交通方便 (transportasinya mudah), 交通规则 (aturan lalu lintas). Macet dalam lisan: 堵车."
+    "sentence": ["这个城市的交通很方便。", "Zhège chéngshì de jiāotōng hěn fāngbiàn.", "Transportasi di kota ini sangat mudah."],
+    "note": "交通方便 (transportasinya mudah), 交通规则 (aturan lalu lintas). Macet dalam lisan: 堵车. 交通 mencakup lalu lintas dan angkutan umum."
   },
   {
     "n": 373,
@@ -8798,12 +8410,8 @@
         "hari libur nasional"
       ]
     ],
-    "sentence": [
-      "节假日的时候，商店很热闹。",
-      "Jiéjiàrì de shíhou, shāngdiàn hěn rènao.",
-      "节假日 mencakup hari raya dan hari libur."
-    ],
-    "note": "节日 (hari raya) + 假日 (hari libur). 节假日期间 (selama masa libur)."
+    "sentence": ["节假日的时候，商店很热闹。", "Jiéjiàrì de shíhou, shāngdiàn hěn rènao.", "Saat hari libur, toko-toko sangat ramai."],
+    "note": "节日 (hari raya) + 假日 (hari libur). 节假日期间 (selama masa libur). 节假日 mencakup hari raya dan hari libur."
   },
   {
     "n": 384,
@@ -8936,12 +8544,8 @@
         "meskipun… tetap…"
       ]
     ],
-    "sentence": [
-      "尽管很累，他还是来了。",
-      "Jǐnguǎn hěn lèi, tā háishi lái le.",
-      "尽管 + keadaan, 还是/但是 + hasil. Juga 'silakan saja' (尽管说)."
-    ],
-    "note": "Dua arti: 'meskipun' (尽管…但是…) dan 'silakan saja' (有问题尽管问 = kalau ada masalah, tanya saja)."
+    "sentence": ["尽管很累，他还是来了。", "Jǐnguǎn hěn lèi, tā háishi lái le.", "Meskipun sangat lelah, dia tetap datang."],
+    "note": "Dua arti: 'meskipun' (尽管…但是…) dan 'silakan saja' (有问题尽管问 = kalau ada masalah, tanya saja). 尽管 + keadaan, 还是/但是 + hasil. Juga 'silakan saja' (尽管说)."
   },
   {
     "n": 390,
@@ -8958,12 +8562,8 @@
         "sekadar"
       ]
     ],
-    "sentence": [
-      "他仅仅学了三个月汉语。",
-      "Tā jǐnjǐn xuéle sān ge yuè Hànyǔ.",
-      "仅仅 lebih menekankan 'hanya' daripada 仅."
-    ],
-    "note": "Lebih kuat dari 仅 dan lebih tertulis dari 只: 仅仅是… (hanyalah…)."
+    "sentence": ["他仅仅学了三个月汉语。", "Tā jǐnjǐn xuéle sān ge yuè Hànyǔ.", "Dia baru belajar Mandarin tiga bulan saja."],
+    "note": "Lebih kuat dari 仅 dan lebih tertulis dari 只: 仅仅是… (hanyalah…). 仅仅 lebih menekankan 'hanya' daripada 仅."
   },
   {
     "n": 391,
@@ -9156,12 +8756,8 @@
         "pengalaman kerja"
       ]
     ],
-    "sentence": [
-      "他有很多工作经验。",
-      "Tā yǒu hěn duō gōngzuò jīngyàn.",
-      "经验 = pengalaman sebagai bekal keterampilan. 经历 = pengalaman yang dijalani."
-    ],
-    "note": "工作经验 (pengalaman kerja). 经验 = bekal dari pengalaman; 经历 = peristiwa yang dialami."
+    "sentence": ["他有很多工作经验。", "Tā yǒu hěn duō gōngzuò jīngyàn.", "Dia punya banyak pengalaman kerja."],
+    "note": "工作经验 (pengalaman kerja). 经验 = bekal dari pengalaman; 经历 = peristiwa yang dialami. 经验 = pengalaman sebagai bekal keterampilan. 经历 = pengalaman yang dijalani."
   },
   {
     "n": 400,
@@ -10737,12 +10333,8 @@
         "kita berdua"
       ]
     ],
-    "sentence": [
-      "他们俩是好朋友。",
-      "Tāmen liǎ shì hǎo péngyou.",
-      "俩 (liǎ) = 两个 (dua orang). Tidak diikuti 个: 他们俩, bukan 他们俩个."
-    ],
-    "note": "俩 = 两个: 我们俩 (kami berdua), 他们俩. Tidak diikuti 个 atau penghitung lain.",
+    "sentence": ["他们俩是好朋友。", "Tāmen liǎ shì hǎo péngyou.", "Mereka berdua sahabat baik."],
+    "note": "俩 = 两个: 我们俩 (kami berdua), 他们俩. Tidak diikuti 个 atau penghitung lain. 俩 (liǎ) = 两个 (dua orang). Tidak diikuti 个: 他们俩, bukan 他们俩个.",
     "history": "Bentuk tradisional 倆: 亻 (orang) + 兩 (dua). Dua orang, yaitu 'berdua'."
   },
   {
@@ -10866,7 +10458,7 @@
       "Qǐng gěi wǒ èr liǎng jiǎozi.",
       "Tolong beri saya dua liang pangsit."
     ],
-    "note": "两 (liǎng) sebagai satuan berat = 50 gram. Catatan: PDF sumber menulisnya sebagai penghitung kendaraan, padahal penghitung kendaraan adalah 辆.",
+    "note": "Beda dengan HSK 1: 两 = dua. Di sini satuan berat 50 gram. 两 (liǎng) sebagai satuan berat = 50 gram. Catatan: PDF sumber menulisnya sebagai penghitung kendaraan, padahal penghitung kendaraan adalah 辆.",
     "history": "Karakter sama dengan 两 pada HSK 1. Pada pemakaian kuno, 两 juga satuan berat (liang, sekitar 50 gram)."
   },
   {
@@ -12739,12 +12331,8 @@
         "satu artikel"
       ]
     ],
-    "sentence": [
-      "我写了一篇作文。",
-      "Wǒ xiěle yì piān zuòwén.",
-      "篇 untuk karangan, artikel, dan makalah."
-    ],
-    "note": "Penghitung tulisan: 一篇文章 (satu artikel), 一篇作文 (satu karangan), 一篇日记.",
+    "sentence": ["我写了一篇作文。", "Wǒ xiěle yì piān zuòwén.", "Aku menulis sebuah karangan."],
+    "note": "Penghitung tulisan: 一篇文章 (satu artikel), 一篇作文 (satu karangan), 一篇日记. 篇 untuk karangan, artikel, dan makalah.",
     "history": "⺮ (bambu) + 扁 (biǎn, bunyi). Bilah bambu yang dijilid menjadi satu tulisan. Penghitung artikel dan karangan."
   },
   {
@@ -13292,12 +12880,8 @@
         "sekitar jam delapan"
       ]
     ],
-    "sentence": [
-      "他八点前后到公司。",
-      "Tā bā diǎn qiánhòu dào gōngsī.",
-      "前后 = sekitar suatu waktu, atau bagian depan dan belakang."
-    ],
-    "note": "Dua arti: 'sekitar waktu' (春节前后 = sekitar Imlek) dan 'depan dan belakang'."
+    "sentence": ["他八点前后到公司。", "Tā bā diǎn qiánhòu dào gōngsī.", "Dia tiba di kantor sekitar jam delapan."],
+    "note": "Dua arti: 'sekitar waktu' (春节前后 = sekitar Imlek) dan 'depan dan belakang'. 前后 = sekitar suatu waktu, atau bagian depan dan belakang."
   },
   {
     "n": 579,
@@ -17760,7 +17344,7 @@
       "Tāmen xuǎn tā wéi duìzhǎng.",
       "Mereka memilihnya sebagai kapten."
     ],
-    "note": "为 (wéi) formal: 选……为……, 称……为……. 为 (wèi) 'untuk' ada di HSK 2."
+    "note": "Beda dengan HSK 3: 为 (wèi) = untuk, demi. Di sini dibaca wéi: menjadi. 为 (wéi) formal: 选……为……, 称……为……. 为 (wèi) 'untuk' ada di HSK 2."
   },
   {
     "n": 772,
@@ -21224,7 +20808,7 @@
       "Wǒ jīntiān zǎoshang méi shuìzháo.",
       "Aku pagi ini tidak bisa tidur."
     ],
-    "note": "着 punya banyak bacaan: zhe (partikel), zháo (hasil), zhuó (formal), zhāo (strategi).",
+    "note": "Beda dengan HSK 2: 着 (zhe) = keadaan berlangsung. Di sini dibaca zháo: kena, berhasil. 着 punya banyak bacaan: zhe (partikel), zháo (hasil), zhuó (formal), zhāo (strategi).",
     "history": "Karakter sama dengan 着 (zhe). Bacaan zháo berarti 'terkena/menyentuh' dan 'tercapai'."
   },
   {
@@ -22036,7 +21620,7 @@
       "Yéye zài yuànzi lǐ zhòng huā.",
       "Kakek menanam bunga di halaman."
     ],
-    "note": "种 dibaca zhòng (menanam) dan zhǒng (jenis).",
+    "note": "Beda dengan HSK 3: 种 (zhǒng) = jenis. Di sini dibaca zhòng: menanam. 种 dibaca zhòng (menanam) dan zhǒng (jenis).",
     "history": "Karakter sama dengan 种 (zhǒng). Bacaan zhòng berarti 'menanam' (menabur bibit)."
   },
   {
